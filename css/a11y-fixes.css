@@ -1,0 +1,22 @@
+/* Accessibility fixes: contrast, touch size, minimum UI text. Look is unchanged. */
+:root{--mute:#5B6272}
+.s2-k{color:#C62828}
+.hw-n{color:#6B7088}
+.no{color:#6B7088;text-decoration-color:rgba(107,112,136,.7)}
+.pr-badge{font-size:.8rem;color:color-mix(in srgb,var(--c) 60%,#000)}
+.c2-in{color:#5F6684}
+.ft-legal,.ft-legal a{color:#5B6272}
+.ft li a,.ft p a{color:#4B5262}
+.ft li a:hover,.ft p a:hover{color:var(--red,#C62828)}
+/* minimum size for functional labels */
+.soon-tag,.abar-new,.crm-badge{font-size:.72rem}
+/* images keep their ratio when width/height attributes are present */
+:where(img[width][height]){height:auto}
+/* touch targets: about 44px on phones and touch screens */
+@media (max-width:900px),(pointer:coarse){
+  .ft li a{display:inline-flex;align-items:center;min-height:44px}
+  .ft p a,.ft-legal a{display:inline-flex;align-items:center;min-height:44px}
+  .ft-legal{display:inline-flex;flex-wrap:wrap;gap:0 14px}
+  .abar-note,.cta-call,.crumb a,.jt-note a,.h2-fc-note a,.h2-more,.more,.bw-back{display:inline-flex;align-items:center;min-height:44px}
+  .pl-bar button,.ux-tab,.btn-line{min-height:44px}
+}

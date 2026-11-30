@@ -1,0 +1,37 @@
+/* Usability audit fixes #5 to #9: top bar, hero chat link, product tabs, final call-to-action */
+
+/* #6 Top bar: one quiet bar, the phone number and chat are plain text actions */
+html body .abar{background:linear-gradient(90deg,#F3EFFA,#EEF1FA 55%,#FDF0F0)!important;color:#3B4260!important;border-bottom:1px solid #E6E9F5}
+html body .abar a,html body .abar button{color:#3B4260!important}
+html body .abar .abar-new{background:#fff!important;color:#5E35B1!important;box-shadow:inset 0 0 0 1px #DCD3F2}
+html body .abar .abar-note b{color:#3B5BC4!important;text-decoration-color:#B9C6EE}
+html body .abar .abar-num{font-weight:600}
+html body .abar .abar-chat{background:transparent!important;border:0!important;box-shadow:none!important;color:#3B5BC4!important;font-weight:500;text-decoration:underline;text-decoration-color:#B9C6EE;text-underline-offset:3px}
+html body .abar .abar-chat:hover{text-decoration-color:#3B5BC4}
+@media(max-width:760px){html body .abar .abar-call,html body .abar .abar-chat{background:#fff!important;box-shadow:inset 0 0 0 1px #E1E5F3!important;text-decoration:none}}
+
+/* #7 Hero: chat is a quiet text link under the main button */
+html body .hz-cta{align-items:center}
+html body .lg-home .hz-chatbtn{background:transparent!important;box-shadow:none!important;border:0!important;min-height:0;height:auto;padding:10px 6px;color:#3B5BC4;font-weight:500;font-size:1rem;text-decoration:underline;text-decoration-color:#B9C6EE;text-underline-offset:4px;backdrop-filter:none!important}
+html body .lg-home .hz-chatbtn:hover{text-decoration-color:#3B5BC4;transform:none}
+
+/* #5 and #9 Products: one group at a time, button sits right under its cards */
+.ux-tabs{position:relative;display:flex;width:max-content;max-width:100%;margin:22px auto 20px;padding:5px;border-radius:999px;background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px #E6E9F5,0 10px 24px -16px rgba(16,24,40,.25);overflow-x:auto;scrollbar-width:none}
+.ux-tabs::-webkit-scrollbar{display:none}
+.ux-pill{position:absolute;top:5px;bottom:5px;left:0;width:0;border-radius:999px;background:var(--t,#EEF1FA);box-shadow:inset 0 0 0 1.5px var(--c,#3B5BC4);transition:transform .45s cubic-bezier(.34,1.3,.5,1),width .45s cubic-bezier(.34,1.3,.5,1),background .3s,box-shadow .3s;pointer-events:none}
+.ux-tab{position:relative;z-index:1;border:0;background:none;cursor:pointer;font:600 .95rem/1 Poppins,system-ui,sans-serif;color:#545B6B;padding:13px 22px;border-radius:999px;white-space:nowrap;transition:color .3s}
+.ux-tab[aria-selected="true"]{color:var(--c,#3B5BC4)}
+.ux-tab:focus-visible{outline:2px solid rgba(3,155,229,.6);outline-offset:2px}
+.h2-plat2.ux-on .h2-gp[hidden]{display:none}
+.h2-plat2.ux-on .h2-gp{animation:uxIn .45s cubic-bezier(.23,1,.32,1)}
+@keyframes uxIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.h2-plat2.ux-on .h2-more-row{display:flex;justify-content:flex-start;margin-top:14px}
+@media(prefers-reduced-motion:reduce){.h2-plat2.ux-on .h2-gp{animation:none}.ux-pill{transition:none}}
+@media(max-width:560px){.ux-tab{padding:12px 16px;font-size:.9rem}}
+
+/* #8 Final card: one clear main button, call and WhatsApp as small links */
+.h2-fc-b{display:flex!important;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 18px}
+.h2-fc-b .h2-fc-main{flex:1 1 100%;width:100%}
+.h2-fc-b .btn.btn-line{flex:0 0 auto;width:auto!important;min-height:0;height:auto;padding:8px 6px!important;border:0!important;background:transparent!important;box-shadow:none!important;color:#3B5BC4;font-weight:500;font-size:.98rem;text-decoration:underline;text-decoration-color:#B9C6EE;text-underline-offset:4px}
+.h2-fc-b .btn.btn-line:hover{text-decoration-color:#3B5BC4;transform:none}
+.h2-fc-b .h2-fc-note{flex:1 1 100%;text-align:center;margin-top:6px}

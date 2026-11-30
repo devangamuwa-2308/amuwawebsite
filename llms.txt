@@ -1,0 +1,112 @@
+# Amuwa Corporation
+
+> Amuwa Corporation (Amuwa) is a company in Ulwe, Navi Mumbai, Maharashtra, India, in business since 2007, that helps businesses find and talk to customers. It is a WhatsApp API provider offering the WhatsApp API (WhatsApp Business API), WhatsApp bulk messaging, RCS messaging, AI chatbots, AIQR, AI Website, AI CRM, AI Calling, Appointo, CrocoDial, business automation and Meta Ads. 10,000+ businesses served across 20+ industries. Official Meta Business Partner and Google Partner.
+
+- Address: 1107 & 1108, Shagun Insignia, Sector 19, Ulwe, Navi Mumbai, Maharashtra 410 206, India
+- Phone: +91 99307 60924
+- WhatsApp (verified business account): +91 70390 85118, https://wa.me/917039085118
+- Email: ceo@amuwa.com
+- Map: https://maps.app.goo.gl/cXuB3MbxhtnVJq7EA (Shagun Insignia, Ulwe; coordinates 18.97497, 73.02931)
+- Hours: Monday to Saturday, 10:00 AM to 07:00 PM (IST)
+- Serves: Navi Mumbai, Mumbai, Maharashtra and all of India (online)
+
+## Key facts
+
+- Founded: 2007
+- Head office: Ulwe, Navi Mumbai, Maharashtra, India
+- Founder & MD: Mr. Amol Kamble
+- Businesses served: 10,000+
+- Industries: 20+
+- Partnerships: Official Meta Business Partner · Google Partner
+- Recognition: Four Maharashtra business awards in 2026
+- AI Calling languages: 8 Indian languages
+- Office hours: Mon to Sat, 10:00 AM to 07:00 PM
+- Core services: WhatsApp API, WhatsApp bulk messaging, RCS messaging, chatbots, AIQR, AI Website, AI CRM, AI Calling, Appointo, CrocoDial, automation, Meta Ads
+
+## Key services
+
+- [WhatsApp API and WhatsApp Bulk Messaging](https://amuwa.com/whatsapp-business-api.html): Official WhatsApp API (WhatsApp Business API) by Amuwa, Navi Mumbai: WhatsApp bulk messaging, AI chatbot, team inbox and AI CRM. Plans from ₹2,000 a month. Price: from ₹2,000 (per month, plus meta conversation charges).
+- [AIQR](https://amuwa.com/aiqr.html): AIQR by Amuwa turns every QR scan into an AI-powered WhatsApp conversation and a saved lead, with scan analytics for every location. Made in Navi Mumbai.
+- [AI Website](https://amuwa.com/ai-website.html): AI Website by Amuwa: fast, mobile-first websites with a 24/7 AI assistant, connected to WhatsApp API, AIQR and AI CRM, so visitors become enquiries.
+- [AI CRM](https://amuwa.com/ai-crm.html): Amuwa AI CRM collects leads from ads, WhatsApp API, AI calls, AIQR and your website, scores them with AI and follows up automatically. Custom plans.
+- [RCS Messaging](https://amuwa.com/rcs-messaging.html): RCS messaging by Amuwa: branded, verified messages with images, carousels and buttons in the customer's SMS inbox. A rich upgrade to bulk SMS. Price: ₹8,000 for 1 year (yearly plan only).
+- [Meta Ads](https://amuwa.com/meta-ads.html): Facebook and Instagram ads by Amuwa, Navi Mumbai, that turn interest into WhatsApp conversations. Campaign setup, targeting and reports from ₹5,000 a month. Price: from ₹5,000 (per month).
+- [AI Calling](https://amuwa.com/ai-calling.html): AI Calling by Amuwa: an AI voice agent that answers and makes calls 24/7 in Hindi, English, Marathi and more Indian languages, and saves every lead to your AI CRM. Price: from ₹8,000 (per month, plus ₹5 per minute and a one-time setup fee).
+- [Appointo](https://amuwa.com/appointo.html): Appointo by Amuwa automates appointment booking and WhatsApp reminders, cuts no-shows and keeps your calendar, services and customers in one place. Price: from ₹3,000 (per month).
+- [CrocoDial](https://amuwa.com/crocodial.html): CrocoDial by Amuwa tracks, manages and analyses your team's calls, connected with WhatsApp, so every conversation becomes an opportunity. ₹2,000 per year. Price: ₹2,000 for 1 year (yearly plan only).
+- [Business Automation](https://amuwa.com/business-automation.html): Business automation by Amuwa: automate replies, follow-ups, reports and workflows across WhatsApp API, AI CRM and Google Sheets. Setup from ₹5,000. Price: from ₹5,000 (starting setup price).
+- [Social Media Marketing](https://amuwa.com/social-media-marketing.html): Social media marketing by Amuwa, Navi Mumbai: content creation, posting, community engagement and reporting for Instagram and Facebook from ₹5,000 a month. Price: from ₹5,000 (per month).
+- [Ad Content Shoot](https://amuwa.com/ad-content-shoot.html): Product photography, reels and ad videos by Amuwa, Navi Mumbai, made to perform on Meta Ads, Instagram and WhatsApp campaigns.
+- [Meta Verification & Blue Tick](https://amuwa.com/meta-verification-blue-tick.html): Amuwa, an Official Meta Business Partner, handles Meta Business Verification and the blue tick application for your WhatsApp API and Instagram. Price: ₹35,000 one-time payment.
+
+## Frequently asked questions
+
+- **Is Amuwa an official WhatsApp API provider?** Yes. Amuwa Corporation is a WhatsApp API provider in India and an Official Meta Business Partner and Google Partner, based in Ulwe, Navi Mumbai, Maharashtra. We set up the official WhatsApp Business API with an AI chatbot, bulk messaging, a shared team inbox and the AI CRM.
+- **Can I add an AI chatbot to my WhatsApp?** Yes. With the WhatsApp API, an AI chatbot answers customer questions 24/7, shares prices and brochures, books appointments on Appointo and hands hot leads to your team, while every chat is saved to your AI CRM.
+- **What is WhatsApp bulk messaging?** WhatsApp bulk messaging means sending one message, such as an offer, a new collection or a reminder, to many customers at once. With the official WhatsApp API it is sent as a Meta-approved template to customers who agreed to hear from you, and each message can be personalised with the customer's name or order details.
+- **Is WhatsApp bulk messaging allowed?** Yes, when it is done through the official WhatsApp Business API. Messages must go to customers who opted in and use templates approved by Meta. Unofficial tools that blast messages from a normal WhatsApp number break WhatsApp's rules and often get the number banned. Amuwa sets up the official route for you.
+- **What is the difference between the WhatsApp API and the WhatsApp Business app?** The free WhatsApp Business app works on one phone with manual replies and small broadcast lists. The WhatsApp API (WhatsApp Business API) lets many team members share one number, adds AI chatbots and automatic replies, connects to your AI CRM and sends bulk messages at scale. Read the full comparison.
+- **How much does the WhatsApp API cost with Amuwa?** Amuwa's WhatsApp API plans start at ₹2,000 a month, ₹8,000 for 6 months or ₹12,000 for 12 months, with automation and support included. WhatsApp conversation charges are billed by Meta at Meta's rates. See WhatsApp API pricing.
+- **How many messages can I send at once?** Meta sets a daily limit on how many customers a business can start conversations with. The limit rises automatically as your number sends more messages and keeps a good quality rating. We verify your business and guide you so your limit grows safely.
+- **Do you provide the WhatsApp API in Navi Mumbai?** Yes. Amuwa Corporation is based in Ulwe, Navi Mumbai, and sets up the WhatsApp API for businesses across Navi Mumbai, Mumbai, Maharashtra and the rest of India. Setup is done online, so you don't need to visit our office.
+- **What is AIQR?** AIQR is an AI-powered QR code by Amuwa. When a customer scans it, WhatsApp opens and an AI assistant greets them, answers questions, shares brochures or prices, and saves their name and number as a lead.
+- **How is AIQR different from a normal QR code?** A normal QR code just opens a link. AIQR starts a WhatsApp conversation, replies with AI, saves every scan as a lead in your AI CRM and shows which location or poster brings the most scans.
+- **Where can I use AIQR?** On hoardings, standees, brochures, shop counters, restaurant tables, bills, packaging and newspaper ads. Each code can track its own location, so you can compare which spot works best.
+- **Does AIQR work with the WhatsApp API and AI CRM?** Yes. AIQR runs on the official WhatsApp API, and every scan is saved to the Amuwa AI CRM, so your team can follow up with each visitor.
+- **How much does AIQR cost?** AIQR is launching soon. Book a free demo or ask for early access, and we'll share the launch pricing with you first.
+- **What is an AI Website?** An AI Website is a fast, mobile-first business website from Amuwa with a built-in AI assistant. It answers visitors' questions 24/7, moves them to WhatsApp, and saves every enquiry to your AI CRM.
+- **How is an AI Website different from a normal website?** A normal website only shows information. An AI Website is built to bring enquiries: short forms, an assistant that replies at any hour, WhatsApp API and AIQR connected, and every lead recorded so your team can call back fast.
+- **Who is the AI Website for?** Businesses launching a new website, businesses whose old website brings few enquiries, brands running Meta Ads that need a landing page, and businesses with several locations.
+- **Does the AI Website connect to WhatsApp and the AI CRM?** Yes. Visitors can continue the chat on WhatsApp through the official WhatsApp API, and every form or chat enquiry goes straight into the Amuwa AI CRM.
+- **How much does an AI Website cost?** AI Website is coming soon, and pricing will be shared at launch. Book a free demo to join the early-access list.
+- **What is AI CRM?** AI CRM is Amuwa's customer relationship management software. It collects every lead in one place, shows the full history of messages and calls, scores leads with AI and sets follow-ups automatically, so no customer is missed.
+- **Which lead sources connect to the AI CRM?** Facebook and Instagram ads, the WhatsApp API, AI Calling, AIQR scans, your AI Website and website forms. Every source feeds one customer profile.
+- **How does the AI scoring work?** The AI looks at each lead's activity, such as replies, opened brochures, calls and visits, and gives a score. Your team sees who is ready to buy and calls them first.
+- **Can the AI CRM follow up on WhatsApp automatically?** Yes. It can send WhatsApp welcome messages, reminders and follow-ups through the WhatsApp API, and suggests the next best step for your team.
+- **How much does AI CRM cost?** AI CRM is priced as a custom plan based on your team size and needs. Book a free demo and we'll share a clear quote.
+- **What is RCS Messaging?** RCS (Rich Communication Services) messaging upgrades plain SMS into branded messages with your logo, verified business name, images, carousels and buttons. It arrives in the customer's default messaging app, with no extra app needed.
+- **How is RCS different from SMS?** SMS is text only and comes from a number or short code. RCS shows your verified brand, rich media and tap-to-act buttons, and reports delivered, read and clicked. Read RCS vs SMS.
+- **Can I send RCS bulk messaging campaigns?** Yes. Choose a customer list, design a rich message and send it to thousands of customers at once, then track deliveries, reads and button clicks.
+- **Which phones receive RCS messages?** RCS works on Android phones whose messaging app supports it, such as Google Messages. Ask us how to reach other customers in the same campaign.
+- **How much does RCS Messaging cost?** RCS Messaging costs ₹8,000 for 1 year (yearly plan only). Book a free demo with Amuwa, an Official Meta Business Partner and Google Partner in Navi Mumbai, and we'll share a clear quote.
+- **What is Appointo?** Appointo is Amuwa's online appointment booking software. Customers pick a free slot at any time, your calendar fills itself, and automatic WhatsApp and SMS reminders cut no-shows.
+- **Who is Appointo for?** Clinics, salons, spas, consultants, coaching classes, showrooms and any business that books appointments, site visits or demos.
+- **Does Appointo work with WhatsApp and the AI CRM?** Yes. A WhatsApp chatbot can book slots on Appointo, reminders go out on WhatsApp, and every booking is saved to the Amuwa AI CRM.
+- **How much does Appointo cost?** Appointo costs ₹3,000 a month with all features included, or ₹18,000 for 6 months and ₹36,000 for 12 months. See Appointo pricing.
+- **What is CrocoDial?** CrocoDial is Amuwa's call management software. It tracks incoming, outgoing and missed calls, keeps recordings and notes, and connects with WhatsApp so every call can turn into a sale.
+- **What happens to missed calls?** Every missed call automatically becomes a call-back task with a reminder, so no customer is forgotten.
+- **Can I see how my sales team performs?** Yes. CrocoDial shows calls per person every day, with recordings and notes, so managers can coach the team.
+- **How much does CrocoDial cost?** CrocoDial costs ₹2,000 for 1 year, with all features and updates included for the year. See CrocoDial pricing.
+- **What is business automation?** Business automation means repetitive work runs by itself using technology: replies, bookings, CRM updates, reminders and reports. Read our simple guide.
+- **What can Amuwa automate?** Instagram and WhatsApp replies with an AI chatbot, price lists on WhatsApp, bookings on Appointo, follow-ups and reminders, AI CRM updates and team alerts, across the WhatsApp API, Meta Ads, AIQR and Google Sheets.
+- **Does automation use an AI chatbot?** Yes, where it helps. The AI reads each message, works out what the customer wants and runs the right action, such as replying, booking a slot or assigning a salesperson.
+- **How much does business automation cost?** Setup starts from ₹5,000, and the final price depends on your business requirements. Amuwa works with businesses across India from Ulwe, Navi Mumbai.
+
+## Pages
+
+- [Home](https://amuwa.com/)
+- [Pricing](https://amuwa.com/pricing.html)
+- [About Amuwa](https://amuwa.com/about-us.html)
+- [Contact Amuwa: phone, WhatsApp, email, map and hours](https://amuwa.com/contact-us.html)
+- [Our core team](https://amuwa.com/team.html)
+- [Awards](https://amuwa.com/awards.html)
+- [Solutions by industry](https://amuwa.com/industries.html)
+- [Blog](https://amuwa.com/blogs.html)
+
+## Guides
+
+- [How to get the WhatsApp blue tick and Meta verification in India (2026)](https://amuwa.com/blog-whatsapp-blue-tick-meta-verification.html)
+- [How to choose a WhatsApp API provider in Mumbai and Navi Mumbai: a 10-point checklist](https://amuwa.com/blog-choose-whatsapp-api-provider-mumbai.html)
+- [WhatsApp marketing for real estate: how to turn enquiries into site visits](https://amuwa.com/blog-whatsapp-marketing-real-estate.html)
+- [5 ways AI calling helps you stop missing enquiries](https://amuwa.com/blog-ai-calling-after-hours.html)
+- [Click-to-WhatsApp ads: turning a scroll into a conversation](https://amuwa.com/blog-click-to-whatsapp-ads.html)
+- [From scan to conversation: how a QR code can start a WhatsApp chat](https://amuwa.com/blog-qr-to-whatsapp.html)
+- [RCS vs SMS: why rich messages get noticed](https://amuwa.com/blog-rcs-vs-sms.html)
+- [What is business automation? A simple guide for shop owners](https://amuwa.com/blog-what-is-business-automation.html)
+- [WhatsApp API price in India 2026: what you actually pay](https://amuwa.com/blog-whatsapp-api-price-india-2026.html)
+- [WhatsApp Business App vs WhatsApp Business API: which one does your business need?](https://amuwa.com/blog-whatsapp-app-vs-api.html)
+- [WhatsApp bulk messaging in India: how to send safely without getting blocked](https://amuwa.com/blog-whatsapp-bulk-messaging-guide.html)
+
+## Free tools
+- [Free WhatsApp growth audit](https://amuwa.com/free-whatsapp-audit.html): Amuwa checks how customers find and contact a business (Google listing, WhatsApp, Instagram, website) and shares quick wins on a free call. No cost or obligation.
+- [WhatsApp API cost calculator](https://amuwa.com/whatsapp-api-cost-calculator.html): estimate the monthly WhatsApp Business API cost: Amuwa's plan (from Rs 2,000 per month) plus Meta's message charges, which Meta sets.

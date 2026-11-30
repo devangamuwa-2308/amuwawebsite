@@ -1,0 +1,265 @@
+/* =====================================================================
+   Smoothness and speed (loaded last on every page)
+   ===================================================================== */
+
+/* Taps respond straight away on phones (no double-tap zoom delay, no grey flash) */
+a, button, summary, label, [role="button"], [role="tab"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Animations pause while their section is off screen (perf.js adds .is-off), and continue when you scroll back */
+.is-off,
+.is-off *,
+.is-off *::before,
+.is-off *::after {
+  animation-play-state: paused !important;
+}
+
+/* Phones and tablets ("lite" mode, set by perf.js): frosted glass without the live blur.
+   The blur is redrawn behind every glass panel on every scroll frame, which is the main cause of stutter on phones.
+   perf.js makes each panel's glass colour slightly more solid, so it still looks like glass. */
+html.lite:not(#_) *,
+html.lite:not(#_) *::before,
+html.lite:not(#_) *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+html.lite:not(#_) .hdr {
+  background: rgba(250, 251, 255, .97) !important;
+}
+
+html.lite:not(#_) .mcta {
+  background: rgba(255, 255, 255, .97) !important;
+}
+
+/* Smooth momentum scrolling inside sideways-scrolling rows on phones */
+html.lite [style*="overflow-x"],
+html.lite .pr-types,
+html.lite .cs-chips {
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Phones and tablets: the large blurred glows stay, but stand still (drifting blur is costly to redraw) */
+html.lite:not(#_) .lg-bg > i,
+html.lite:not(#_) .ghb > i,
+html.lite:not(#_) .jt-bg > i,
+html.lite:not(#_) .ln-orbs > i,
+html.lite:not(#_) .hzg-env > i,
+html.lite:not(#_) .lgh-bg > i,
+html.lite:not(#_) .gl-bg > i,
+html.lite:not(#_) .hz-bg > i,
+html.lite:not(#_) .ac-orbs > i,
+html.lite:not(#_) .fx-bg > i,
+html.lite:not(#_) .sp-orb {
+  animation: none !important;
+}
+
+/* Shine sweeps: same look, but moved with transform (handled by the graphics chip) instead of "left"
+   (which forced a full redraw on every frame). Each shine is 40% wide and travels from -60% to 130% = 475% of its own width. */
+.hz-glass .hz-panel::before {
+  animation-name: hzgSheenX;
+}
+
+.h2-creds > div::after,
+.ft-badges span::after {
+  animation-name: crShineX;
+}
+
+@keyframes hzgSheenX {
+  0%, 70% { transform: translateX(0) rotate(12deg); }
+  100% { transform: translateX(475%) rotate(12deg); }
+}
+
+@keyframes crShineX {
+  0%, 70% { transform: translateX(0) skewX(-18deg); }
+  100% { transform: translateX(475%) skewX(-18deg); }
+}
+
+/* "Launching soon" price card shine: same look, moved with transform (30% wide, -40% to 130% = 567% of its own width) */
+.pr-soon::after { animation-name: prSoonX; }
+@keyframes prSoonX {
+  0%, 55% { transform: translateX(0) skewX(-18deg); }
+  100% { transform: translateX(567%) skewX(-18deg); }
+}
+
+/* Phone menu opens over the page (it used to push the whole page down, forcing the browser to re-arrange
+   every element before showing the menu, which made the tap feel slow) */
+.hdr > .drawer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  box-shadow: 0 22px 34px -22px rgba(16, 24, 40, .38);
+}
+
+/* Small phones: nothing may be wider than the screen (a wider page can make phones zoom out to a "desktop" look) */
+.pm-stage, .pm-win { max-width: 100%; min-width: 0; }
+.pm-web .pm-body { overflow: hidden; }
+@media (max-width: 420px) {
+  .rs-tabs { overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .rs-tabs::-webkit-scrollbar { display: none; }
+  .rs-tabs button { padding: 9px 13px; flex: none; }
+}
+/* AI Website page mock-up on small phones: like a real phone website (logo + button, heading wraps) */
+@media (max-width: 480px) {
+  .ws-site nav span { display: none; }
+  .ws-site nav { justify-content: space-between; }
+  .ws-site nav u { white-space: nowrap; }
+  .ws-hero h4, .ws-hero p { white-space: normal; overflow-wrap: anywhere; }
+}
+/* the "New enquiry saved to AI CRM" note uses its natural width (it was squeezed into half the mock-up on phones) */
+.ws-toast { width: max-content; max-width: calc(100% - 24px); }
+@media (max-width: 480px) { .ws-toast { left: 12px; right: 12px; margin: 0 auto; } }
+
+/* ===== Top announcement bar ===== */
+/* drawn Indian flag (emoji flags show as the letters "IN" on Windows and many Android phones) */
+.abar .abar-num { display: inline-flex; align-items: center; gap: 6px; }
+.abar .abar-flag { flex: none; width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55); }
+
+/* Phones and small tablets: row 1 = announcement, row 2 = two equal buttons (Book a demo + number | Chat with our AI agent) */
+@media (max-width: 760px) {
+  .abar { font-size: .8rem; }
+  .abar .abar-in { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: 7px; min-height: 0; padding-top: 8px; padding-bottom: 9px; }
+  .abar .abar-note { justify-content: center; gap: 8px; max-width: 100%; white-space: nowrap; font-size: .8rem; line-height: 1.3; }
+  .abar .abar-new { padding: 2px 8px; font-size: .64rem; }
+  .abar .abar-r { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; max-width: 440px; }
+  .abar .abar-call,
+  .abar .abar-chat { box-sizing: border-box; min-height: 44px; margin: 0; padding: 6px 12px !important; border-radius: 14px; background: rgba(255, 255, 255, .14); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, .5); font: 600 .78rem/1.2 Poppins, sans-serif; text-decoration: none; }
+  .abar .abar-call { display: grid; grid-template-columns: auto auto; justify-content: center; align-items: center; column-gap: 8px; row-gap: 1px; text-align: left; white-space: nowrap; }
+  .abar .abar-call > .i { grid-row: 1 / span 2; width: 15px; height: 15px; }
+  .abar .abar-call .abar-l { display: block; font-size: .7rem; font-weight: 500; opacity: .9; }
+  .abar .abar-colon { display: none; }
+  .abar .abar-num { font-size: .78rem; font-weight: 700; gap: 5px; }
+  .abar .abar-flag { width: 15px; height: 10px; }
+  .abar .abar-chat { display: flex; align-items: center; justify-content: center; gap: 7px; text-align: center; }
+  .abar .abar-chat .i { width: 15px; height: 15px; }
+  .abar .abar-chat .abar-cl { display: inline; white-space: normal; }
+  .abar .abar-chat .abar-cs { display: none; }
+  .abar .abar-chat > .i:last-child { display: none; }
+}
+@media (max-width: 380px) {
+  .abar .abar-intro { display: none; }
+  .abar .abar-note .abar-dash, .abar .abar-note b { display: inline; }
+  .abar .abar-call, .abar .abar-chat { padding: 6px 8px !important; }
+  .abar .abar-call { column-gap: 6px; }
+  .abar .abar-num { font-size: .72rem; }
+  .abar .abar-flag { display: none; }
+  .abar .abar-chat .abar-cl { display: none; }
+  .abar .abar-chat .abar-cs { display: inline; }
+}
+
+/* LITE-AUTO:START: generated by tools/lite_css.py, do not edit by hand. Phones and tablets only (html.lite). */
+/* Transitions on phones: only movement and fading are animated; colour and shadow changes switch at once */
+html.lite:not(#_) *,html.lite:not(#_) *::before,html.lite:not(#_) *::after{transition-property:transform,opacity!important}
+/* Endless animations that repaint (colours, glows, gradients) stop on phones; moving and fading ones stay */
+html.lite:not(#_) .mk [data-step="0"] .qs-acrylic{animation:none!important}
+html.lite:not(#_) .cl-yes{animation:none!important}
+html.lite:not(#_) .cl-wave i{animation:none!important}
+html.lite:not(#_) .igd-typing i{animation:none!important}
+html.lite:not(#_) .tl2 .sw{animation:none!important}
+html.lite:not(#_) .hz-links path{animation:none!important}
+html.lite:not(#_) .hz-tools li.flip .sw{animation:none!important}
+html.lite:not(#_) .hp-wave i{animation:none!important}
+html.lite:not(#_) .wv-support .t i{animation:none!important}
+html.lite:not(#_) .wv-voice .bars i{animation:none!important}
+html.lite:not(#_) .af-n{animation:none!important}
+html.lite:not(#_) .cv-orb{animation:none!important}
+html.lite:not(#_) .cv-core::before,html.lite:not(#_) .cv-core::after{animation:none!important}
+html.lite:not(#_) .hz-era .hz-grad{animation:none!important}
+html.lite:not(#_) .h2-creds>div::after{animation:none!important}
+html.lite:not(#_) .ft-badges span::after{animation:none!important}
+html.lite:not(#_) .tm-ph{animation:none!important}
+html.lite:not(#_) .fx-ring{animation:none!important}
+html.lite:not(#_) .bulb{animation:none!important}
+html.lite:not(#_) .pm[data-cur="1"] [data-s="1"],html.lite:not(#_) .pm[data-cur="2"] [data-s="2"],html.lite:not(#_) .pm[data-cur="3"] [data-s="3"],html.lite:not(#_) .pm[data-cur="4"] [data-s="4"]{animation:none!important}
+html.lite:not(#_) .ac2-wave i{animation:none!important}
+html.lite:not(#_) .pm.in .cd-wave i{animation:none!important}
+html.lite:not(#_) .ba-lines path{animation:none!important}
+html.lite:not(#_) .sh-tl .ph{animation:none!important}
+html.lite:not(#_) .sp-cards li:hover::before,html.lite:not(#_) .sp-cards.in li::before{animation:none!important}
+html.lite:not(#_) .sp-cards .hb-v::after{animation:none!important}
+html.lite:not(#_) .pr-soon::after{animation:none!important}
+html.lite:not(#_) .pv-hub.in .pv-lines line{animation:none!important}
+html.lite:not(#_) .pv-flow.in .pv-sn{animation:none!important}
+html.lite:not(#_) .pv-flow.in .pv-sn i{animation:none!important}
+html.lite:not(#_) .hz-glass .hz-panel::before{animation:none!important}
+html.lite:not(#_) .ps-real-estate[data-mode="with"] .re-qr{animation:none!important}
+html.lite:not(#_) .ps-jewellery[data-mode="with"] .je-win>span{animation:none!important}
+html.lite:not(#_) .je-street i{animation:none!important}
+html.lite:not(#_) .ed-wave i{animation:none!important}
+html.lite:not(#_) .ps-fashion-retail[data-mode="with"] .fa-ring circle{animation:none!important}
+html.lite:not(#_) .ps-restaurants[data-mode="with"] .rs-qr{animation:none!important}
+html.lite:not(#_) .ec-belt{animation:none!important}
+html.lite:not(#_) .ec-cart{animation:none!important}
+html.lite:not(#_) .ps-travel-tourism[data-mode="with"] .tr-map path{animation:none!important}
+html.lite:not(#_) .ag-mic.on{animation:none!important}
+html.lite:not(#_) .ha-flow{animation:none!important}
+html.lite:not(#_) .gc-end.amu circle{animation:none!important}
+html.lite:not(#_) .ge-row::before{animation:none!important}
+html.lite:not(#_) .ge-v2 .ge-row::before{animation:none!important}
+/* LITE-AUTO:END */
+
+/* Phones: no Comet; the chat buttons say "Chat with us" and open the WhatsApp chatbot (laptops keep Comet and "Chat with our AI agent") */
+.abar-cw,.hz-cw{display:none}
+@media (max-width:760px){
+  html .abar .abar-chat .abar-cl,html .abar .abar-chat .abar-cs,html .abar .abar-chat span.abar-cs{display:none!important}
+  html .abar .abar-chat .abar-cw{display:inline!important}
+  .hz-chatbtn .hz-cl{display:none}.hz-chatbtn .hz-cw{display:inline}
+  html body .ag{display:none!important}
+}
+
+/* Phones (lite): smoother scrolling and faster opening
+   1. the header logo holds still (an endless spin kept a fresh frame going the whole time)
+   2. AI Calling demo messages fade and slide in instead of growing in height (height changes re-lay the page every frame)
+   3. sections further down the page are only drawn when the visitor scrolls near them; each remembers its size, so nothing jumps */
+html.lite:not(#_) .spin{animation:none!important}
+html.lite:not(#_) .ac-m{animation-name:acInLite!important;max-height:none;padding:7px 10px 18px;margin-top:0;overflow:visible}
+@keyframes acInLite{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+html.lite main > section ~ section,html.lite main > div > section ~ section{content-visibility:auto;contain-intrinsic-size:auto 900px}
+/* 4. Team photo rings: a plain round shadow instead of a drop-shadow filter (the filter re-blurred each photo as it scrolled in) */
+html.lite:not(#_) .ld-ring{filter:none!important;border-radius:50%;box-shadow:0 18px 26px -16px rgba(59,91,196,.42)}
+/* before jumping to a section (#contact and similar), the whole page is drawn so the jump lands exactly */
+html.lite.cv-off main > section ~ section,html.lite.cv-off main > div > section ~ section{content-visibility:visible}
+
+/* ===== Phone bottom bar, tidied: solid white, a clear top edge, the demo button plus equal, readable tabs ===== */
+@media (max-width:760px){
+  html.lite:not(#_) body .mcta,html:not(#_) body .mcta{background:#fff!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+    gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));border-top:1px solid #E6E8EF;box-shadow:0 -10px 24px -18px rgba(16,24,40,.35)}
+  html:not(#_) body .mcta-btn{flex:1 1 auto;min-width:0;min-height:50px;padding:0 14px;font-size:.93rem;white-space:nowrap;box-shadow:0 8px 16px -10px rgba(198,40,40,.7)}
+  html:not(#_) body .mcta-tab{flex:0 1 78px;width:auto;min-width:60px;min-height:52px;gap:4px;border-radius:12px;color:#2B3245;font:600 .74rem/1.1 Poppins,system-ui,sans-serif;text-align:center}
+  html:not(#_) body .mcta-tab .i{width:24px;height:24px;color:#3B5BC4;stroke-width:1.9}
+  html:not(#_) body .mcta-tab span{display:block;white-space:nowrap}
+  html:not(#_) body .mcta-tab:active{background:#EEF1FB}
+}
+@media (max-width:359px){html:not(#_) body .mcta-btn{font-size:.84rem;padding:0 10px;gap:5px}html:not(#_) body .mcta-btn .i{display:none}}
+
+.pf.rel ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}.pf.rel li a{color:#2E4AA8;font-weight:600;text-decoration:none}.pf.rel li a:hover{text-decoration:underline}
+
+/* footer: 4 columns now that Pricing is gone */
+@media (min-width:861px){.ft-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ===== Phone fixes: address, legal links, sub-tag line, bottom bar ===== */
+@media (max-width:860px){
+  /* footer address: every line starts at the same left edge, next to the pin icon */
+  .ft .ft-c li{text-align:left;align-items:flex-start}
+  .ft .cl-adr{align-items:flex-start;text-align:left}
+  .ft .cl-adr span{white-space:normal}
+  .ft .ft-hrs{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+  /* copyright line: legal links side by side, centred, no stray dots */
+  .ft-bot p{text-align:center}
+  .ft-legal{font-size:0;display:flex;justify-content:center;flex-wrap:wrap;gap:0 22px}
+  .ft-legal a{font-size:.9rem}
+}
+@media (max-width:900px){
+  /* home sub-tag line: two balanced lines, no single-word leftovers */
+  .h3-sub{max-width:none;margin-left:auto;margin-right:auto;font-size:clamp(.86rem,3.85vw,1.05rem)}
+  .h3-sub span{white-space:nowrap}.h3-sub .h3-br{display:block}
+}
+@media (max-width:760px){
+  /* bottom bar: demo button fills the space, Services and Pricing are equal and centred */
+  html:not(#_) body .mcta{justify-content:stretch;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+  html:not(#_) body .mcta-btn{flex:1 1 0;min-width:0;justify-content:center}
+  html:not(#_) body .mcta-tab{flex:0 0 72px;width:72px;min-width:72px;justify-content:center;align-items:center}
+}
