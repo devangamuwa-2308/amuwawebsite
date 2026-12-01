@@ -110,3 +110,10 @@
 ## Free tools
 - [Free WhatsApp growth audit](https://amuwa.com/free-whatsapp-audit.html): Amuwa checks how customers find and contact a business (Google listing, WhatsApp, Instagram, website) and shares quick wins on a free call. No cost or obligation.
 - [WhatsApp API cost calculator](https://amuwa.com/whatsapp-api-cost-calculator.html): estimate the monthly WhatsApp Business API cost: Amuwa's plan (from Rs 2,000 per month) plus Meta's message charges, which Meta sets.
+
+## WhatsApp API guides and local pages
+- [WhatsApp Business API in India: a simple guide](https://amuwa.com/whatsapp-business-api-india-guide.html)
+- [WhatsApp API provider in Navi Mumbai](https://amuwa.com/whatsapp-api-provider-navi-mumbai.html)
+- [WhatsApp API provider for Mumbai businesses](https://amuwa.com/whatsapp-api-provider-mumbai.html)
+- [WhatsApp API cost calculator](https://amuwa.com/whatsapp-api-cost-calculator.html)
+- [Full version of this file for AI assistants](https://amuwa.com/llms-full.txt)
