@@ -263,3 +263,6 @@ html.lite.cv-off main > section ~ section,html.lite.cv-off main > div > section 
   html:not(#_) body .mcta-btn{flex:1 1 0;min-width:0;justify-content:center}
   html:not(#_) body .mcta-tab{flex:0 0 72px;width:72px;min-width:72px;justify-content:center;align-items:center}
 }
+
+/* footer column headings are links now */
+.ft-h a{color:inherit;text-decoration:none}.ft-h a:hover{text-decoration:underline}

@@ -19,4 +19,4 @@ Allow: /
 Disallow: /google-apps-script/
 
 Sitemap: https://amuwa.com/sitemap.xml
-# AI-readable summary: https://amuwa.com/llms.txt
+# AI-readable summary: https://amuwa.com/llms.txt (full text: https://amuwa.com/llms-full.txt)
