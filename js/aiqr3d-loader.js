@@ -5,7 +5,9 @@ function off(){r.classList.remove("aq3d-on")}
 if(!r.classList.contains("aq3d-on"))return;
 if(c.saveData||/(^|-)2g$/.test(c.effectiveType||"")){off();return}
 var me=document.currentScript,v=(me&&/[?&]v=(\d+)/.exec(me.src)||[])[1]||"",box=document.getElementById("aq-bookbox");
+/* the page names the (fingerprinted) 3D file on this script tag as data-src; skip it on slow phone connections too */
+if(/(^|-)3g$/.test(c.effectiveType||"")&&matchMedia("(max-width:900px)").matches){off();return}
 if(!box||!("IntersectionObserver" in window)){off();return}
 window.AIQR_QR="assets/img/aiqr-code.webp";
-function go(){var s=document.createElement("script");s.src="js/aiqr3d.js"+(v?"?v="+v:"");s.onerror=off;document.head.appendChild(s)}
+function go(){var s=document.createElement("script");s.src=(me&&me.getAttribute("data-src"))||"js/aiqr3d.js"+(v?"?v="+v:"");s.onerror=off;document.head.appendChild(s)}
 var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();go()}},{rootMargin:"1500px 0px"});io.observe(box)})();

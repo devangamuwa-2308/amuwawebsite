@@ -3,7 +3,11 @@
   "use strict";
   var root = document.documentElement;
   /* the chat script sits next to this file, whatever the page address (also on the 404 page) */
-  var me = document.currentScript && document.currentScript.src, agentSrc = me ? me.replace(/perf\.js(\?.*)?$/, "agent.js") : "js/agent.js?v=202611301237";
+  /* where the chat scripts live: the page names them on this script tag (data-agent / data-chatbot), because the build gives
+     every file a fingerprinted name; the fallback keeps working if a page was not built */
+  var tag = document.currentScript, me = tag && tag.src,
+      agentSrc = (tag && tag.getAttribute("data-agent")) || (me ? me.replace(/perf(\.[0-9a-f]{8})?\.js(\?.*)?$/, "agent.js") : "js/agent.js"),
+      chatSrc = (tag && tag.getAttribute("data-chatbot")) || agentSrc.replace(/agent(\.[0-9a-f]{8})?\.js(\?.*)?$/, "chatbot.js");
   var small = window.matchMedia("(max-width: 900px)").matches || window.matchMedia("(hover: none) and (pointer: coarse)").matches;
 
   /* 1. Phones and tablets: "lite" mode is switched on by a tiny script at the top of each page, so it applies from the
@@ -21,11 +25,11 @@
 
   /* 3. The chat assistant loads just after the page has finished loading, so pages open faster */
   function loadAgent() {
-    if (document.querySelector(".ag") || document.querySelector('script[src$="js/agent.js?v=202611301237"]')) return;
-    function go() { var s = document.createElement("script"); s.src = agentSrc; document.body.appendChild(s); }
+    if (document.querySelector(".ag") || document.querySelector("script[data-aw-agent]")) return;
+    function go() { var s = document.createElement("script"); s.src = agentSrc; s.setAttribute("data-aw-agent", ""); document.body.appendChild(s); }
     if (window.AmuwaBot) return go();
     /* the chatbot engine (same menu and answers as the WhatsApp chatbot) loads first, then Comet */
-    var e = document.createElement("script"); e.src = agentSrc.replace(/agent\.js$/, "chatbot.js"); e.onload = go; e.onerror = go; document.body.appendChild(e);
+    var e = document.createElement("script"); e.src = chatSrc; e.onload = go; e.onerror = go; document.body.appendChild(e);
   }
   /* phones (760 px and narrower): no Comet; "Chat with us" opens the WhatsApp chatbot instead. Comet loads if the screen becomes wider. */
   var phone = window.matchMedia ? matchMedia("(max-width: 760px)") : null;

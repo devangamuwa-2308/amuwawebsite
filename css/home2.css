@@ -181,3 +181,5 @@
 /* demo tabs centred (still scrolls sideways on narrow phones without cutting off the first tab) */
 .h2-tabs{justify-content:center}
 @media (max-width:600px){.h2-tabs{justify-content:flex-start}.h2-tab:first-child{margin-left:auto}.h2-tab:last-child{margin-right:auto}}
+
+.h2-fc-adr{grid-column:1/-1;display:flex;align-items:flex-start;justify-content:center;gap:8px;margin:2px 0 0;padding:12px 14px;border-radius:14px;background:#F6F8FD;color:#333A47;font-size:.88rem;line-height:1.45;text-align:left;text-decoration:none}.h2-fc-adr .i{flex:none;margin-top:2px;color:#5E35B1}.h2-fc-adr:hover span{text-decoration:underline}
