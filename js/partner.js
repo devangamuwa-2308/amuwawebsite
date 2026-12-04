@@ -117,19 +117,19 @@
     var C = window.AMUWA_CONFIG || {}, o = cOpt(), wo = wcc.options[wcc.selectedIndex], type = chosen().value;
     var phone = o.dataset.cc + " " + ph.value, whatsapp = wa.value ? wo.dataset.cc + " " + wa.value : "", city = loc.value.trim();
     var pref = ($('input[name="contact_pref"]:checked', form) || {}).value || "";
-    var data = {   // key order = column order in the "Business Partners" tab
+    var data = {                                   // key order = column order in the "Business Partners" tab
       form: "Business Partners",
-      partnership: type, name: name.value.trim(), phone: phone, whatsapp: whatsapp || "Same as mobile",
-      email: email.value.trim().toLowerCase(), city: city, contact_pref: pref,
-      service: "Business Partner (" + type + ")", country: o.dataset.name, business: "",
-      message: ["WhatsApp: " + (whatsapp && whatsapp !== phone ? whatsapp : "same as mobile"),
-                "Preferred contact: " + (pref || "not chosen")].join("\n"),             // for older script versions without the partner columns
+      name: name.value.trim(), phone: phone, email: email.value.trim().toLowerCase(),
+      whatsapp: whatsapp && whatsapp !== phone ? whatsapp : "Same as mobile",
+      location: city, partnership: type, contact_pref: pref || "Not chosen",
+      country: o.dataset.name,
+      service: "Business Partner (" + type + ")",  // used in the team alert and the customer's thank-you email
+      source: "Business Partner",
       page: location.pathname.split("/").pop() || "business-partner.html",
       submitted_at: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
-      consent: "Agreed to be contacted by phone, WhatsApp and email (Business Partner form)",
-      source: "Business Partner"
+      consent: "Agreed to be contacted by phone, WhatsApp and email (Business Partner form)"
     };
-    var key = [data.phone, type, data.message].join("|");
+    var key = [data.phone, type, data.email, data.whatsapp, data.location, data.contact_pref].join("|");
     if (key !== lastKey) { pendingId = newId(); lastKey = key; }   // same details = same id, so a retry never adds a second row
     data.submission_id = pendingId;
     var CALL = " Please try again, or call " + (C.PHONE || "+91 99307 60924") + " or WhatsApp us.";
