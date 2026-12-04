@@ -117,17 +117,17 @@
     var C = window.AMUWA_CONFIG || {}, o = cOpt(), wo = wcc.options[wcc.selectedIndex], type = chosen().value;
     var phone = o.dataset.cc + " " + ph.value, whatsapp = wa.value ? wo.dataset.cc + " " + wa.value : "", city = loc.value.trim();
     var pref = ($('input[name="contact_pref"]:checked', form) || {}).value || "";
-    var data = {
+    var data = {   // key order = column order in the "Business Partners" tab
       form: "Business Partners",
-      name: name.value.trim(), country: o.dataset.name, phone: phone,
-      email: email.value.trim().toLowerCase(), business: "", city: city,                // "City" column
-      service: "Business Partner (" + type + ")",                                        // "Interested in" column
+      partnership: type, name: name.value.trim(), phone: phone, whatsapp: whatsapp || "Same as mobile",
+      email: email.value.trim().toLowerCase(), city: city, contact_pref: pref,
+      service: "Business Partner (" + type + ")", country: o.dataset.name, business: "",
       message: ["WhatsApp: " + (whatsapp && whatsapp !== phone ? whatsapp : "same as mobile"),
-                "Preferred contact: " + (pref || "not chosen")].join("\n"),              // kept in Message so nothing is lost
+                "Preferred contact: " + (pref || "not chosen")].join("\n"),             // for older script versions without the partner columns
       page: location.pathname.split("/").pop() || "business-partner.html",
       submitted_at: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
       consent: "Agreed to be contacted by phone, WhatsApp and email (Business Partner form)",
-      partnership: type, whatsapp: whatsapp, contact_pref: pref, source: "Business Partner"   // own columns once the Apps Script lists them
+      source: "Business Partner"
     };
     var key = [data.phone, type, data.message].join("|");
     if (key !== lastKey) { pendingId = newId(); lastKey = key; }   // same details = same id, so a retry never adds a second row
