@@ -22,7 +22,7 @@
   };
 
   /* ---------- which links open the popup ---------- */
-  var DEMO_RE = /(^|\s)book (a )?(free )?demo$/i;
+  var DEMO_RE = /(^|\s)book (a )?(free )?(\d+[- ]minute )?demo$/i;   // also "Book a free 30-minute demo"
   var JOIN_RE = /^(want to be part of the team\?\s*)?join (our team|the team|us)$/i;
   function kindOf(a) {
     var forced = a.getAttribute("data-popup");
