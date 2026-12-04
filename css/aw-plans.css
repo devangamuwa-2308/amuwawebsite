@@ -26,3 +26,12 @@
 #ai-website.pr-svc{display:block}
 #ai-website.pr-svc .pr-head{margin-bottom:8px}
 #ai-website.pr-svc .awp{grid-column:1/-1}
+/* tier sections (AIQR, Social Media, Meta Ads) use the same 3-card layout as the former AI Website block */
+.pr-svc.awp-svc{display:block}
+.pr-svc.awp-svc .pr-head{margin-bottom:8px}
+.pr-svc.awp-svc .awp{grid-column:1/-1}
+.awp-card .awp-for{min-height:1.4em}
+.pr-price .pr-from{font-size:.42em;font-weight:600;letter-spacing:0;color:#5A6175;margin-right:.2em;vertical-align:.35em}
+/* AI CRM: make the custom-plan message stand out */
+.pr-badge.pr-hl{background:linear-gradient(135deg,#3B5BC4,#6A3FC0);color:#fff;font-weight:700;letter-spacing:.02em;padding:7px 16px;box-shadow:0 8px 18px -10px rgba(59,91,196,.7)}
+.pr-unit.pr-hl-note{margin-top:12px;padding:10px 14px;border-radius:14px;background:#EEF1FF;border-left:4px solid #3B5BC4;color:#2B3A8A;font-weight:600;line-height:1.45}

@@ -107,15 +107,53 @@ RewriteRule ^index\.html$ / [R=301,L]
   Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://assets.calendly.com; img-src 'self' data: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://*.clarity.ms https://script.google.com https://script.googleusercontent.com https://*.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.googletagmanager.com; frame-src https://calendly.com https://maps.google.com https://www.google.com https://www.youtube.com"
   # Block browser features this site never uses
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
-  <FilesMatch "\.(css|js|woff2|png|jpe?g|gif|webp|svg|ico|mp4)$">
-    Header set Cache-Control "public, max-age=2592000"
+
+  # ---- Browser caching: a returning visitor should download almost nothing ----
+  # (Rules further down override rules above for the same file.)
+  # 1. Pages (HTML): the browser keeps a copy but asks the server "has this changed?" on every visit. If not, the
+  #    answer is a tiny "304 Not Modified" and the page opens from the saved copy. This also means a page and the
+  #    CSS/JS files it names always belong to the same deploy, so a visitor can never see new HTML with old styles.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  <FilesMatch "\.(xml|txt)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  # 2. Source CSS/JS without a fingerprint in the name (css/light.css, js/app.js): always check, never trust a stale copy.
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # 3. Fingerprinted CSS/JS (css/site.3fa9c1d2.css, js/app.8b21e0aa.js, made by tools/build.py): the name changes
+  #    whenever the content changes, so these can be kept for a year without asking again.
+  <FilesMatch "\.[0-9a-f]{8}\.(css|js)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # 4. Fonts never change under the same name.
+  <FilesMatch "\.woff2$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  # 5. Images and videos: 30 days, and for one more day the browser may show its copy while it checks for a newer one.
+  #    (If you replace a picture, give the new file a new name.)
+  <FilesMatch "\.(png|jpe?g|gif|webp|avif|svg|ico|mp4)$">
+    Header set Cache-Control "public, max-age=2592000, stale-while-revalidate=86400"
   </FilesMatch>
 </IfModule>
+
+# Same file name, same content: one stable validator, so "304 Not Modified" works on every server in a hosting cluster
+FileETag MTime Size
 # Modern image format used by the website (some older servers do not know it)
 <IfModule mod_mime.c>
   AddType image/webp .webp
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
+  AddType text/javascript .js
 </IfModule>
 
+# Compression: smaller files over mobile data. Brotli where the server has it (about 15 to 20% smaller than gzip), gzip otherwise.
+# Includes text/javascript, which the old list missed (many servers label .js that way, so scripts went out uncompressed).
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml application/xml application/manifest+json
+</IfModule>
 <IfModule mod_deflate.c>
-  AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript application/json image/svg+xml application/xml
+  AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/x-javascript application/json image/svg+xml application/xml application/manifest+json
 </IfModule>
