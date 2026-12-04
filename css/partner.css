@@ -91,3 +91,4 @@
 @media (prefers-reduced-motion:reduce){.bp-opt,.bp-opt-ic,.bp-opt-tick{transition:none}.bp-opt:hover{transform:none}.bp-submit.sending .bp-bl::before{animation-duration:2s}}
 #choose,#bp-pick,#bp-details{scroll-margin-top:96px}
 @media (max-width:600px){.bp-ph select{width:118px;max-width:none;padding-left:10px;padding-right:6px}}
+@media (max-width:600px){#bp-details{scroll-margin-top:70px}}

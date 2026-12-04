@@ -27,6 +27,16 @@
     btnLabel.textContent = label();
   }
   radios.forEach(function (r) { r.addEventListener("change", sync); });
+  /* phones: after tapping an option, glide down to the form (keyboard users stay where they are) */
+  var tapped = false, phone = matchMedia("(max-width: 600px)"), still = matchMedia("(prefers-reduced-motion: reduce)");
+  $$(".bp-opt").forEach(function (o) { o.addEventListener("pointerdown", function () { tapped = true; }); });
+  radios.forEach(function (r) {
+    r.addEventListener("change", function () {
+      if (!tapped || !phone.matches) { tapped = false; return; }
+      tapped = false;
+      setTimeout(function () { card.scrollIntoView({ behavior: still.matches ? "auto" : "smooth", block: "start" }); }, 260);   // a moment to see the tick first
+    });
+  });
   /* a link such as business-partner.html?type=franchise or #franchise opens with that option chosen */
   (function () {
     var q = (location.search.match(/[?&]type=([\w-]+)/) || [])[1] || location.hash.slice(1);
