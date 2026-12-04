@@ -71,3 +71,73 @@
 
 /* mobile: show only 5 FAQs (About, Compatibility, Support, Data, Trust); all 8 stay on desktop */
 @media (max-width:900px){#faq .fq.fq-desk{display:none}}
+
+/* ===== Glassmorphism hero ===== */
+/* soft Amuwa-coloured light behind the glass, so the frosting has something to blur */
+.h3{background:radial-gradient(900px 520px at 50% -12%,#fff 0%,rgba(255,255,255,0) 70%),linear-gradient(180deg,#FBF9FF 0%,#F2F0FA 100%)}
+.h3::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(420px 360px at 66% 30%,rgba(109,63,208,.20),transparent 70%),
+    radial-gradient(380px 320px at 90% 70%,rgba(59,91,196,.18),transparent 70%),
+    radial-gradient(360px 300px at 74% 88%,rgba(229,72,62,.12),transparent 70%),
+    radial-gradient(520px 340px at 18% 62%,rgba(59,91,196,.08),transparent 72%)}
+.h3-grid{position:relative;z-index:1}
+.h3-glow{display:none}
+.h3-mid{container-type:inline-size}
+/* the headline always fits its own column, whatever the zoom or font */
+.h3 h1{font-size:clamp(1.9rem,min(3vw,6.6cqi),3.1rem)}
+@media (max-width:1100px){.h3 h1{font-size:clamp(1.2rem,min(6.7vw,7cqi),2.5rem)}}
+
+.h3{--glass:linear-gradient(160deg,rgba(255,255,255,.80),rgba(255,255,255,.52));
+  --edge:inset 0 1px 0 rgba(255,255,255,.95),inset 0 0 0 1px rgba(255,255,255,.55);
+  --depth:0 1px 2px rgba(40,30,90,.05),0 10px 22px -10px rgba(40,30,90,.14),0 34px 64px -30px rgba(60,40,140,.32);
+  --depth-hi:0 2px 4px rgba(40,30,90,.06),0 18px 32px -12px rgba(40,30,90,.18),0 54px 90px -32px rgba(60,40,140,.40)}
+.h3-ph,.h3-fc{background:var(--glass);-webkit-backdrop-filter:blur(26px) saturate(160%);backdrop-filter:blur(26px) saturate(160%);
+  border:1px solid rgba(255,255,255,.8);box-shadow:var(--edge),var(--depth)}
+.h3-hd{background:rgba(242,238,252,.55);border-bottom-color:rgba(255,255,255,.7)}
+.h3-chip:not([aria-pressed=true]){background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
+  border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -10px rgba(40,30,90,.25)}
+
+/* tilt and glare toward the pointer (added by hero3.js on computers with a mouse) */
+.h3 [data-tilt]{will-change:transform}
+.h3 [data-tilt].tg-on{transform:perspective(900px) rotateX(var(--trx,0deg)) rotateY(var(--try,0deg)) translateY(-3px)!important;transition:transform .12s linear,box-shadow .3s!important;box-shadow:var(--edge),var(--depth-hi);animation-play-state:paused}
+.h3 [data-tilt].tg-out{transform:perspective(900px) rotateX(0deg) rotateY(0deg)!important;transition:transform .45s cubic-bezier(.23,1,.32,1)!important}
+.h3 .tg-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;transition:opacity .3s;
+  background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.6),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light}
+.h3 [data-tilt].tg-on .tg-glare{opacity:1}
+
+/* browsers without backdrop blur: keep the cards readable */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.h3-ph,.h3-fc{background:rgba(255,255,255,.94)}.h3-chip:not([aria-pressed=true]){background:#fff}}
+/* phones and tablets: lighter blur so scrolling stays smooth */
+html.lite .h3-ph,html.lite .h3-fc{-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)}
+html.lite .h3-chip:not([aria-pressed=true]){-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(255,255,255,.78)}
+@media (max-width:1100px){.h3::before{background:
+    radial-gradient(320px 300px at 30% 46%,rgba(109,63,208,.16),transparent 70%),
+    radial-gradient(300px 280px at 80% 70%,rgba(59,91,196,.16),transparent 70%),
+    radial-gradient(260px 240px at 30% 90%,rgba(229,72,62,.10),transparent 70%)}}
+
+/* ===== Glass frame: the whole hero sits in one frosted rectangle ===== */
+/* drawn on ::before (not on the grid itself) so the cards inside still blur the colour behind the frame */
+.h3-grid{width:calc(100% - 48px);margin:30px auto 40px;isolation:isolate}
+.h3-grid::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:32px;
+  background:linear-gradient(150deg,rgba(255,255,255,.62),rgba(255,255,255,.30));
+  -webkit-backdrop-filter:blur(22px) saturate(150%);backdrop-filter:blur(22px) saturate(150%);
+  border:1px solid rgba(255,255,255,.85);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 1px 2px rgba(40,30,90,.04),0 30px 70px -36px rgba(60,40,140,.30)}
+/* stronger colour behind the frame so the frosting reads as glass */
+.h3::before{background:
+    radial-gradient(460px 380px at 12% 18%,rgba(59,91,196,.20),transparent 70%),
+    radial-gradient(440px 380px at 64% 26%,rgba(109,63,208,.24),transparent 70%),
+    radial-gradient(420px 340px at 92% 74%,rgba(59,91,196,.20),transparent 70%),
+    radial-gradient(400px 320px at 38% 96%,rgba(229,72,62,.14),transparent 70%)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.h3-grid::before{background:rgba(255,255,255,.82)}}
+html.lite .h3-grid::before{-webkit-backdrop-filter:blur(12px) saturate(140%);backdrop-filter:blur(12px) saturate(140%)}
+@media (max-width:1100px){
+  .h3-grid{width:calc(100% - 28px);margin:16px auto 24px;padding:26px 16px 30px}
+  .h3-grid::before{border-radius:26px}
+  .h3::before{background:
+    radial-gradient(300px 280px at 18% 12%,rgba(59,91,196,.18),transparent 70%),
+    radial-gradient(320px 300px at 80% 40%,rgba(109,63,208,.20),transparent 70%),
+    radial-gradient(300px 280px at 20% 72%,rgba(59,91,196,.16),transparent 70%),
+    radial-gradient(280px 260px at 80% 92%,rgba(229,72,62,.12),transparent 70%)}}
+@media (max-width:380px){.h3-grid{width:calc(100% - 20px);padding:22px 12px 26px}.h3-grid::before{border-radius:22px}}
