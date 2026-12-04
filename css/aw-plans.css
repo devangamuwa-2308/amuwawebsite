@@ -23,9 +23,6 @@
 .pr-svc .awp{margin-top:clamp(18px,2.4vw,28px);width:100%}
 .awp-note{margin:22px 0 0;text-align:center;color:#5A6175;font-size:.95rem}
 .awp-note a{color:#3B5BC4;font-weight:600}
-#ai-website.pr-svc{display:block}
-#ai-website.pr-svc .pr-head{margin-bottom:8px}
-#ai-website.pr-svc .awp{grid-column:1/-1}
 /* tier sections (AIQR, Social Media, Meta Ads) use the same 3-card layout as the former AI Website block */
 .pr-svc.awp-svc{display:block}
 .pr-svc.awp-svc .pr-head{margin-bottom:8px}
