@@ -10,7 +10,7 @@
   var choice = $(".bp-choice", form), none = $(".bp-choice-none", form), set = $(".bp-choice-set", form);
   var btn = $(".bp-submit", form), btnLabel = $(".bp-bl", btn), msg = $(".bp-msg", form);
   var card = $("#bp-details"), thanks = $(".bp-thanks", card);
-  var name = $("#bp-name"), cc = $("#bp-cc"), ph = $("#bp-phone"), email = $("#bp-email"), prof = $("#bp-prof"), text = $("#bp-msg"), hp = $(".bp-hp", form);
+  var name = $("#bp-name"), cc = $("#bp-cc"), ph = $("#bp-phone"), email = $("#bp-email"), wcc = $("#bp-wcc"), wa = $("#bp-wa"), loc = $("#bp-loc"), hp = $(".bp-hp", form);
 
   /* ---------- the four options ---------- */
   function chosen() { var r = radios.filter(function (x) { return x.checked; })[0]; return r || null; }
@@ -53,7 +53,11 @@
     $("#bp-phone-h").textContent = (lo === hi ? lo : lo + " to " + hi) + " digits, without " + o.dataset.cc;
     if (ph.value.length > hi) ph.value = ph.value.slice(0, hi);
   }
-  cc.addEventListener("change", function () { applyCC(); if (ph.value) checkPhone(); }); applyCC();
+  var wccTouched = false;
+  wcc.addEventListener("change", function () { wccTouched = true; wa.maxLength = +wcc.options[wcc.selectedIndex].dataset.max; if (wa.value) checkWa(); });
+  cc.addEventListener("change", function () { applyCC(); if (ph.value) checkPhone(); if (!wccTouched) { wcc.value = cc.value; wa.maxLength = +cOpt().dataset.max; } }); applyCC();
+  wa.maxLength = 10; wa.placeholder = "WhatsApp number";
+  wa.addEventListener("input", function () { wa.value = wa.value.replace(/\D/g, "").slice(0, wa.maxLength); });
   ph.addEventListener("input", function () { ph.value = ph.value.replace(/\D/g, "").slice(0, ph.maxLength); });
   function setErr(input, errId, m) {
     var f = input.closest(".bp-f"); f.classList.toggle("bad", !!m);
@@ -67,7 +71,13 @@
       m = o.value === "IN" ? "Enter a 10-digit Indian mobile number starting with 6, 7, 8 or 9." : "Enter a " + (lo === hi ? lo : lo + " to " + hi) + "-digit number for " + o.dataset.name + ", without " + o.dataset.cc + ".";
     return setErr(ph, "bp-phone-e", m);
   }
-  function checkMail() { var v = email.value.trim(); return setErr(email, "bp-email-e", v && !EMAIL.test(v) ? "Enter a valid email address, for example name@company.com, or leave it empty." : ""); }
+  function checkMail() { var v = email.value.trim(); return setErr(email, "bp-email-e", !v ? "Enter your email address." : !EMAIL.test(v) ? "Enter a valid email address, for example name@company.com." : ""); }
+  function checkWa() {
+    var o = wcc.options[wcc.selectedIndex], lo = +o.dataset.min, hi = +o.dataset.max, v = wa.value.trim(), m = "";
+    if (v && (v.length < lo || v.length > hi || (o.value === "IN" && !/^[6-9]/.test(v))))
+      m = o.value === "IN" ? "Enter a 10-digit Indian WhatsApp number starting with 6, 7, 8 or 9, or leave it empty." : "Enter a " + (lo === hi ? lo : lo + " to " + hi) + "-digit number for " + o.dataset.name + ", or leave it empty.";
+    return setErr(wa, "bp-wa-e", m);
+  }
   function checkPick() {
     if (chosen()) return true;
     pick.classList.add("bad"); pickErr.textContent = "Choose one of the four partnership options to continue."; return false;
@@ -75,6 +85,7 @@
   name.addEventListener("blur", function () { if (name.value) checkName(); });
   ph.addEventListener("blur", function () { if (ph.value) checkPhone(); });
   email.addEventListener("blur", function () { if (email.value) checkMail(); });
+  wa.addEventListener("blur", function () { if (wa.value) checkWa(); });
   form.addEventListener("input", function (e) {
     var f = e.target.closest(".bp-f.bad"); if (!f) return;
     f.classList.remove("bad"); var err = $(".bp-ferr", f); if (err) err.textContent = ""; e.target.setAttribute("aria-invalid", "false");
@@ -99,21 +110,24 @@
     e.preventDefault();
     if (sending) return;                                   // a second click while saving does nothing
     msg.textContent = "";
-    var okPick = checkPick(), ok = [checkName(), checkPhone(), checkMail()].every(Boolean);
+    var okPick = checkPick(), ok = [checkName(), checkPhone(), checkMail(), checkWa()].every(Boolean);
     if (!okPick) { pick.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); radios[0].focus({ preventScroll: true }); return; }
     if (!ok) { var bad = $(".bp-f.bad input, .bp-f.bad select", form); if (bad) bad.focus(); return; }
     if (hp.value) return;
-    var C = window.AMUWA_CONFIG || {}, o = cOpt(), type = chosen().value, profession = prof.value.trim(), note = text.value.trim();
+    var C = window.AMUWA_CONFIG || {}, o = cOpt(), wo = wcc.options[wcc.selectedIndex], type = chosen().value;
+    var phone = o.dataset.cc + " " + ph.value, whatsapp = wa.value ? wo.dataset.cc + " " + wa.value : "", city = loc.value.trim();
+    var pref = ($('input[name="contact_pref"]:checked', form) || {}).value || "";
     var data = {
       form: "Business Partners",
-      name: name.value.trim(), country: o.dataset.name, phone: o.dataset.cc + " " + ph.value,
-      email: email.value.trim().toLowerCase(), business: "",
-      service: "Business Partner (" + type + ")",                                       // "Interested in" column
-      message: (profession ? "Profession: " + profession + (note ? "\n\n" : "") : "") + note,  // profession kept in Message so it is never lost
+      name: name.value.trim(), country: o.dataset.name, phone: phone,
+      email: email.value.trim().toLowerCase(), business: "", city: city,                // "City" column
+      service: "Business Partner (" + type + ")",                                        // "Interested in" column
+      message: ["WhatsApp: " + (whatsapp && whatsapp !== phone ? whatsapp : "same as mobile"),
+                "Preferred contact: " + (pref || "not chosen")].join("\n"),              // kept in Message so nothing is lost
       page: location.pathname.split("/").pop() || "business-partner.html",
       submitted_at: new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" }),
       consent: "Agreed to be contacted by phone, WhatsApp and email (Business Partner form)",
-      partnership: type, profession: profession, source: "Business Partner"             // own columns once the Apps Script lists them
+      partnership: type, whatsapp: whatsapp, contact_pref: pref, source: "Business Partner"   // own columns once the Apps Script lists them
     };
     var key = [data.phone, type, data.message].join("|");
     if (key !== lastKey) { pendingId = newId(); lastKey = key; }   // same details = same id, so a retry never adds a second row
@@ -123,7 +137,7 @@
     function done() {
       sending = false; pendingId = null; lastKey = ""; busy(false);
       if (window.amuwaTrack) window.amuwaTrack("generate_lead", { form: "business_partner", partnership: type });
-      $(".bp-thanks-p", thanks).textContent = "Thank you, " + data.name.split(/\s+/)[0] + ". We've received your " + type + " enquiry.";
+      $(".bp-thanks-p", thanks).textContent = "Thank you, " + data.name.split(/\s+/)[0] + ". We've received your " + type + " enquiry." + (pref ? " We'll contact you by " + (pref === "Phone call" ? "phone" : pref) + "." : "");
       form.hidden = true; thanks.hidden = false; thanks.focus({ preventScroll: true });
       card.scrollIntoView({ behavior: "auto", block: "nearest" });
     }
@@ -139,7 +153,7 @@
     }).catch(function () { fail("Your enquiry couldn't be sent, so it wasn't saved. Check your internet connection." + CALL); });
   });
   $(".bp-again", thanks).addEventListener("click", function () {
-    form.reset(); applyCC(); radios.forEach(function (r) { r.checked = false; }); sync();
+    form.reset(); wccTouched = false; applyCC(); wa.maxLength = 10; radios.forEach(function (r) { r.checked = false; }); sync();
     $$(".bp-f.bad", form).forEach(function (f) { f.classList.remove("bad"); });
     $$(".bp-ferr", form).forEach(function (p) { p.textContent = ""; });
     thanks.hidden = true; form.hidden = false; pick.scrollIntoView({ block: "start" }); radios[0].focus({ preventScroll: true });

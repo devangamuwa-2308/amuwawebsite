@@ -92,3 +92,16 @@
 #choose,#bp-pick,#bp-details{scroll-margin-top:96px}
 @media (max-width:600px){.bp-ph select{width:118px;max-width:none;padding-left:10px;padding-right:6px}}
 @media (max-width:600px){#bp-details{scroll-margin-top:70px}}
+/* preferred contact method: three pill choices */
+.bp-pref{margin:0;padding:0;border:0;min-width:0}
+.bp-pref legend{display:block;margin:0 0 8px;padding:0;font-size:.88rem;font-weight:600;color:#2B3245}
+.bp-pref-opts{display:flex;flex-wrap:wrap;gap:8px}
+.bp-pref-opts label{position:relative;cursor:pointer}
+.bp-pref-opts input{position:absolute;opacity:0;width:1px;height:1px}
+.bp-pref-opts span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border:1.5px solid #D5DAEA;border-radius:999px;background:#fff;font-size:.92rem;font-weight:500;color:#2B3245;transition:border-color .2s,background-color .2s,color .2s}
+.bp-pref-opts input:checked+span{border-color:#3B5BC4;background:#EEF1FA;color:#3B5BC4}
+.bp-pref-opts input:focus-visible+span{outline:3px solid #3B5BC4;outline-offset:2px}
+.bp-more{margin:12px 0 0;font-size:.9rem;color:#545B6B}
+.bp-more a,.bp-tc a{color:#3B5BC4;font-weight:500;text-decoration:underline;text-underline-offset:2px}
+.bp-tc{margin:-4px 0 0;font-size:.85rem;color:#545B6B}
+@media (max-width:600px){.bp-pref-opts{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.bp-pref-opts span{justify-content:center;padding:0 6px;width:100%;box-sizing:border-box;font-size:.88rem}}
