@@ -3,7 +3,7 @@ window.AMUWA_CONFIG = {
   /* Keep false on the live website. true = forms always show "Thank you" even when nothing was saved (testing only). */
   DEMO_MODE: false,
   /* Google Apps Script web app that saves the contact, newsletter and job forms to your Google Sheet */
-  SHEET_URL: "https://script.google.com/macros/s/AKfycbzysCmKhH5483NYPk4xMaqCi--otufY_JvMCGazabNO6JkgbIbbgm2LQuNvB26DonPAIg/exec",
+  SHEET_URL: "https://script.google.com/macros/s/AKfycbzvdXxRwlrZ0P3FCXhq7BLI76ZqJOMMPh1tuX9RFPwTKQSWGomOGr2KeqouLaRhemp8fg/exec",
   /* Supabase: every contact, audit, chat and newsletter submission is also saved to your Supabase tables (leave both empty to switch off).
      Only the publishable key goes here. It is safe in a browser because Row Level Security lets visitors add rows but never read them. */
   /* Supabase is OFF for now. To switch it on later, set the two values below (project URL and publishable key). */
