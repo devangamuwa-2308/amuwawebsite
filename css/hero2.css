@@ -317,7 +317,7 @@
 .ac-chip .ac-i{font-size:17px;color:#9AA0B4;transition:color .2s}
 .ac-chip:hover{box-shadow:0 0 0 1px #C9C3E8}
 .ac-chip.on{background:#5E35B1;color:#fff;box-shadow:0 10px 20px -12px rgba(94,53,177,.8)}.ac-chip.on .ac-i{color:#fff}
-.ac-set{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:22px}
+.ac-set{display:grid;grid-template-columns:minmax(0,440px);justify-content:center;align-items:center;gap:22px}   /* only the "With Amuwa Automation" phone */
 .ac-set[hidden]{display:none}
 .ac-col{display:flex;flex-direction:column;align-items:center;gap:12px}
 .ac-cap{display:inline-flex;align-items:center;gap:8px;margin:0;font-size:.95rem;font-weight:700;border-radius:999px;padding:7px 16px}
@@ -473,7 +473,6 @@
   .ac{display:flex;flex-direction:column}
   .ac-glass .ac-stage{padding:16px 10px}
   .ac-vs{display:none}
-  .ac[data-side="bad"] .ac-col:last-child,.ac[data-side="good"] .ac-col:first-of-type{display:none}
 }
 @media (max-width:820px){.ac-orbs{inset:-30px 0}}
 
@@ -534,12 +533,6 @@
   .hz-done ul{justify-items:center}
 }
 @media (max-width:820px){.hz-phone .hp-time{display:flex;flex-direction:column;align-items:flex-start;gap:2px}.hz-phone .hp-time small{font-size:12px}}
-/* phones: show only the "With Amuwa Automation" phone, easier to follow */
-@media (max-width:820px){
-  .ac .ac-mtog,.ac .ac-vs{display:none!important}
-  .ac .ac-set .ac-col:first-of-type{display:none!important}
-  .ac .ac-set .ac-col:last-child{display:flex!important}
-}
 
 /* Hero in 3D (above 820 px): the phone turns toward the visitor, the dashboard leans back, the tags float; the scene follows the mouse a little */
 @media (min-width:821px){

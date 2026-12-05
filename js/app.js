@@ -285,6 +285,12 @@
     }
     function loop() { clearTimeout(timer); if (!visible || reduce) return;
       timer = setTimeout(function () { if (Date.now() > paused) set(ps.getAttribute("data-mode") === "with" ? "without" : "with"); loop(); }, ps.getAttribute("data-mode") === "with" ? 7000 : 5000); }
+    /* only the "With Amuwa" scene is shown now: play it once when it comes into view, no switching back */
+    if (!ps.querySelector('.ps-tog [data-m="without"]')) {
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es, o) { if (es[0].isIntersecting) { set("with"); o.disconnect(); } }, { threshold: .3 }).observe(ps);
+      else set("with");
+      return;
+    }
     btns.forEach(function (b) { b.addEventListener("click", function () { set(b.getAttribute("data-m")); paused = Date.now() + 15000; loop(); }); });
     if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
       var v = es[0].isIntersecting;

@@ -277,3 +277,9 @@
 .ps-stage .au-car .pv-i{width:1em;height:1em}
 @media (max-width:860px){.ec-wa{white-space:normal;width:max-content;max-width:88%;text-align:center}}
 .ec-belt{overflow:hidden}
+
+/* only "With Amuwa" is shown now: the former switch is a fixed label */
+.ps-tog.ps-tog-one{gap:0}
+.ps-tog span[data-m]{display:inline-flex;align-items:center;gap:7px;font:600 .9rem Poppins,sans-serif;border-radius:999px;padding:9px 16px}
+.ps-tog span[data-m] .pv-i{width:16px;height:16px}
+@media (max-width:480px){.ps-tog span[data-m]{padding:8px 11px;font-size:.8rem}}
