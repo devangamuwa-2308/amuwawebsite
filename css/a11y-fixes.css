@@ -112,3 +112,45 @@ html.ctp-lock{padding-right:var(--ctp-sb,0)}
 @media (max-width:760px){.abar .abar-join{padding:9px 14px!important;box-shadow:0 4px 14px rgba(211,47,47,.35)!important}}
 html body .abar .abar-join{background:#D32F2F!important;color:#fff!important;box-shadow:0 4px 14px rgba(211,47,47,.35)!important}
 html body .abar .abar-join:hover,html body .abar .abar-join:focus-visible{background:#B71C1C!important}
+
+/* ===== Colour contrast: text that was too light to read easily now meets WCAG AA (4.5:1, or 3:1 for large text).
+   Each rule overrides one existing rule with the same selector; card colours are deepened, not replaced. ===== */
+html .ap2-row span{color:#6c7491}
+html .ba-runs{color:#c24400}
+html .bcat, html .more, html .pf .more, html .pg-tag, html .founder .pg-tag{color:color-mix(in srgb,color-mix(in srgb,var(--c,#C62828) 70%,#000) 90%,#000)}
+html .c2-in{color:#636d90}
+html .c2-side small{color:#697498}
+html .c3-days span{color:#666d89}
+html .cc-note{color:#6f7584}
+html .cc-row label small{color:#6f7584}
+html .chips i{color:#005ffa}
+html .cr-next button{background-color:#178540!important}
+html .cu-k{color:color-mix(in srgb,var(--c) 80%,#000)}
+html .ed-empty{color:#6c7491}
+html .fa-f label small{color:#6f7584}
+html .fa-fine{color:#6f7584}
+html .fx-badge.b2{color:#bf5600}
+html .fx-badge.b3{color:#996d00}
+html .ge-c a{color:color-mix(in srgb,var(--c) 62%,#000)}
+html .ge-st{color:color-mix(in srgb,var(--c) 60%,#000)}
+html .gx-now span{color:color-mix(in srgb,var(--gd) 90%,#000)}
+html .gx-was{color:#6f7584}
+html .gx-was span{color:#6d7587}
+html .ho-leg .ho-chip.bad{color:#c24400}
+html .hw-tag{color:color-mix(in srgb,var(--c) 86%,#000)}
+html .pm-bar span{color:#686e7c}
+html .pm-h b{background-color:#e22521!important}
+html .ps-comp b{color:#bf5600}
+html .ps-tog button{color:#686e7c}
+html .rcx-card u{color:#1568d6}
+html .sh-phone u{color:#e22521}
+html .sm-days{color:#6c7491}
+html .sv-chip.on span{background-color:#526fcb!important}
+html .ux-tab[aria-selected="true"]{color:color-mix(in srgb,var(--c,#3B5BC4) 96%,#000)}
+html .wa-it em{color:#6c7491}
+html .wa-it small{color:#686e7c}
+html .wa-it.new em{background-color:#178540!important}
+html .ws-hero u{background-color:#178540!important}
+html .ev.in .ev-s[style*="--c:#039BE5"] .ev-era{background:#027bb5}
+html .ev.in .ev-s[style*="--c:#E53935"] .ev-era{background:#e22521}
+html .ev-era{background-color:#697498}   /* grey "not reached yet" state */
