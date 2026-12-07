@@ -98,14 +98,6 @@
 .h3-chip:not([aria-pressed=true]){background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(14px) saturate(150%);backdrop-filter:blur(14px) saturate(150%);
   border-color:rgba(255,255,255,.85);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 6px 16px -10px rgba(40,30,90,.25)}
 
-/* tilt and glare toward the pointer (added by hero3.js on computers with a mouse) */
-.h3 [data-tilt]{will-change:transform}
-.h3 [data-tilt].tg-on{transform:perspective(900px) rotateX(var(--trx,0deg)) rotateY(var(--try,0deg)) translateY(-3px)!important;transition:transform .12s linear,box-shadow .3s!important;box-shadow:var(--edge),var(--depth-hi);animation-play-state:paused}
-.h3 [data-tilt].tg-out{transform:perspective(900px) rotateX(0deg) rotateY(0deg)!important;transition:transform .45s cubic-bezier(.23,1,.32,1)!important}
-.h3 .tg-glare{position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:4;opacity:0;transition:opacity .3s;
-  background:radial-gradient(300px circle at var(--gx,50%) var(--gy,0%),rgba(255,255,255,.6),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light}
-.h3 [data-tilt].tg-on .tg-glare{opacity:1}
-
 /* browsers without backdrop blur: keep the cards readable */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.h3-ph,.h3-fc{background:rgba(255,255,255,.94)}.h3-chip:not([aria-pressed=true]){background:#fff}}
 /* phones and tablets: lighter blur so scrolling stays smooth */

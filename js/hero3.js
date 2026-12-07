@@ -28,28 +28,3 @@
   D.forEach(function (d, i) { var b = document.createElement("button"); b.className = "h3-chip"; b.type = "button"; b.textContent = d.n; b.onclick = function () { auto = false; show(i); }; chips.appendChild(b); });
   show(0);
 })();
-
-/* Glass hero: on a computer with a mouse, the chat card and floating cards tilt slightly toward the pointer, with a soft glare */
-(function () {
-  "use strict";
-  if (!matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  Array.prototype.forEach.call(document.querySelectorAll(".h3-ph, .h3-fc"), function (el) {
-    el.setAttribute("data-tilt", "");
-    var g = document.createElement("span"); g.className = "tg-glare"; g.setAttribute("aria-hidden", "true"); el.appendChild(g);
-    var raf = 0, outT = 0, max = el.offsetWidth > 300 ? 4 : 7;       // the big chat card tilts less
-    el.addEventListener("pointermove", function (e) {
-      var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(function () {
-        el.classList.remove("tg-out"); el.classList.add("tg-on");
-        el.style.setProperty("--try", ((x - .5) * max * 2).toFixed(2) + "deg");
-        el.style.setProperty("--trx", ((.5 - y) * max * 2).toFixed(2) + "deg");
-        el.style.setProperty("--gx", (x * 100).toFixed(1) + "%"); el.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-      });
-    });
-    el.addEventListener("pointerleave", function () {
-      cancelAnimationFrame(raf); el.classList.remove("tg-on"); el.classList.add("tg-out");
-      clearTimeout(outT); outT = setTimeout(function () { el.classList.remove("tg-out"); }, 460);
-    });
-  });
-})();
