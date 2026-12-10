@@ -110,7 +110,7 @@ function quoteHtml(){
   return '<h5>My quote</h5><ul>'+items.map(function(x){return '<li>'+esc(x.k)+'<span>'+price(x.P)+'</span></li>';}).join("")+'</ul><div class="prw-qt">Starting total<span>'+inr(sum)+(custom?" + custom":"")+'</span></div>'+
     '<a class="prw-wa" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener">Send this quote on WhatsApp</a><small>One-time, monthly and yearly prices added together, before GST. Our team confirms the final quote after a free demo.</small>';
 }
-function setCount(n){count=n;$$(".prw-qb b",root).forEach(function(b){b.textContent=n;b.classList.toggle("prw-on",n>0);b.classList.remove("prw-bump");void b.offsetWidth;b.classList.add("prw-bump");});
+function setCount(n){count=n;$$(".prw-stq i",root).forEach(function(i){i.textContent=n;i.classList.toggle("prw-on",n>0);});$$(".prw-qb b",root).forEach(function(b){b.textContent=n;b.classList.toggle("prw-on",n>0);b.classList.remove("prw-bump");void b.offsetWidth;b.classList.add("prw-bump");});
   $$(".prw-quote",root).forEach(function(q){q.innerHTML=quoteHtml();});}
 function fly(el,target,delay){if(still)return;setTimeout(function(){var r=el.getBoundingClientRect(),t=target.getBoundingClientRect(),f=el.cloneNode(true);f.className="prw-flyer";
   f.style.cssText+=";left:"+r.left+"px;top:"+r.top+"px;width:"+r.width+"px;height:"+r.height+"px;background:"+el.style.background;document.body.appendChild(f);
@@ -133,7 +133,7 @@ function Runway(sec){
   el.innerHTML='<div class="prw-run"><div class="prw-floor"></div>'+sec.items.map(function(it){return '<span id="'+it.anchor+'" class="prw-anc" aria-hidden="true"></span>';}).join("")+
     '<div class="prw-ttl"><small><i></i>'+sec.no+' · '+sec.name.toUpperCase()+'</small><h3 id="'+sec.id+'-h">'+esc(sec.title)+'</h3><p>'+esc(sec.sub)+' Tap a pin to see how it works.</p></div>'+
     '<div class="prw-models"></div><div class="prw-pins"></div><div class="prw-ctrl"><button class="prw-arw prw-prev" type="button" aria-label="Previous service">'+ARW+'</button><div class="prw-tl" role="tablist" aria-label="'+sec.name+' services"></div>'+
-    '<button class="prw-arw prw-pp" type="button" aria-label="Pause autoplay"><svg viewBox="0 0 14 14">'+PAUSE+'</svg></button><button class="prw-arw prw-next" type="button" aria-label="Next service">'+ARWN+'</button></div></div>'+
+    '<button class="prw-arw prw-pp" type="button" aria-label="Pause autoplay"><svg viewBox="0 0 14 14">'+PAUSE+'</svg></button><button class="prw-arw prw-next" type="button" aria-label="Next service">'+ARWN+'</button></div>'+'<div class="prw-strip" aria-label="Selected service and price"><div class="prw-st1"><b class="prw-stn"></b><button class="prw-stq" type="button" aria-label="Open my quote">'+QICON+'Quote <i>0</i></button></div>'+'<div class="prw-st2"><div class="prw-stv" aria-live="polite"><span class="prw-stp"></span><small class="prw-stu"></small></div><button class="prw-sta" type="button"></button></div><div class="prw-stc" role="radiogroup" aria-label="Plans"></div></div></div>'+
     '<aside class="prw-side" aria-label="'+sec.name+' prices" style="position:relative"><div class="prw-sh"><h4 class="prw-name"></h4><button class="prw-qb" type="button" aria-expanded="false" aria-label="My quote">'+QICON+'My quote<b>0</b></button></div>'+
     '<div class="prw-quote" role="dialog" aria-label="My quote"></div><p class="prw-tag"></p><div class="prw-plans" role="radiogroup" aria-label="Plans"></div><p class="prw-hl" hidden></p><ul class="prw-inc"></ul>'+
     '<div class="prw-sum"><div><b>Selected plan</b><small class="prw-sn"></small></div><div class="prw-pr"><s class="prw-nt"></s><span class="prw-tot">₹0</span></div></div>'+
@@ -151,8 +151,10 @@ function Runway(sec){
   this.pins=[0,1,2].map(function(){var p=document.createElement("button");p.type="button";p.className="prw-pin";p.innerHTML='<span class="prw-tip"></span>';
     p.addEventListener("click",function(e){e.stopPropagation();p.classList.toggle("prw-show");});pinsEl.appendChild(p);return p;});
   var wrap=function(x){return ((x+N/2)%N+N)%N-N/2;};
-  this.measure=function(){var W=run.clientWidth,H=run.clientHeight,narrow=innerWidth<=820;if(!W||!H)return;var MH=Math.min(H*(narrow?.66:.705),W*(narrow?1.05:.92));
-    self.G={MH:MH,MW:MH*421/634,U:MH/634,CX:W*(narrow?.5:.523),FEET:H*(narrow?.86:.85)};el.style.setProperty("--mh",MH+"px");el.style.setProperty("--mw",self.G.MW+"px");self.render();self.placePins();};
+  this.measure=function(){var W=run.clientWidth,H=run.clientHeight,narrow=innerWidth<=820;if(!W||!H)return;
+    var sh=narrow?strip.offsetHeight:0,top=narrow?$(".prw-ttl",el).offsetHeight+28:0,FEET=narrow?H-sh-44-30:H*.85;el.style.setProperty("--sth",sh+"px");
+    var MH=narrow?Math.min(H*.66,(FEET-top)/0.92,W*1.05):Math.min(H*.705,W*.92);
+    self.G={MH:MH,MW:MH*421/634,U:MH/634,CX:W*(narrow?.5:.523),FEET:FEET};el.style.setProperty("--mh",MH+"px");el.style.setProperty("--mw",self.G.MW+"px");self.render();self.placePins();};
   this.render=function(){var G=self.G;if(!G)return;self.models.forEach(function(m,i){var d=wrap(i-self.pos),a=Math.abs(d),r=rowAt(a);
     m.style.transform="translate3d("+(G.CX+Math.sign(d)*r[1]*G.U)+"px,"+(G.FEET-r[3]*G.U-G.MH)+"px,0) scale("+r[2]+")";
     m.style.filter=a<.01?"none":"blur("+(r[4]*Math.max(.6,G.U)).toFixed(2)+"px) brightness("+r[5].toFixed(3)+")";m.style.opacity=r[6];m.style.zIndex=100-Math.round(a*10);m.classList.toggle("c",a<.5);});};
@@ -165,7 +167,7 @@ function Runway(sec){
   this.go=function(i,dir,instant){i=((i%N)+N)%N;var d=wrap(i-self.pos);if(dir&&Math.abs(Math.abs(d)-N/2)<1e-6)d=N/2*dir;
     if(Math.abs(d)<1e-6&&!self.tw)return;var from=self.pos,to=self.pos+d,dur=instant||still?0:760+(Math.max(1,Math.abs(Math.round(d)))-1)*140,t0=performance.now();
     if(self.tw){cancelAnimationFrame(self.tw.raf);tweening--;}var changed=i!==self.active;self.active=i;self.hidePins();
-    if(changed)self.swap();self.timeline();self.auto();$(".prw-floor",el).style.background="radial-gradient(closest-side,"+sec.items[i].tone+",transparent)";
+    if(changed){self.sel=Math.max(0,sec.items[i].plans.findIndex(function(p){return p.best;}));self.strip();self.swap();}self.timeline();self.auto();$(".prw-floor",el).style.background="radial-gradient(closest-side,"+sec.items[i].tone+",transparent)";
     self.tw={raf:0};tweening++;
     (function step(t){var k=dur?Math.min(1,(t-t0)/dur):1;self.pos=from+(to-from)*ease(k);self.render();if(k<1)self.tw.raf=requestAnimationFrame(step);else{self.pos=to;self.render();self.tw=null;tweening--;self.showPins();}})(t0);};
   /* price panel */
@@ -186,13 +188,26 @@ function Runway(sec){
   var shown=0,craf=0;
   this.count=function(v,pre){cancelAnimationFrame(craf);var a=shown,t0=performance.now(),tot=$(".prw-tot",side);
     (function f(t){var k=still?1:Math.min(1,(t-t0)/600),e=1-Math.pow(1-k,3);shown=a+(v-a)*e;tot.textContent=pre+inr(shown);if(k<1)craf=requestAnimationFrame(f);})(t0);};
+  var strip=$(".prw-strip",el),stc=$(".prw-stc",strip);
+  this.strip=function(){var it=sec.items[self.active],P=it.plans[self.sel]||it.plans[0];
+    $(".prw-stn",strip).innerHTML=esc(it.name)+(it.soon?'<span class="prw-soon">'+esc(it.soon)+'</span>':'');
+    $(".prw-stp",strip).textContent=price(P);$(".prw-stu",strip).textContent=P.u.split(" · ")[0];
+    var key=it.name+"|"+it.plans.length;if(stc.dataset.k!==key){stc.dataset.k=key;stc.innerHTML=it.plans.length<2?'':it.plans.map(function(Q,k){return '<button type="button" role="radio" class="prw-chip" data-k="'+k+'">'+esc(Q.n)+' <span>'+price(Q)+'</span></button>';}).join("");}
+    stc.hidden=it.plans.length<2;$$(".prw-chip",stc).forEach(function(c,k){c.setAttribute("aria-checked",k===self.sel);});
+    var cc=$$(".prw-chip",stc)[self.sel];if(cc){var l=cc.offsetLeft-12;if(l<stc.scrollLeft||cc.offsetLeft+cc.offsetWidth>stc.scrollLeft+stc.clientWidth)stc.scrollTo({left:Math.max(0,l),behavior:still?"auto":"smooth"});}
+    var on=!!quote[qkey(it,P)],a=$(".prw-sta",strip);a.classList.toggle("prw-on",on);a.textContent=on?"✓ Added":"+ Add";a.setAttribute("aria-label",(on?"Remove ":"Add ")+it.name+" "+P.n+(on?" from":" to")+" my quote");};
+  stc.addEventListener("click",function(e){var c=e.target.closest(".prw-chip");if(!c)return;var k=+c.dataset.k;if(side.classList.contains("prw-swap")){self.sel=k;self.strip();return;}self.pick(k);});
+  // the site's floating WhatsApp button would sit on the strip's + Add: hide it while a strip is on screen
+  if("IntersectionObserver" in window)new IntersectionObserver(function(es){es.forEach(function(e){self.stripSeen=e.isIntersecting;});document.documentElement.classList.toggle("prw-strip-on",innerWidth<=820&&RW.some(function(r){return r.stripSeen;}));},{threshold:0.01}).observe(strip);
+  $(".prw-sta",strip).addEventListener("click",function(){self.toggle(self.sel);});
+  $(".prw-stq",strip).addEventListener("click",function(e){e.stopPropagation();side.scrollIntoView({behavior:still?"auto":"smooth",block:"start"});setTimeout(function(){qp.classList.add("prw-open");qb.setAttribute("aria-expanded","true");},still?0:450);});
   this.pick=function(k){var it=sec.items[self.active],P=it.plans[k];self.sel=k;self.cards.forEach(function(c,j){c.classList.toggle("prw-sel",j===k);c.setAttribute("aria-checked",j===k);});
     $(".prw-sn",side).textContent=it.name+" · "+P.n;$(".prw-nt",side).textContent=P.u.split(" · ")[0];
-    if(P.p==null){cancelAnimationFrame(craf);$(".prw-tot",side).textContent="Custom";}else self.count(P.p,P.from?"From ":"");self.sync();};
+    if(P.p==null){cancelAnimationFrame(craf);$(".prw-tot",side).textContent="Custom";}else self.count(P.p,P.from?"From ":"");self.sync();self.strip();};
   this.sync=function(){var it=sec.items[self.active];self.cards.forEach(function(c,k){var on=!!quote[qkey(it,it.plans[k])];$(".prw-plus",c).classList.toggle("prw-on",on);});
-    $(".prw-cl",side).textContent=quote[qkey(it,it.plans[self.sel])]?"IN YOUR QUOTE":"ADD TO MY QUOTE";};
+    $(".prw-cl",side).textContent=quote[qkey(it,it.plans[self.sel])]?"IN YOUR QUOTE":"ADD TO MY QUOTE";self.strip();};
   this.toggle=function(k){var it=sec.items[self.active],P=it.plans[k],kk=qkey(it,P);
-    if(quote[kk]){delete quote[kk];setCount(count-1);toast("Removed from your quote");}else{quote[kk]=P;fly($(".prw-th",self.cards[k]),qb);setTimeout(function(){setCount(count+1);},still?0:700);toast(kk+" added to your quote");}
+    if(quote[kk]){delete quote[kk];setCount(count-1);toast("Removed from your quote");}else{quote[kk]=P;if(innerWidth>820)fly($(".prw-th",self.cards[k]),qb);setTimeout(function(){setCount(count+1);},still?0:700);toast(kk+" added to your quote");}
     RW.forEach(function(r){r.sync();});};
   $(".prw-cta",side).addEventListener("click",function(){var c=this;c.classList.remove("prw-sweep");void c.offsetWidth;c.classList.add("prw-sweep");var it=sec.items[self.active],P=it.plans[self.sel],kk=qkey(it,P);
     if(quote[kk]){toast("Already in your quote");return;}quote[kk]=P;fly($(".prw-th",self.cards[self.sel]),qb);setTimeout(function(){setCount(count+1);},still?0:700);toast(kk+" added to your quote");RW.forEach(function(r){r.sync();});});
