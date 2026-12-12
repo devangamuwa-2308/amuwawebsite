@@ -55,7 +55,18 @@ function importSheetToSupabase() {
       }
       var timeUp = Date.now() - started > 4.5 * 60 * 1000;
       if (batch.length >= 100 || r === last || timeUp) {
-        if (batch.length) { sbInsert_(url, key, cfg.table, batch); copied += batch.length; batch = []; }
+        if (batch.length) {
+          try { sbInsert_(url, key, cfg.table, batch); }
+          catch (err) {
+            /* an older newsletter table that already holds the same email twice cannot skip repeats: leave this tab, carry on with the rest */
+            if (cfg.table === "newsletter_subscribers" && /unique or exclusion constraint/i.test(String(err))) {
+              report.push(cfg.tab + ": skipped, because the Supabase newsletter table already has repeated emails. Remove the repeats there, run setup.sql again, then run this again.");
+              batch = []; copied = -1; break;
+            }
+            throw err;
+          }
+          copied += batch.length; batch = [];
+        }
         props.setProperty(doneKey, String(r));
         if (timeUp && r < last) {
           report.push(cfg.tab + ": copied " + copied + " rows so far" + (cvs ? " and " + cvs + " CVs" : ""));
@@ -64,6 +75,7 @@ function importSheetToSupabase() {
         }
       }
     }
+    if (copied < 0) continue;
     report.push(cfg.tab + ": " + copied + " rows sent" + (cvs ? ", " + cvs + " CV files copied" : "") + " (rows already in Supabase are skipped, never doubled)");
   }
   Logger.log(report.join("\n") + "\n\nDone. Open Supabase > Table Editor to see the rows.");
