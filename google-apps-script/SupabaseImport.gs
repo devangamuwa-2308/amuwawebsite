@@ -38,8 +38,13 @@ var SB_COLUMNS = {
 
 function importSheetToSupabase() {
   var props = PropertiesService.getScriptProperties();
-  var url = String(props.getProperty("SUPABASE_URL") || "").replace(/\/+$/, ""), key = props.getProperty("SUPABASE_SECRET_KEY");
+  /* spaces, line breaks or quotes copied around a value are removed */
+  var url = String(props.getProperty("SUPABASE_URL") || "").replace(/["'\s]/g, "").replace(/\/+$/, "");
+  var key = String(props.getProperty("SUPABASE_SECRET_KEY") || "").replace(/["'\s]/g, "");
   if (!url || !key) throw new Error("Add the Script properties SUPABASE_URL and SUPABASE_SECRET_KEY first (Project Settings > Script properties).");
+  if (!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)) throw new Error("SUPABASE_URL should look like https://abcdefgh.supabase.co (it is: " + url + ")");
+  if (key.indexOf("sb_secret_") !== 0) throw new Error("SUPABASE_SECRET_KEY must start with sb_secret_ (it starts with " + key.slice(0, 12) + "...). Copy the Secret key, not the publishable key.");
+  Logger.log("Using " + url + " with the secret key " + key.slice(0, 14) + "... (" + key.length + " characters)");
   var started = Date.now(), ss = book_(), report = [];
   for (var t = 0; t < SB_TABS.length; t++) {
     var cfg = SB_TABS[t], sh = ss.getSheetByName(cfg.tab);
@@ -138,6 +143,7 @@ function sbInsert_(url, key, table, rows) {
     payload: JSON.stringify(rows)
   });
   var code = res.getResponseCode();
+  if (code === 401) throw new Error("Supabase did not accept the secret key (401). In Supabase > Project Settings > API Keys > Secret keys, click the copy icon next to the key, paste it again as SUPABASE_SECRET_KEY, save, and run again. If that key was deleted or replaced, use the current one.");
   if (code >= 300) throw new Error("Supabase refused the rows for " + table + " (" + code + "): " + res.getContentText().slice(0, 400));
 }
 
