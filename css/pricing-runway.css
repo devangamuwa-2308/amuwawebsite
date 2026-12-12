@@ -35,6 +35,7 @@
 .prw .hit{position:absolute;left:19%;right:19%;top:9%;bottom:2%;pointer-events:auto;cursor:none}
 .prw .model.c .hit{cursor:default}
 .prw-pins{position:absolute;inset:0;pointer-events:none;z-index:120}
+.prw-pn{display:none}.prw-cap{display:none}
 .prw-anc{position:absolute;top:0;left:0;width:1px;height:1px;scroll-margin-top:96px}
 
 /* phones */
@@ -195,39 +196,66 @@
 .prw-note{max-width:1440px;margin:6px auto 0;font-size:.82rem;color:var(--mute);padding:0 clamp(4px,1vw,8px)}
 
 .prw-strip{display:none}
-@media (max-width:1100px){.prw .prw-seg{width:30px}.prw .prw-seg.prw-act{width:140px}}
+/* one big phone on every screen: short title, service dots and arrows on top, the phone, numbered points with a caption */
+.prw-ttl{top:12px;left:56px;right:56px;max-width:none;text-align:center;pointer-events:none}
+.prw-ttl p{display:none}
+.prw-ttl h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.prw-ctrl{top:8px;bottom:auto;left:10px;right:10px;height:46px;gap:6px}
+.prw .prw-pp{display:none}
+.prw .prw-tl{flex:1;min-width:0;margin:0!important;align-self:flex-end;padding-bottom:2px}
+.prw .prw-next{margin-left:0!important}
+.prw .fig{-webkit-box-reflect:unset}
+.prw .prw-tl{justify-content:center;gap:6px}
+.prw .prw-seg{width:8px;padding:8px 0}.prw .prw-seg.prw-act{width:30px}
+.prw .prw-seg .prw-sbar{height:8px;border-radius:99px;background:rgba(22,24,29,.14)}
+.prw .prw-seg .prw-sbar i{background:var(--sc,var(--blue));border-radius:99px}
+.prw .prw-seg.prw-act .prw-sbar{background:color-mix(in srgb,var(--sc,#3B5BC4) 35%,#fff)}
+.prw .prw-seg.prw-done .prw-sbar i{width:0!important}
+.prw .prw-seg .prw-lb{display:none}
+.prw-cap{display:flex}
+.prw .prw-pin{width:28px;height:28px;margin:-14px 0 0 -14px;background:#fff;border:0;box-shadow:0 0 0 2px var(--blue),0 6px 14px -4px rgba(40,30,90,.45)}
+.prw .prw-pin::after{display:none}
+.prw .prw-pn{display:grid;place-items:center;width:100%;height:100%;font-size:.78rem;font-weight:700;color:var(--blue)}
+.prw .prw-pin.prw-sel{background:var(--blue)}.prw .prw-pin.prw-sel .prw-pn{color:#fff}
+.prw .prw-pin .prw-tip{display:none}
+.prw-cap{position:absolute;z-index:126;display:flex;gap:10px;align-items:flex-start;padding:11px 13px;border-radius:14px;background:rgba(255,255,255,.97);
+box-shadow:0 0 0 1px rgba(22,24,29,.06),0 14px 30px -12px rgba(40,30,90,.5);font-size:.8rem;line-height:1.45;color:var(--body);
+opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .25s,transform .25s}
+.prw-cap.prw-on{opacity:1;transform:none;pointer-events:auto}
+.prw-cap i{flex:none;width:22px;height:22px;border-radius:50%;background:var(--blue);color:#fff;font-style:normal;font-weight:700;font-size:.72rem;display:grid;place-items:center;margin-top:1px}
+.prw-cap b{display:block;color:var(--ink);font-weight:600}
+.prw .prw-pp{display:none}
+@media (min-width:821px){.prw-ttl{top:18px;left:80px;right:80px}.prw-ctrl{top:14px;left:20px;right:20px;height:54px}.prw .prw-seg{width:10px}.prw .prw-seg.prw-act{width:40px}.prw .prw-seg .prw-sbar{height:10px}.prw-cap{font-size:.9rem;padding:14px 16px}.prw .prw-pin{width:32px;height:32px;margin:-16px 0 0 -16px}.prw .prw-pn{font-size:.85rem}}
 @media (max-width:820px){
   .prw{display:block;height:auto;min-height:0;max-height:none;border-radius:22px;--sw:100%}
-  .prw-run{height:calc(100svh - 150px);min-height:560px;max-height:760px}
-  .prw-ttl p{display:none}
-  .prw-ttl{top:18px}
-  .prw-ctrl{bottom:calc(var(--sth,130px) + 18px);height:40px}
-  .prw .prw-arw{width:40px;height:40px}
+  .prw-run{height:calc(100svh - 136px);min-height:560px;max-height:780px}
+  /* one big phone: short title, service dots and arrows on top, the phone, then the price strip */
+  .prw-ttl small{font-size:.66rem;justify-content:center}
+  .prw .prw-arw{width:38px;height:38px}
   /* price strip: service name, price and plans always visible under the phones */
-  .prw-strip{display:block;overflow:hidden;position:absolute;left:10px;right:10px;bottom:10px;z-index:135;background:rgba(255,255,255,.97);border-radius:18px;padding:12px 12px 12px 14px;
+  .prw-strip{display:block;overflow:hidden;position:absolute;left:10px;right:10px;bottom:10px;z-index:135;background:rgba(255,255,255,.97);border-radius:18px;padding:10px 10px 10px 14px;
     box-shadow:0 0 0 1px rgba(22,24,29,.07),0 18px 40px -20px rgba(40,30,90,.45);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
   .prw-st1{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .prw-stn{font-size:.95rem;font-weight:600;color:var(--ink);line-height:1.25;min-width:0}
   .prw-stn .prw-soon{margin-left:6px;vertical-align:1px}
-  .prw-stq{flex:none;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 10px 0 8px;border-radius:99px;border:1px solid rgba(22,24,29,.10);background:#fff;font:inherit;font-size:.72rem;font-weight:500;color:var(--ink)}
+  .prw-stq{flex:none;display:inline-flex;align-items:center;gap:5px;height:26px;padding:0 10px 0 8px;border-radius:99px;border:1px solid rgba(22,24,29,.10);background:#fff;font:inherit;font-size:.72rem;font-weight:500;color:var(--ink)}
   .prw-stq svg{width:14px;height:14px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
   .prw-stq i{font-style:normal;min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#E9ECF5;color:var(--mute);font-size:.62rem;font-weight:600;display:grid;place-items:center}
   .prw-stq i.prw-on{background:var(--blue);color:#fff}
-  .prw-st2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px}
+  .prw-st2{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
   .prw-stv{min-width:0;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
-  .prw-stp{font-size:1.45rem;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.1}
+  .prw-stp{font-size:1.35rem;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-height:1.1}
   .prw-stu{font-size:.72rem;color:var(--mute)}
-  .prw-sta{flex:none;height:40px;padding:0 16px;border-radius:99px;border:0;background:var(--blue);color:#fff;font:inherit;font-size:.8rem;font-weight:600;transition:background .2s}
+  .prw-sta{flex:none;height:36px;padding:0 16px;border-radius:99px;border:0;background:var(--blue);color:#fff;font:inherit;font-size:.8rem;font-weight:600;transition:background .2s}
   .prw-sta.prw-on{background:#E7F6EE;color:#1F7A4F}
-  .prw-stc{display:flex;gap:6px;margin-top:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .prw-stc{display:flex;gap:6px;margin-top:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .prw-stc::-webkit-scrollbar{display:none}
-  .prw-chip{flex:none;height:32px;padding:0 11px;border-radius:99px;border:1px solid rgba(22,24,29,.10);background:#F7F8FB;font:inherit;font-size:.72rem;font-weight:500;color:var(--ink);white-space:nowrap}
+  .prw-chip{flex:none;height:30px;padding:0 11px;border-radius:99px;border:1px solid rgba(22,24,29,.10);background:#F7F8FB;font:inherit;font-size:.72rem;font-weight:500;color:var(--ink);white-space:nowrap}
   .prw-chip span{color:var(--mute);margin-left:2px}
   .prw-chip[aria-checked="true"]{background:#EEF1FA;border-color:rgba(59,91,196,.8);box-shadow:0 0 0 2px rgba(59,91,196,.12)}
   .prw-chip[aria-checked="true"] span{color:var(--blue)}
   .prw-side{border-left:0;border-top:1px solid var(--line2);overflow:visible}
   .prw-ttl{max-width:86%}
-  .prw .prw-seg{width:22px}.prw .prw-seg.prw-act{width:44px}.prw .prw-seg .prw-lb em{display:none}
   #prwView{display:none}
   .prw-list{overflow-x:auto}
 }
