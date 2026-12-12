@@ -8,8 +8,8 @@ window.AMUWA_CONFIG = {
      enquiries, newsletter). The Google Sheet above keeps receiving a copy as a backup and still sends the emails.
      Paste the Project URL and the publishable key (Supabase > Project Settings > API Keys). Leave both empty to switch Supabase off.
      The publishable key is safe in a browser: the database rules (supabase/setup.sql) let visitors add rows but never read them. */
-  SUPABASE_URL: "",
-  SUPABASE_KEY: "",
+  SUPABASE_URL: "https://ozorxbhowdwggbdhusac.supabase.co",
+  SUPABASE_KEY: "sb_publishable_vYx_nF6ONRBkA2Vm4KGSrQ_Wy1wcQgB",
   /* Google Analytics 4 measurement ID, format G-1234ABCD56 (leave empty until you have one) */
   GA4_ID: "G-01WK5ZCR3L",
   CLARITY_ID: "zlmqxjgx6x",   // Microsoft Clarity (heatmaps and session replays): loads only after the visitor accepts cookies
