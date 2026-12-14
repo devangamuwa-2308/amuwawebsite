@@ -8,7 +8,8 @@
   var C = window.AMUWA_CONFIG || {}, URL_ = String(C.SUPABASE_URL || "").replace(/\/+$/, ""), KEY = C.SUPABASE_KEY;
   var DEMO = /[?&]demo=1\b/.test(location.search) || !URL_ || !KEY;
   var app = document.getElementById("app"), sb = null, me = null;
-  var IDLE_MS = 30 * 60 * 1000, idleT = null;
+  var IDLE_MS = idleMin() * 60 * 1000, idleT = null;
+  function idleMin() { try { var v = +localStorage.getItem("amuwa-admin-idle"); return [15, 30, 60].indexOf(v) > -1 ? v : 30; } catch (e) { return 30; } }
 
   if (!DEMO) {
     sb = window.supabase.createClient(URL_, KEY, { auth: { storage: window.sessionStorage, storageKey: "amuwa-admin", persistSession: true, autoRefreshToken: true, detectSessionInUrl: false } });
@@ -25,7 +26,12 @@
   var ICON = {
     leads: '<path d="M4 6h16M4 12h16M4 18h10"/>', price: '<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
     pages: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/>', blog: '<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>',
-    me: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>'
+    me: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>', sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', cv: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><circle cx="12" cy="13" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
+    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', cam: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>'
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + "</svg>"; }
   /* a side panel with any content (also used by the price and page editors) */
@@ -72,7 +78,7 @@
   }
 
   /* ---------- idle logout ---------- */
-  function poke() { clearTimeout(idleT); idleT = setTimeout(function () { if (sb) sb.auth.signOut().then(function () { renderLogin("You were signed out after 30 minutes without activity."); }); }, IDLE_MS); }
+  function poke() { clearTimeout(idleT); idleT = setTimeout(function () { if (sb) sb.auth.signOut().then(function () { renderLogin("You were signed out after " + idleMin() + " minutes without activity."); }); }, IDLE_MS); }
   ["click", "keydown", "pointermove", "scroll"].forEach(function (ev) { addEventListener(ev, function () { if (me) poke(); }, { passive: true }); });
 
   /* ---------- 1. login ---------- */
@@ -98,9 +104,9 @@
   function checkAdmin() {
     sb.auth.getUser().then(function (u) {
       var user = u.data && u.data.user; if (!user) { renderLogin(); return; }
-      sb.from("admins").select("user_id").eq("user_id", user.id).maybeSingle().then(function (r) {
+      sb.from("admins").select("*").eq("user_id", user.id).maybeSingle().then(function (r) {
         if (!r.data) { sb.auth.signOut().then(function () { renderLogin("This account is not an Amuwa admin."); }); return; }
-        me = { email: user.email }; poke(); renderApp();
+        me = { id: user.id, email: user.email, name: r.data.display_name || "", avatar: r.data.avatar || "", last: user.last_sign_in_at, created: user.created_at, profile: "display_name" in r.data }; poke(); renderApp();
       });
     });
   }
@@ -110,9 +116,11 @@
     var nav = [["leads", "Leads", "leads"], ["prices", "Prices", "price"], ["pages", "Pages & photos", "pages"], ["blog", "Blogs", "blog", 1], ["account", "Account", "me"]];
     app.innerHTML = '<div class="ad-shell"><aside class="ad-side" aria-label="Admin menu">' + brand() +
       nav.map(function (n) { return '<button class="ad-nav" type="button" data-view="' + n[0] + '"' + (state.view === n[0] ? ' aria-current="page"' : "") + ">" + ic(n[2]) + "<span>" + n[1] + "</span>" + (n[3] ? '<span class="soon">Next</span>' : "") + "</button>"; }).join("") +
-      '<div class="grow"></div><div class="ad-me"><b>' + esc(me ? me.email : "demo@amuwa.com") + "</b>Signed in" + (DEMO ? " (demo)" : "") + "</div></aside>" +
+      '<div class="grow"></div><button class="ad-me" type="button" id="b-me">' + face(me, "sm") + "<span><b>" + esc(me.name || me.email) + "</b><small>" + (me.name ? esc(me.email) : "Signed in") + (DEMO ? " (demo)" : "") + "</small>" + '</span></button><span class="ad-ind" aria-hidden="true"></span></aside>' +
       '<main class="ad-main" id="main"></main></div><div class="ad-scrim"></div><aside class="ad-drawer" aria-hidden="true" aria-label="Details"></aside>';
-    $$(".ad-nav").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.view === state.view) return; if (CT && CT.isDirty() && !confirm("You have unsaved changes. Leave them without saving?")) return; if (CT) CT.leave(); state.view = b.dataset.view; $$(".ad-nav").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "page"); show(); }); });
+    $("#b-me").addEventListener("click", function () { var a = $('.ad-nav[data-view="account"]'); if (a) a.click(); });
+    $$(".ad-nav").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.view === state.view) return; if (CT && CT.isDirty() && !confirm("You have unsaved changes. Leave them without saving?")) return; if (CT) CT.leave(); state.view = b.dataset.view; $$(".ad-nav").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "page"); ind(); show(); }); });
+    ind(true); addEventListener("resize", function () { ind(true); });
     $(".ad-scrim").addEventListener("click", closeDrawer);
     addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
     show();
@@ -131,7 +139,7 @@
   function leads(m) {
     m.innerHTML = '<div class="ad-top"><div><h2>Leads</h2><p>Every form on the website, newest first. Times are India time.</p></div>' +
       '<div style="display:flex;gap:8px"><button class="ad-btn ghost sm" type="button" id="b-refresh">Refresh</button><button class="ad-btn sm" type="button" id="b-export">Export to Excel (CSV)</button></div></div>' +
-      '<div class="ad-stats" id="stats">' + ["New leads waiting", "Today", "Last 7 days", "New CVs"].map(function (l) { return '<div class="ad-stat"><small>' + l + "</small><b>…</b></div>"; }).join("") + "</div>" +
+      '<div class="ad-stats" id="stats">' + [["New leads waiting", "bell", "o"], ["Today", "sun", "b"], ["Last 7 days", "cal", "v"], ["New CVs", "cv", "g"]].map(function (l) { return '<div class="ad-stat" data-tilt><i class="ad-si c-' + l[2] + '">' + ic(l[1]) + "</i><small>" + l[0] + "</small><b>…</b></div>"; }).join("") + "</div>" +
       '<div class="ad-tabs" role="tablist">' + Object.keys(TABS).map(function (k) { return '<button class="ad-tab" role="tab" type="button" data-tab="' + k + '" aria-selected="' + (state.tab === k) + '">' + TABS[k].label + "<em></em></button>"; }).join("") + "</div>" +
       '<div class="ad-tools"><label class="sr" for="q">Search</label><input class="ad-in ad-search" id="q" type="search" placeholder="Search name, phone, email, message…" value="' + esc(state.q) + '">' +
       '<label class="sr" for="fs">Status</label><select class="ad-in" id="fs"></select>' +
@@ -144,7 +152,7 @@
     $("#fd").addEventListener("change", function () { state.days = this.value; draw(); });
     $("#b-refresh").addEventListener("click", function () { state.rows = {}; stats(); load(); });
     $("#b-export").addEventListener("click", exportCsv);
-    fillStatus(); stats(); load();
+    fillStatus(); stats(); load(); tilt(m);
   }
   function fillStatus() { var s = TABS[state.tab].statuses, el = $("#fs"); el.hidden = !s; el.innerHTML = '<option value="">All statuses</option>' + (s || []).map(function (x) { return "<option>" + x + "</option>"; }).join(""); el.value = state.status; }
 
@@ -264,17 +272,159 @@
   }
 
   /* ----- account ----- */
+  function demoMe() {
+    var p = {}; try { p = JSON.parse(localStorage.getItem("amuwa-demo-profile") || "{}"); } catch (e) {}
+    return { id: "demo", email: "demo@amuwa.com", name: p.name || "", avatar: p.avatar || "", last: new Date(Date.now() - 36e5).toISOString(), created: "2026-12-14T06:30:00Z", profile: true };
+  }
+  function initials(m) { var s = (m && (m.name || m.email) || "A").trim(); var w = s.split(/[\s@._-]+/).filter(Boolean); return ((w[0] || "A").charAt(0) + (m && m.name && w[1] ? w[1].charAt(0) : "")).toUpperCase(); }
+  function face(m, size) { return '<span class="ad-face ' + (size || "") + '">' + (m && m.avatar && /^data:image\/(webp|jpeg|png);base64,/.test(m.avatar) ? '<img alt="" src="' + esc(m.avatar) + '">' : "<i>" + esc(initials(m)) + "</i>") + "</span>"; }
+  function refreshMe() { var b = $("#b-me"); if (b) b.innerHTML = face(me, "sm") + "<span><b>" + esc(me.name || me.email) + "</b><small>" + (me.name ? esc(me.email) : "Signed in") + (DEMO ? " (demo)" : "") + "</small>" + "</span>"; }
+  /* the sliding "liquid" highlight behind the selected menu item */
+  function ind(now) {
+    var a = $(".ad-nav[aria-current=page]"), el = $(".ad-ind"); if (!el) return;
+    if (!a) { el.style.opacity = 0; return; }
+    if (now) el.classList.add("now"); el.style.opacity = 1;
+    el.style.width = a.offsetWidth + "px"; el.style.height = a.offsetHeight + "px"; el.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
+    if (now) requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove("now"); }); });
+  }
+  /* glass cards lean toward the mouse, with a soft glare (computers only) */
+  function tilt(root) {
+    if (!matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    $$("[data-tilt]", root).forEach(function (el) {
+      if (el.dataset.tiltOn) return; el.dataset.tiltOn = "1";
+      var g = document.createElement("span"); g.className = "tg-glare"; g.setAttribute("aria-hidden", "true"); el.appendChild(g);
+      var raf = 0, outT = 0;
+      el.addEventListener("pointermove", function (e) {
+        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, max = r.width > 420 ? 3 : 6;
+        cancelAnimationFrame(raf);
+        raf = requestAnimationFrame(function () {
+          el.classList.remove("tg-out"); el.classList.add("tg-on");
+          el.style.setProperty("--try", ((x - .5) * max * 2).toFixed(2) + "deg"); el.style.setProperty("--trx", ((.5 - y) * max * 2).toFixed(2) + "deg");
+          el.style.setProperty("--gx", (x * 100).toFixed(1) + "%"); el.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
+        });
+      });
+      el.addEventListener("pointerleave", function () { cancelAnimationFrame(raf); el.classList.remove("tg-on"); el.classList.add("tg-out"); clearTimeout(outT); outT = setTimeout(function () { el.classList.remove("tg-out"); }, 460); });
+    });
+  }
+  function strength(p) {
+    var s = 0; if (p.length >= 10) s++; if (p.length >= 14) s++; if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^A-Za-z0-9]/.test(p)) s++;
+    if (/^(.)\1+$/.test(p) || /password|amuwa|12345|qwerty/i.test(p)) s = Math.min(s, 1);
+    return p.length < 10 ? 0 : Math.min(4, s);
+  }
+  /* a square photo, about 200 x 200, small enough to keep with your profile */
+  function avatarFrom(file) {
+    return new Promise(function (res, rej) {
+      if (!file || !/^image\/(jpeg|png|webp)$/.test(file.type)) return rej("Please choose a JPG, PNG or WebP photo.");
+      if (file.size > 15 * 1024 * 1024) return rej("This photo is larger than 15 MB.");
+      var fr = new FileReader(); fr.onerror = function () { rej("Could not read this file."); };
+      fr.onload = function () {
+        var im = new Image(); im.onerror = function () { rej("This file is not a photo the browser can open."); };
+        im.onload = function () {
+          var S = 200, c = document.createElement("canvas"), k = Math.min(im.naturalWidth, im.naturalHeight); c.width = c.height = S;
+          c.getContext("2d").drawImage(im, (im.naturalWidth - k) / 2, (im.naturalHeight - k) / 2, k, k, 0, 0, S, S);
+          var q = .86, out = c.toDataURL("image/webp", q); if (out.indexOf("data:image/webp") !== 0) out = c.toDataURL("image/jpeg", q);
+          while (out.length > 65000 && q > .4) { q -= .12; out = c.toDataURL(out.indexOf("webp") > -1 ? "image/webp" : "image/jpeg", q); }
+          res(out);
+        };
+        im.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  function saveProfile(fields) {
+    if (DEMO) { var p = { name: me.name, avatar: me.avatar }; Object.keys(fields).forEach(function (k) { p[k === "display_name" ? "name" : k] = fields[k]; }); try { localStorage.setItem("amuwa-demo-profile", JSON.stringify(p)); } catch (e) {} return Promise.resolve(); }
+    if (!me.profile) return Promise.reject({ message: "Run account.sql in Supabase first (one time), then sign in again." });
+    return sb.from("admins").update(fields).eq("user_id", me.id).select("user_id").then(function (r) { if (r.error) throw r.error; if (!r.data || !r.data.length) throw { message: "Not saved. Run account.sql in Supabase, then sign in again." }; });
+  }
+  function nicekey(k) { return k === "pricing" ? "Prices" : "Page: " + (k.slice(5) === "index" ? "Home" : (k.charAt(5).toUpperCase() + k.slice(6)).replace(/-/g, " ")); }
+  function recent() {
+    if (DEMO) {
+      var out = []; for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k.indexOf("amuwa-demo-cms:") === 0) { try { var v = JSON.parse(localStorage.getItem(k)); out.push({ key: k.slice(15), updated_at: v.at, updated_by: "demo@amuwa.com" }); } catch (e) {} } }
+      return Promise.resolve(out.sort(function (a, b) { return a.updated_at < b.updated_at ? 1 : -1; }));
+    }
+    return sb.from("site_content").select("key,updated_at,updated_by").order("updated_at", { ascending: false }).limit(8).then(function (r) { if (r.error) throw r.error; return r.data || []; });
+  }
   function account(m) {
-    m.innerHTML = '<div class="ad-top"><div><h2>Account</h2><p>' + esc(me ? me.email : "demo@amuwa.com") + "</p></div></div>" +
-      '<div class="ad-soon"><h3>Security</h3><p>You sign in with your email and password. ' +
-      "You are signed out automatically after 30 minutes without activity, and when you close this tab.</p>" +
-      '<p>To change your password: Supabase dashboard, Authentication, Users, your account, Send password recovery.</p>' +
-      '<button class="ad-btn danger" type="button" id="b-out">Sign out</button></div>';
-    $("#b-out").addEventListener("click", function () { if (DEMO) { toast("Demo: no real login"); return; } sb.auth.signOut().then(function () { renderLogin("You are signed out."); }); });
+    var idle = idleMin();
+    m.innerHTML = '<div class="ad-top"><div><h2>Account</h2><p>Your profile, password and sign-in settings.</p></div></div>' +
+      '<div class="ad-acc">' +
+      /* profile */
+      '<section class="ad-gc ad-prof" data-tilt><div class="ad-gh"><i class="ad-si c-b">' + ic("me") + "</i><h3>Profile</h3></div>" +
+      '<div class="ad-profrow"><div class="ad-facewrap" id="acc-face">' + face(me, "lg") + '<button class="ad-camb" type="button" id="acc-photo" aria-label="Change photo">' + ic("cam") + "</button></div>" +
+      '<div class="ad-profid"><b id="acc-nm">' + esc(me.name || "Add your name") + "</b><small>" + esc(me.email) + '</small><span class="pill s-converted">Admin</span></div></div>' +
+      '<div class="ad-row" style="margin:4px 0 14px"><button class="ad-btn ghost sm" type="button" id="acc-photo2">Change photo</button>' + (me.avatar ? '<button class="ad-btn ghost sm" type="button" id="acc-rmphoto">Remove photo</button>' : "") + "</div>" +
+      '<label class="ad-f"><span>Your name (shown in the menu)</span><input class="ad-in" id="acc-name" maxlength="60" autocomplete="name" value="' + esc(me.name) + '" placeholder="For example: Devang Patil"></label>' +
+      '<label class="ad-f"><span>Email (used to sign in)</span><input class="ad-in" value="' + esc(me.email) + '" disabled></label>' +
+      '<button class="ad-btn sm" type="button" id="acc-savename">Save name</button></section>' +
+      /* password */
+      '<section class="ad-gc" data-tilt><div class="ad-gh"><i class="ad-si c-v">' + ic("lock") + "</i><h3>Change password</h3></div>" +
+      '<form id="acc-pw" autocomplete="on" novalidate><input type="email" autocomplete="username" value="' + esc(me.email) + '" hidden>' +
+      '<label class="ad-f"><span>Current password</span><span class="ad-pwf"><input class="ad-in" name="cur" type="password" autocomplete="current-password" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
+      '<label class="ad-f"><span>New password</span><span class="ad-pwf"><input class="ad-in" name="nw" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
+      '<div class="ad-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="ad-hint" id="acc-str">At least 10 characters. Mix capitals, small letters, numbers and a symbol.</p>' +
+      '<label class="ad-f"><span>Type the new password again</span><span class="ad-pwf"><input class="ad-in" name="nw2" type="password" autocomplete="new-password" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
+      '<button class="ad-btn sm" type="submit">Change password</button><p class="ad-msg" role="alert"></p></form></section>' +
+      /* sign-in and safety */
+      '<section class="ad-gc" data-tilt><div class="ad-gh"><i class="ad-si c-g">' + ic("shield") + "</i><h3>Sign-in and safety</h3></div>" +
+      '<dl class="ad-dl"><dt>Last sign-in</dt><dd>' + (me.last ? when(me.last) : "Now") + "</dd><dt>Account since</dt><dd>" + (me.created ? when(me.created) : "") + "</dd><dt>This tab</dt><dd>Signed out when you close it</dd></dl>" +
+      '<label class="ad-f"><span>Sign me out after no activity for</span><select class="ad-in" id="acc-idle"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></label>' +
+      '<div class="ad-row"><button class="ad-btn ghost sm" type="button" id="acc-out">Sign out</button><button class="ad-btn danger sm" type="button" id="acc-outall">Sign out on all devices</button></div></section>' +
+      /* recent changes */
+      '<section class="ad-gc" data-tilt><div class="ad-gh"><i class="ad-si c-o">' + ic("clock") + "</i><h3>Recent website changes</h3></div><div id=\"acc-recent\" class=\"ad-recent\"><p class=\"ad-hint\">Loading…</p></div></section>" +
+      /* quick links */
+      '<section class="ad-gc" data-tilt><div class="ad-gh"><i class="ad-si c-r">' + ic("link") + "</i><h3>Quick links</h3></div><div class=\"ad-links\">" +
+      [["Open the website", "/"], ["Pricing page", "/pricing.html"], ["Contact page", "/contact-us.html"], ["Supabase dashboard", "https://supabase.com/dashboard/project/wmearxeriwwhtdgidlnl"]].map(function (l) { return '<a class="ad-link" href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l[0]) + "</span><i>↗</i></a>"; }).join("") +
+      '</div><p class="ad-hint" style="margin-top:12px">Forgot your password? In Supabase: Authentication, Users, your account, Send password recovery.</p></section>' +
+      "</div>";
+    tilt(m);
+    $("#acc-idle").value = String(idle);
+    $("#acc-idle").addEventListener("change", function () { try { localStorage.setItem("amuwa-admin-idle", this.value); } catch (e) {} IDLE_MS = +this.value * 60000; poke(); toast("You will be signed out after " + this.options[this.selectedIndex].text + " without activity"); });
+    /* photo */
+    var pick = function () { var i = document.createElement("input"); i.type = "file"; i.accept = "image/jpeg,image/png,image/webp"; i.addEventListener("change", function () { if (!i.files[0]) return; avatarFrom(i.files[0]).then(function (d) { return saveProfile({ avatar: d }).then(function () { me.avatar = d; refreshMe(); account(m); toast("Photo updated"); }); }).catch(function (e) { toast(String(e && e.message || e)); }); }); i.click(); };
+    $("#acc-photo").addEventListener("click", pick); $("#acc-photo2").addEventListener("click", pick);
+    var rm = $("#acc-rmphoto"); if (rm) rm.addEventListener("click", function () { saveProfile({ avatar: null }).then(function () { me.avatar = ""; refreshMe(); account(m); toast("Photo removed"); }).catch(function (e) { toast(String(e && e.message || e)); }); });
+    $("#acc-savename").addEventListener("click", function () {
+      var v = $("#acc-name").value.replace(/\s+/g, " ").trim().slice(0, 60), b = this; b.disabled = true;
+      saveProfile({ display_name: v || null }).then(function () { me.name = v; refreshMe(); $("#acc-nm").textContent = v || "Add your name"; toast("Name saved"); }).catch(function (e) { toast(String(e && e.message || e)); }).then(function () { b.disabled = false; });
+    });
+    /* password */
+    $$(".ad-eye", m).forEach(function (b) { b.addEventListener("click", function () { var i = b.previousElementSibling, show = i.type === "password"; i.type = show ? "text" : "password"; b.setAttribute("aria-label", show ? "Hide password" : "Show password"); b.classList.toggle("on", show); }); });
+    var f = $("#acc-pw"), msg = $(".ad-msg", f), bars = $$(".ad-meter i", f), words = ["Too short", "Weak", "Fair", "Good", "Strong"];
+    f.nw.addEventListener("input", function () { var s = strength(f.nw.value); bars.forEach(function (b, i) { b.className = i < s ? "on s" + s : ""; }); $("#acc-str").textContent = f.nw.value ? words[s] + (/password|amuwa|12345|qwerty/i.test(f.nw.value) ? ". Avoid easy words like amuwa, password or 12345." : s < 3 ? ". Make it longer, or add numbers and a symbol." : ".") : "At least 10 characters. Mix capitals, small letters, numbers and a symbol."; });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault(); msg.className = "ad-msg"; msg.textContent = "";
+      var cur = f.cur.value, nw = f.nw.value, btn = $("button[type=submit]", f);
+      if (!cur) { msg.textContent = "Type your current password."; f.cur.focus(); return; }
+      if (strength(nw) < 2) { msg.textContent = "Choose a stronger new password (at least 10 characters, with numbers or a symbol)."; f.nw.focus(); return; }
+      if (nw !== f.nw2.value) { msg.textContent = "The two new passwords are not the same."; f.nw2.focus(); return; }
+      if (nw === cur) { msg.textContent = "The new password must be different from the current one."; return; }
+      btn.disabled = true; btn.textContent = "Changing…";
+      var done = function () { f.reset(); bars.forEach(function (b) { b.className = ""; }); $("#acc-str").textContent = "At least 10 characters. Mix capitals, small letters, numbers and a symbol."; msg.className = "ad-msg ok"; msg.textContent = "Password changed. Use the new one next time you sign in."; toast("Password changed"); };
+      var end = function () { btn.disabled = false; btn.textContent = "Change password"; };
+      if (DEMO) { setTimeout(function () { done(); end(); }, 500); return; }
+      /* check the current password first, so someone at an unlocked screen cannot change it */
+      sb.auth.signInWithPassword({ email: me.email, password: cur }).then(function (r) {
+        if (r.error) { msg.textContent = /invalid/i.test(r.error.message) ? "Your current password is wrong." : r.error.message; return; }
+        return sb.auth.updateUser({ password: nw }).then(function (u) { if (u.error) { msg.textContent = /different/i.test(u.error.message) ? "The new password must be different from the current one." : u.error.message; return; } done(); });
+      }).catch(function (x) { msg.textContent = (x && x.message) || "Could not change the password."; }).then(end);
+    });
+    /* sign out */
+    $("#acc-out").addEventListener("click", function () { if (DEMO) { toast("Demo: no real login"); return; } sb.auth.signOut().then(function () { renderLogin("You are signed out."); }); });
+    var all = $("#acc-outall");
+    all.addEventListener("click", function () {
+      if (DEMO) { toast("Demo: no real login"); return; }
+      if (!all.dataset.sure) { all.dataset.sure = "1"; all.textContent = "Click again to sign out everywhere"; setTimeout(function () { if (all.isConnected) { all.dataset.sure = ""; all.textContent = "Sign out on all devices"; } }, 4000); return; }
+      sb.auth.signOut({ scope: "global" }).then(function () { renderLogin("You are signed out on all devices."); });
+    });
+    /* recent changes */
+    recent().then(function (rows) {
+      var el = $("#acc-recent"); if (!el) return;
+      el.innerHTML = rows.length ? rows.map(function (r) { return '<div class="ad-chgrow"><span><b>' + esc(nicekey(r.key)) + "</b><small>" + esc(when(r.updated_at)) + (r.updated_by ? " · " + esc(r.updated_by) : "") + "</small></span></div>"; }).join("") : '<p class="ad-hint">No changes saved from the admin panel yet.</p>';
+    }).catch(function () { var el = $("#acc-recent"); if (el) el.innerHTML = '<p class="ad-hint">Could not load the list.</p>'; });
   }
 
   /* ---------- start ---------- */
-  if (DEMO) { me = { email: "demo@amuwa.com" }; renderApp(); return; }
+  if (DEMO) { me = demoMe(); renderApp(); return; }
   sb.auth.getSession().then(function (s) {
     if (!s.data.session) { renderLogin(); return; }
     checkAdmin();
