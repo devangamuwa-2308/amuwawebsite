@@ -1,5 +1,5 @@
 /* Amuwa admin panel (amuwa.com/admin)
-   Login with email + password, then the two-step code from an authenticator app (MFA).
+   Login with email + password only (no two-step code).
    The database only shows leads to a listed admin who has passed the code (supabase/admin.sql).
    The login is kept in this browser tab only (sessionStorage) and ends after 30 minutes without activity.
    Add ?demo=1 to the address to see the panel with sample data, without logging in. */
@@ -80,56 +80,11 @@
       sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value }).then(function (r) {
         btn.disabled = false;
         if (r.error) { m.textContent = /invalid/i.test(r.error.message) ? "Email or password is wrong." : r.error.message; return; }
-        afterPassword();
-      });
-    });
-  }
-
-  /* ---------- 2. two-step code ---------- */
-  function afterPassword() {
-    sb.auth.mfa.listFactors().then(function (r) {
-      var f = (r.data && r.data.totp || []).filter(function (x) { return x.status === "verified"; })[0];
-      if (f) renderCode(f.id); else enroll();
-    });
-  }
-  function enroll() {
-    sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Amuwa admin " + new Date().toISOString().slice(0, 10) }).then(function (r) {
-      if (r.error) { renderLogin(r.error.message); return; }
-      var t = r.data.totp, qr = String(t.qr_code || "");
-      /* Supabase sends "data:image/svg+xml;utf-8,<svg…>" with the picture unencoded; re-encode it so every browser shows it */
-      if (/^data:image\/svg\+xml/.test(qr)) { var svg = qr; while (/^data:/.test(svg)) svg = svg.slice(svg.indexOf(",") + 1); try { if (/%3C/i.test(svg.slice(0, 6))) svg = decodeURIComponent(svg); } catch (e) {} qr = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg); }
-      app.innerHTML = '<main class="ad-auth"><form class="ad-card" id="f-code" novalidate>' + brand("Two-step login, one-time setup") +
-        '<h1>Protect your login</h1><ol class="ad-steps"><li>Open Google Authenticator or Microsoft Authenticator on your phone.</li><li>Tap <b>+</b> and scan this code.</li><li>Type the 6-digit number it shows.</li></ol>' +
-        '<div class="ad-qr"><img alt="QR code for your authenticator app" src="' + esc(qr) + '"></div>' +
-        '<p class="lead" style="margin-bottom:6px">Can\'t scan? Type this key in the app:</p><p class="ad-secret">' + esc(t.secret) + "</p>" +
-        '<label class="ad-f"><span>6-digit code</span><input class="ad-in ad-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>' +
-        '<button class="ad-btn full" type="submit">Turn on and continue</button><p class="ad-msg" role="alert"></p></form></main>';
-      bindCode(r.data.id);
-    });
-  }
-  function renderCode(factorId) {
-    app.innerHTML = '<main class="ad-auth"><form class="ad-card" id="f-code" novalidate>' + brand("Two-step login") +
-      '<h1>Enter your code</h1><p class="lead">Open your authenticator app and type the 6-digit code for Amuwa.</p>' +
-      '<label class="ad-f"><span>6-digit code</span><input class="ad-in ad-code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>' +
-      '<button class="ad-btn full" type="submit">Sign in</button><p class="ad-msg" role="alert"></p>' +
-      '<button class="ad-btn ghost full" type="button" id="b-back" style="margin-top:8px">Use another account</button></form></main>';
-    $("#b-back").addEventListener("click", function () { sb.auth.signOut().then(function () { renderLogin(); }); });
-    bindCode(factorId);
-  }
-  function bindCode(factorId) {
-    var f = $("#f-code"); f.code.focus();
-    f.code.addEventListener("input", function () { f.code.value = f.code.value.replace(/\D/g, "").slice(0, 6); });
-    f.addEventListener("submit", function (e) {
-      e.preventDefault(); var btn = $("button[type=submit]", f), m = $(".ad-msg", f);
-      if (f.code.value.length !== 6) { m.textContent = "Type the 6 digits."; return; }
-      btn.disabled = true; m.textContent = "";
-      sb.auth.mfa.challengeAndVerify({ factorId: factorId, code: f.code.value }).then(function (r) {
-        btn.disabled = false;
-        if (r.error) { m.textContent = "That code didn't work. Wait for a new code and try again."; f.code.value = ""; f.code.focus(); return; }
         checkAdmin();
       });
     });
   }
+
   function checkAdmin() {
     sb.auth.getUser().then(function (u) {
       var user = u.data && u.data.user; if (!user) { renderLogin(); return; }
@@ -145,7 +100,7 @@
     var nav = [["leads", "Leads", "leads"], ["prices", "Prices", "price", 1], ["pages", "Pages & text", "pages", 1], ["blog", "Blogs", "blog", 1], ["account", "Account", "me"]];
     app.innerHTML = '<div class="ad-shell"><aside class="ad-side" aria-label="Admin menu">' + brand() +
       nav.map(function (n) { return '<button class="ad-nav" type="button" data-view="' + n[0] + '"' + (state.view === n[0] ? ' aria-current="page"' : "") + ">" + ic(n[2]) + "<span>" + n[1] + "</span>" + (n[3] ? '<span class="soon">Next</span>' : "") + "</button>"; }).join("") +
-      '<div class="grow"></div><div class="ad-me"><b>' + esc(me ? me.email : "demo@amuwa.com") + "</b>Signed in" + (DEMO ? " (demo)" : ", two-step login on") + "</div></aside>" +
+      '<div class="grow"></div><div class="ad-me"><b>' + esc(me ? me.email : "demo@amuwa.com") + "</b>Signed in" + (DEMO ? " (demo)" : "") + "</div></aside>" +
       '<main class="ad-main" id="main"></main></div><div class="ad-scrim"></div><aside class="ad-drawer" aria-hidden="true" aria-label="Details"></aside>';
     $$(".ad-nav").forEach(function (b) { b.addEventListener("click", function () { state.view = b.dataset.view; $$(".ad-nav").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "page"); show(); }); });
     $(".ad-scrim").addEventListener("click", closeDrawer);
@@ -301,7 +256,7 @@
   /* ----- account ----- */
   function account(m) {
     m.innerHTML = '<div class="ad-top"><div><h2>Account</h2><p>' + esc(me ? me.email : "demo@amuwa.com") + "</p></div></div>" +
-      '<div class="ad-soon"><h3>Security</h3><p>Two-step login is on. Each login needs your password and the 6-digit code from your authenticator app. ' +
+      '<div class="ad-soon"><h3>Security</h3><p>You sign in with your email and password. ' +
       "You are signed out automatically after 30 minutes without activity, and when you close this tab.</p>" +
       '<p>To change your password: Supabase dashboard, Authentication, Users, your account, Send password recovery.</p>' +
       '<button class="ad-btn danger" type="button" id="b-out">Sign out</button></div>';
@@ -312,8 +267,6 @@
   if (DEMO) { me = { email: "demo@amuwa.com" }; renderApp(); return; }
   sb.auth.getSession().then(function (s) {
     if (!s.data.session) { renderLogin(); return; }
-    sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function (a) {
-      if (a.data && a.data.currentLevel === "aal2") checkAdmin(); else afterPassword();
-    });
+    checkAdmin();
   });
 })();
