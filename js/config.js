@@ -25,6 +25,16 @@ window.AMUWA_CONFIG = {
   WHATSAPP: "917039085118"
 };
 
+/* CV upload check: the file's first bytes must match its type (a renamed .exe or script is refused).
+   PDF starts with "%PDF", old Word (.doc) with D0 CF 11 E0, Word .docx with "PK" (a zip). Used by both CV forms and the Supabase upload. */
+window.amuwaCvOk = function (b64, type) {
+  var head = String(b64 || "").slice(0, 8);
+  if (type === "application/pdf") return head.indexOf("JVBERi") === 0;
+  if (type === "application/msword") return head.indexOf("0M8R4KGx") === 0;
+  if (type === "application/vnd.openxmlformats-officedocument.wordprocessingml.document") return head.indexOf("UEsDB") === 0;
+  return false;
+};
+
 /* Supabase first, Google Sheet second.
    Every form on the site already sends its details to the Google Sheet with fetch(SHEET_URL). This wraps that one call:
    the same details are saved to Supabase (the main record) at the same moment, and the visitor sees "Thank you" when
@@ -87,7 +97,7 @@ window.AMUWA_CONFIG = {
     }
     if (f === "Careers") {
       var type = String(d.cv_type || ""), ext = CV_EXT[type], now = new Date();
-      var path = ext && d.cv_data ? "web/" + now.getFullYear() + "/" + ("0" + (now.getMonth() + 1)).slice(-2) + "/" + (id || Date.now().toString(36)) + "-" + slug(d.name) + "." + ext : null;
+      var path = ext && d.cv_data && window.amuwaCvOk(d.cv_data, type) ? "web/" + now.getFullYear() + "/" + ("0" + (now.getMonth() + 1)).slice(-2) + "/" + (id || Date.now().toString(36)) + "-" + slug(d.name) + "." + ext : null;
       var ka = { name: 1, email: 1, phone: 1, applying_as: 1, role: 1, college: 1, message: 1, cv_name: 1, cv_type: 1, page: 1, submission_id: 1 };
       return within((path ? upload(path, String(d.cv_data), type) : Promise.resolve(false)).then(function (cvSaved) {
         var row = { name: t(d.name, 200), email: t(d.email, 200), phone: t(d.phone, 40), applying_as: t(d.applying_as, 120), role: t(d.role, 200),

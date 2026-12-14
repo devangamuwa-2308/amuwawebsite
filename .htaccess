@@ -88,7 +88,7 @@ RewriteRule ^index\.html$ / [R=301,L]
 </IfModule>
 
 # Never serve the backend source or tooling files
-<FilesMatch "\.(gs|csv|md|orig|py|mjs|toml|log)$">
+<FilesMatch "\.(gs|csv|md|orig|py|mjs|toml|log|sql|map|sh|ps1|bak|env)$">
   Require all denied
 </FilesMatch>
 
@@ -96,6 +96,7 @@ RewriteRule ^index\.html$ / [R=301,L]
 # /.well-known/ stays open for SSL certificates and domain checks.
 RedirectMatch 404 "/\.(?!well-known/)"
 RedirectMatch 404 "^/tools(/|$)"
+RedirectMatch 404 "^/(supabase|google-apps-script)(/|$)"
 <FilesMatch "^(package(-lock)?\.json|\.gitignore|\.htpasswd|composer\.(json|lock))$">
   Require all denied
 </FilesMatch>
@@ -106,13 +107,11 @@ RedirectMatch 404 "^/tools(/|$)"
   Header always set X-Frame-Options "SAMEORIGIN"
   # Always use HTTPS for one year (sent only over HTTPS). Subdomains are not included, so other amuwa.com services are not affected.
   Header always set Strict-Transport-Security "max-age=31536000" env=HTTPS
-  # Content-Security-Policy, two parts:
-  # 1) ENFORCED now (cannot break any page or Tag Manager tag): no plugins, no <base> hijacking, no framing by other sites, forms only to this site or Google Sheets.
-  Header always set Content-Security-Policy "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://script.google.com"
-  # 2) REPORT-ONLY: the script and connection rules. They block nothing; they only list in the browser console (F12) what they would block.
-  #    Tested on all 54 pages with zero reports. They stay report-only because Google Tag Manager can load other tags (for example a Meta pixel)
-  #    that these rules would stop. Add each such address below, then rename this header to Content-Security-Policy to enforce it.
-  Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com https://assets.calendly.com; style-src 'self' 'unsafe-inline' https://assets.calendly.com; img-src 'self' data: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://*.clarity.ms https://script.google.com https://script.googleusercontent.com https://*.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.googletagmanager.com; frame-src https://calendly.com https://maps.google.com https://www.google.com https://www.youtube.com"
+  # Content-Security-Policy (ENFORCED, December 2026): stops injected scripts (XSS) and data being sent to unknown sites.
+  # Tested on all 57 pages, desktop and phone, with zero blocks. Allowed: this site, Supabase, Google Sheets script, the AI chat worker,
+  # Google Analytics / Tag Manager, Microsoft Clarity, Calendly, Google Maps, YouTube, and the usual Meta pixel and Google Ads hosts.
+  # A NEW third-party tool (for example a new tag in Google Tag Manager) must have its address added here, or the browser blocks it.
+  Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://www.clarity.ms https://scripts.clarity.ms https://www.googletagmanager.com https://www.google-analytics.com https://assets.calendly.com https://connect.facebook.net https://www.googleadservices.com https://googleads.g.doubleclick.net; style-src 'self' 'unsafe-inline' https://assets.calendly.com; img-src 'self' data: https:; font-src 'self' data:; media-src 'self' blob:; connect-src 'self' https://*.supabase.co https://*.clarity.ms https://script.google.com https://script.googleusercontent.com https://*.workers.dev https://*.google-analytics.com https://*.analytics.google.com https://stats.g.doubleclick.net https://*.googletagmanager.com https://www.facebook.com https://*.doubleclick.net https://www.google.com; frame-src https://calendly.com https://maps.google.com https://www.google.com https://www.youtube.com https://td.doubleclick.net https://www.googletagmanager.com; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self' https://script.google.com; upgrade-insecure-requests"
   # Block browser features this site never uses
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()"
 

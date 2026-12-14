@@ -1,5 +1,5 @@
 /**
- * Amuwa Corporation: website forms -> Google Sheet + emails (v12: Business Partner applicants get their own confirmation email. v11: Business Partner enquiries get their own "Business Partners" tab. v10: a hidden BCC copy of every lead alert goes to TEAM_BCC; the To address never sees it)
+ * Amuwa Corporation: website forms -> Google Sheet + emails (v13: CV files must really be PDF/Word, error log keeps no CV file or keys. v12: Business Partner applicants get their own confirmation email. v11: Business Partner enquiries get their own "Business Partners" tab. v10: a hidden BCC copy of every lead alert goes to TEAM_BCC; the To address never sees it)
  * ----------------------------------------------------------
  * What this does
  *  1. Saves every website form to your Google Sheet (one tab per form).
@@ -139,6 +139,7 @@ function apply_(p, sid, cache) {
   if (!ext || !p.cv_data) f.push("cv");
   else { try { bytes = Utilities.base64Decode(String(p.cv_data)); } catch (x) { f.push("cv"); } }
   if (bytes && bytes.length > CV_MAX_BYTES) f.push("cv_size");
+  if (bytes && !cvLooksReal_(bytes, type)) f.push("cv");   // the file's first bytes must match its type (a renamed .exe or script is refused)
   if (f.length) return json_({ ok: false, error: "validation", fields: f });
 
   var safe = name.replace(/[^\w\- ]+/g, "").trim().replace(/\s+/g, "_").slice(0, 60) || "Applicant";
@@ -172,6 +173,15 @@ function apply_(p, sid, cache) {
   return json_({ ok: true, row: sh.getLastRow(), tab: CAREERS_TAB });
 }
 
+/* PDF starts with "%PDF", old Word (.doc) with D0 CF 11 E0, Word .docx with "PK" (a zip) */
+function cvLooksReal_(b, type) {
+  var x = function (i) { return b[i] & 255; };
+  if (b.length < 4) return false;
+  if (type === "application/pdf") return x(0) === 0x25 && x(1) === 0x50 && x(2) === 0x44 && x(3) === 0x46;
+  if (type === "application/msword") return x(0) === 0xD0 && x(1) === 0xCF && x(2) === 0x11 && x(3) === 0xE0;
+  return x(0) === 0x50 && x(1) === 0x4B && x(2) === 0x03 && x(3) === 0x04;
+}
+
 function validateLead_(p) {
   var f = [];
   var name = String(p.name || "").trim(), business = String(p.business || "").trim(), digits = String(p.phone || "").replace(/\D/g, "");
@@ -189,7 +199,7 @@ function hash_(s) {
 
 function doGet(e) {
   if (!(e && e.parameter && e.parameter.check)) return ContentService.createTextOutput(CONFIG.BRAND + " form endpoint is running. Add ?check=1 to the URL for a full health check.");
-  var out = { ok: true, version: "v12", alertsTo: CONFIG.TEAM_EMAIL, alertsBcc: CONFIG.TEAM_BCC, careersTo: CONFIG.CAREERS_EMAIL };
+  var out = { ok: true, version: "v13", alertsTo: CONFIG.TEAM_EMAIL, alertsBcc: CONFIG.TEAM_BCC, careersTo: CONFIG.CAREERS_EMAIL };
   try { var ss = book_(); out.sheet = ss.getName(); out.tabs = ss.getSheets().map(function (s) { return s.getName(); }); }
   catch (err) { out.ok = false; out.sheetError = String(err && err.message || err); }
   try { out.emailsLeftToday = MailApp.getRemainingDailyQuota(); } catch (err) { out.emailError = String(err); }
@@ -212,9 +222,22 @@ function logError_(err, e) {
   try {
     var ss = book_(); var sh = ss.getSheetByName("Form Errors") || ss.insertSheet("Form Errors");
     if (sh.getLastRow() === 0) sh.appendRow(["Time", "Error", "Data received"]);
-    sh.appendRow([new Date(), String(err && err.stack || err), e && e.postData ? String(e.postData.contents).slice(0, 2000) : JSON.stringify((e && e.parameter) || {})]);
+    sh.appendRow([new Date(), String(err && err.stack || err), safeLog_(e)]);
     if (CONFIG.TEAM_EMAIL) MailApp.sendEmail(CONFIG.TEAM_EMAIL, "Website form error", String(err && err.stack || err));
   } catch (x) {}
+}
+
+/* What the error log keeps of a submission: the fields, never the CV file or a key/token/password */
+function safeLog_(e) {
+  try {
+    var raw = e && e.postData ? String(e.postData.contents) : JSON.stringify((e && e.parameter) || {}), o = JSON.parse(raw);
+    Object.keys(o).forEach(function (k) {
+      if (k === "cv_data") o[k] = "[CV file removed from the log]";
+      else if (/key|token|secret|password|authorization/i.test(k)) o[k] = "[removed]";
+      else o[k] = String(o[k]).slice(0, 300);
+    });
+    return JSON.stringify(o).slice(0, 2000);
+  } catch (x) { return "[could not read the submission]"; }
 }
 
 /* ===================================================================== */

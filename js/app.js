@@ -453,6 +453,7 @@
       var r = new FileReader();
       r.onload = function () {
         var k = kind(picked), data = String(r.result).split(",")[1] || "";
+        if (window.amuwaCvOk && !window.amuwaCvOk(data, k.type)) { btn.disabled = false; lab.textContent = "Send my CV"; err("cv", "This file is not a real PDF or Word document. Please choose your CV again."); return; }
         var body = { form: "Careers", name: form.elements.name.value.trim(), email: form.elements.email.value.trim().toLowerCase(), phone: "+91 " + ph.value,
           applying_as: (form.querySelector("input[name=applying_as]:checked") || {}).value || "", role: form.elements.role ? form.elements.role.value : "", college: form.elements.college ? form.elements.college.value.trim() : "",
           message: form.elements.message ? form.elements.message.value.trim() : "", cv_name: picked.name, cv_type: k.type, cv_data: data, page: location.pathname.split("/").pop() || "index.html",
