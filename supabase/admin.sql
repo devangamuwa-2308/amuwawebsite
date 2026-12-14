@@ -2,8 +2,7 @@
 -- Amuwa admin panel (amuwa.com/admin): who may see and manage the leads.
 -- Run once in Supabase SQL Editor, after setup.sql. Safe to run again.
 --
--- Only accounts listed in public.admins can use the panel, and only after the two-step code (MFA):
--- Supabase marks such a login "aal2". A stolen password alone opens nothing.
+-- Only accounts listed in public.admins can use the panel (email + password login).
 -- Website visitors keep exactly the rights they had: add rows, never read.
 --
 -- Make yourself the admin (once): Authentication > Users > Add user (your email + a strong password,
@@ -21,11 +20,10 @@ grant select on public.admins to authenticated;
 drop policy if exists "admins see their own row" on public.admins;
 create policy "admins see their own row" on public.admins for select to authenticated using (user_id = auth.uid());
 
--- true only for a listed admin who has passed the two-step code in this login
+-- true only for a signed-in account listed in public.admins
 create or replace function public.is_admin() returns boolean
 language sql stable security definer set search_path = '' as $$
-  select coalesce((auth.jwt() ->> 'aal') = 'aal2', false)
-     and exists (select 1 from public.admins a where a.user_id = auth.uid());
+  select exists (select 1 from public.admins a where a.user_id = auth.uid());
 $$;
 revoke all on function public.is_admin() from public;
 grant execute on function public.is_admin() to authenticated;
