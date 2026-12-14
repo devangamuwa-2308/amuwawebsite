@@ -285,8 +285,7 @@
     function pgMeta() { var el = $("#pg-meta"); if (el) el.textContent = G.meta ? "Changes live on this page · last saved " + when(G.meta.updated_at) + (G.meta.updated_by ? " by " + G.meta.updated_by : "") : "Click any text or photo on the page to change it."; }
     function pgBar() {
       var b = $("#pg-bar"); if (!b) return;
-      var n = G.edits.length, saved = JSON.parse(G.saved).length;
-      b.hidden = !dirty(); $("#pg-count").textContent = "Unsaved changes on " + nice(G.page) + " (" + n + " change" + (n === 1 ? "" : "s") + " in total, " + saved + " live now)";
+      b.hidden = !dirty(); $("#pg-count").textContent = "Unsaved changes on " + nice(G.page);
       panel();
     }
 
@@ -320,6 +319,8 @@
       var all = el.getElementsByTagName("*"); for (var i = 0; i < all.length; i++) if (!ok[all[i].tagName]) return false;
       return true;
     }
+    /* plain text you can type into: a heading, paragraph or one link/button; a row of several buttons is a block, not text */
+    function editable(el) { return textOnly(el) && el.querySelectorAll("a,button").length <= (/^(A|BUTTON)$/.test(el.tagName) ? 0 : 1); }
     /* what a click means: a photo, the nearest block of plain text, or else the element itself (to hide it or add a photo after it) */
     function target(el) {
       if (!el || el.nodeType !== 1 || !G.w) return null;
@@ -328,8 +329,8 @@
       if (!img && el.tagName === "PICTURE") img = el.querySelector("img");
       if (img && info(img)) return img;
       /* the whole heading or paragraph, not just one word of it: climb while the bigger block is still plain text */
-      for (var e = el; e && e !== G.w.document.body; e = e.parentElement) if (info(e) && textOnly(e)) {
-        while (e.parentElement && e.parentElement !== G.w.document.body && info(e.parentElement) && textOnly(e.parentElement)) e = e.parentElement;
+      for (var e = el; e && e !== G.w.document.body; e = e.parentElement) if (info(e) && editable(e)) {
+        while (!/^(A|BUTTON)$/.test(e.tagName) && e.parentElement && e.parentElement !== G.w.document.body && info(e.parentElement) && editable(e.parentElement)) e = e.parentElement;
         return e;
       }
       for (e = el; e && e !== G.w.document.body; e = e.parentElement) if (info(e)) return e;
@@ -344,7 +345,7 @@
       if (t === "P") return "Paragraph";
       if (t === "LI") return "List item";
       if (/^(SECTION|HEADER|FOOTER|NAV|ARTICLE)$/.test(t)) return "Section";
-      return textOnly(el) ? "Text" : "Block";
+      return editable(el) ? "Text" : "Block";
     }
     function editFor(el, t) { var i = info(el); return i && G.edits.filter(function (x) { return x.s === i.s && x.t === t; })[0]; }
     function setEdit(el, t, fields) {
@@ -371,7 +372,7 @@
       G.sel = el || null;
       if (el) {
         el.setAttribute("data-cms-sel", ""); el.removeAttribute("data-cms-hover");
-        if (fromClick && kind(el) !== "Photo" && textOnly(el)) startText(el);
+        if (fromClick && kind(el) !== "Photo" && editable(el)) startText(el);
       }
       panel();
     }
@@ -388,7 +389,7 @@
         p.innerHTML = '<div class="ad-pin"><h3>Click anything on the page</h3><ul class="ad-tips"><li><b>Text:</b> click it and type. Press Esc or click elsewhere when done.</li><li><b>Photo:</b> click it to replace it, change its description or remove it.</li><li><b>Section or card:</b> click it to hide it or add a photo below it. Use “Select the bigger area” to pick the whole block.</li><li>Prices on the Pricing page are changed in <b>Prices</b>.</li></ul></div>' + list;
         p.classList.remove("on");
       } else {
-        var k = kind(el), links = el.querySelectorAll ? el.querySelectorAll("a") : [], link = el.closest("a") || (links.length === 1 ? links[0] : null), hid = editFor(el, "hide"), isImg = k === "Photo", txt = textOnly(el) && !isImg;
+        var k = kind(el), links = el.querySelectorAll ? el.querySelectorAll("a") : [], link = el.closest("a") || (links.length === 1 ? links[0] : null), hid = editFor(el, "hide"), isImg = k === "Photo", txt = editable(el) && !isImg;
         p.innerHTML = '<div class="ad-pin"><div class="ad-pinh"><span class="pill s-new">' + k + '</span><button class="ad-x" type="button" id="pe-close" aria-label="Close">' + X.ic("x") + "</button></div>" +
           (txt ? '<p class="ad-hint">' + (G.editing === el ? "Type on the page now. Bold and links are kept. Press Esc when done." : "Click the text on the page to type.") + "</p>" : "") +
           (isImg ? '<div class="ad-thumb"><img alt="" src="' + esc(el.currentSrc || el.src) + '"></div><button class="ad-btn sm full" type="button" id="pe-replace">Replace photo</button>' +
