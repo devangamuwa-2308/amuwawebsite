@@ -1,5 +1,5 @@
 /**
- * Amuwa Corporation: website forms -> Google Sheet + emails (v13: CV files must really be PDF/Word, error log keeps no CV file or keys. v12: Business Partner applicants get their own confirmation email. v11: Business Partner enquiries get their own "Business Partners" tab. v10: a hidden BCC copy of every lead alert goes to TEAM_BCC; the To address never sees it)
+ * Amuwa Corporation: website forms -> Google Sheet + emails (v14: health check shows details only with a private code. v13: CV files must really be PDF/Word, error log keeps no CV file or keys. v12: Business Partner applicants get their own confirmation email. v11: Business Partner enquiries get their own "Business Partners" tab. v10: a hidden BCC copy of every lead alert goes to TEAM_BCC; the To address never sees it)
  * ----------------------------------------------------------
  * What this does
  *  1. Saves every website form to your Google Sheet (one tab per form).
@@ -197,9 +197,13 @@ function hash_(s) {
   return d.map(function (b) { return ((b & 255) + 256).toString(16).slice(1); }).join("").slice(0, 16);
 }
 
+/* Health check. Public: only "ok". Full details (emails, tabs, quota) only with your private code:
+   add the Script property HEALTH_CHECK_KEY (any long random text), then open  .../exec?check=YOUR_CODE  */
 function doGet(e) {
-  if (!(e && e.parameter && e.parameter.check)) return ContentService.createTextOutput(CONFIG.BRAND + " form endpoint is running. Add ?check=1 to the URL for a full health check.");
-  var out = { ok: true, version: "v13", alertsTo: CONFIG.TEAM_EMAIL, alertsBcc: CONFIG.TEAM_BCC, careersTo: CONFIG.CAREERS_EMAIL };
+  var given = String(e && e.parameter && e.parameter.check || "");
+  var key = String(PropertiesService.getScriptProperties().getProperty("HEALTH_CHECK_KEY") || "");
+  if (!key || given.length < 16 || given !== key) return json_({ ok: true });
+  var out = { ok: true, version: "v14", alertsTo: CONFIG.TEAM_EMAIL, alertsBcc: CONFIG.TEAM_BCC, careersTo: CONFIG.CAREERS_EMAIL };
   try { var ss = book_(); out.sheet = ss.getName(); out.tabs = ss.getSheets().map(function (s) { return s.getName(); }); }
   catch (err) { out.ok = false; out.sheetError = String(err && err.message || err); }
   try { out.emailsLeftToday = MailApp.getRemainingDailyQuota(); } catch (err) { out.emailError = String(err); }
