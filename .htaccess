@@ -97,7 +97,7 @@ RewriteRule ^index\.html$ / [R=301,L]
 RedirectMatch 404 "/\.(?!well-known/)"
 RedirectMatch 404 "^/tools(/|$)"
 RedirectMatch 404 "^/(supabase|google-apps-script)(/|$)"
-<FilesMatch "^(package(-lock)?\.json|\.gitignore|\.htpasswd|composer\.(json|lock))$">
+<FilesMatch "^(package(-lock)?\.json|vercel\.json|\.gitignore|\.htpasswd|composer\.(json|lock))$">
   Require all denied
 </FilesMatch>
 
