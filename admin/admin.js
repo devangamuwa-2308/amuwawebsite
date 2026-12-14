@@ -1,6 +1,6 @@
 /* Amuwa admin panel (amuwa.com/admin)
    Login with email + password only (no two-step code).
-   The database only shows leads to a listed admin who has passed the code (supabase/admin.sql).
+   The database only shows leads to a listed admin (supabase/admin.sql). Prices, page text and photos: admin/content.js.
    The login is kept in this browser tab only (sessionStorage) and ends after 30 minutes without activity.
    Add ?demo=1 to the address to see the panel with sample data, without logging in. */
 (function () {
@@ -28,6 +28,16 @@
     me: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>', x: '<path d="M18 6 6 18M6 6l12 12"/>'
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + "</svg>"; }
+  /* a side panel with any content (also used by the price and page editors) */
+  function drawer(head, body, foot) {
+    var d = $(".ad-drawer");
+    d.innerHTML = '<div class="ad-dh"><div>' + head + '</div><button class="ad-x" type="button" aria-label="Close">' + ic("x") + '</button></div><div class="ad-db">' + body + '</div><div class="ad-df"><span></span>' + (foot || "") + "</div>";
+    d.classList.add("on"); d.setAttribute("aria-hidden", "false"); $(".ad-scrim").classList.add("on");
+    $(".ad-x", d).addEventListener("click", closeDrawer);
+    return d;
+  }
+  var CT = null;
+  function content() { return CT || (CT = window.AmuwaContent({ esc: esc, $: $, $$: $$, toast: toast, sb: sb, DEMO: DEMO, URL_: URL_, ic: ic, drawer: drawer, closeDrawer: closeDrawer })); }
   function brand(sub) { return '<div class="ad-brand"><img src="/assets/img/logo-mark.svg" alt=""><div><b>Amuwa Admin' + (DEMO ? '<span class="ad-demo-tag">DEMO</span>' : "") + "</b><small>" + esc(sub || "amuwa.com") + "</small></div></div>"; }
 
   /* ---------- what each list shows ---------- */
@@ -97,12 +107,12 @@
 
   /* ---------- 3. the panel ---------- */
   function renderApp() {
-    var nav = [["leads", "Leads", "leads"], ["prices", "Prices", "price", 1], ["pages", "Pages & text", "pages", 1], ["blog", "Blogs", "blog", 1], ["account", "Account", "me"]];
+    var nav = [["leads", "Leads", "leads"], ["prices", "Prices", "price"], ["pages", "Pages & photos", "pages"], ["blog", "Blogs", "blog", 1], ["account", "Account", "me"]];
     app.innerHTML = '<div class="ad-shell"><aside class="ad-side" aria-label="Admin menu">' + brand() +
       nav.map(function (n) { return '<button class="ad-nav" type="button" data-view="' + n[0] + '"' + (state.view === n[0] ? ' aria-current="page"' : "") + ">" + ic(n[2]) + "<span>" + n[1] + "</span>" + (n[3] ? '<span class="soon">Next</span>' : "") + "</button>"; }).join("") +
       '<div class="grow"></div><div class="ad-me"><b>' + esc(me ? me.email : "demo@amuwa.com") + "</b>Signed in" + (DEMO ? " (demo)" : "") + "</div></aside>" +
       '<main class="ad-main" id="main"></main></div><div class="ad-scrim"></div><aside class="ad-drawer" aria-hidden="true" aria-label="Details"></aside>';
-    $$(".ad-nav").forEach(function (b) { b.addEventListener("click", function () { state.view = b.dataset.view; $$(".ad-nav").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "page"); show(); }); });
+    $$(".ad-nav").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.view === state.view) return; if (CT && CT.isDirty() && !confirm("You have unsaved changes. Leave them without saving?")) return; if (CT) CT.leave(); state.view = b.dataset.view; $$(".ad-nav").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "page"); show(); }); });
     $(".ad-scrim").addEventListener("click", closeDrawer);
     addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
     show();
@@ -111,9 +121,9 @@
     var m = $("#main");
     if (state.view === "leads") return leads(m);
     if (state.view === "account") return account(m);
-    var t = { prices: ["Prices and services", "Change plan prices and add or hide services. The pricing page updates the moment you save."],
-              pages: ["Pages and text", "Click any heading, paragraph, button or picture on any page to change it. Changes are live the moment you save."],
-              blog: ["Blogs and new pages", "Write blog posts and new pages with pictures. They appear on the website the moment you publish."] }[state.view];
+    if (state.view === "prices") return content().prices(m);
+    if (state.view === "pages") return content().pages(m);
+    var t = { blog: ["Blogs and new pages", "Write blog posts and new pages with pictures. They appear on the website the moment you publish."] }[state.view];
     m.innerHTML = '<div class="ad-top"><div><h2>' + t[0] + '</h2><p>Coming in the next part of the admin panel.</p></div></div><div class="ad-soon"><h3>Being built next</h3><p>' + t[1] + "</p></div>";
   }
 

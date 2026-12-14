@@ -154,8 +154,47 @@ function Runway(sec){
   this.measure();this.fill();this.timeline();$(".prw-floor",el).style.background="radial-gradient(closest-side,"+sec.items[0].tone+",transparent)";
   this.indexOf=function(anchor){for(var i=0;i<N;i++)if(sec.items[i].anchor===anchor)return i;return -1;};
 }
-SECTIONS.forEach(function(s){RW.push(new Runway(s));});
-setTimeout(function(){RW.forEach(function(r){r.showPins();});},300);
+/* prices saved in the admin panel (js/cms.js puts them in window.AMUWA_PRICING); checked field by field so nothing
+   saved there can break the page or add code to it. Anything that does not pass falls back to the built-in prices. */
+var DEFAULT=SECTIONS;
+function cleanPricing(o){
+  if(!o||!Array.isArray(o.sections))return null;
+  var str=function(v,n){return v==null?"":String(v).replace(/[<>"`]/g,"").slice(0,n||300);},
+      hex=function(v,f){return /^#[0-9a-f]{3,8}$/i.test(v)?v:f;},rgba=function(v,f){return /^rgba\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*(0|1|0?\.\d+)\s*\)$/.test(v)?v:f;},
+      seen={},out=[];
+  o.sections.slice(0,8).forEach(function(sec,si){
+    if(!sec||!Array.isArray(sec.items))return;var base=DEFAULT[si]||DEFAULT[0];
+    var items=[];sec.items.slice(0,40).forEach(function(it){
+      if(!it||it.hide||!Array.isArray(it.plans)||!it.plans.length)return;
+      var anchor=String(it.anchor||"").toLowerCase();if(!/^[a-z0-9-]{1,60}$/.test(anchor)||seen[anchor])return;seen[anchor]=1;
+      var plans=it.plans.slice(0,8).map(function(P){var p=P&&P.p;p=p===null||p===""||p===undefined?null:Number(p);if(p!==null&&!(isFinite(p)&&p>=0&&p<1e9))p=null;
+        var q={n:str(P&&P.n,80)||"Plan",p:p,u:str(P&&P.u,160)};if(P&&P.badge)q.badge=str(P.badge,40);if(P&&P.best)q.best=1;if(P&&P.hl)q.hl=1;if(P&&P.from)q.from=1;return q;});
+      if(!plans.some(function(P){return P.best;}))plans[0].best=1;
+      var pins=(Array.isArray(it.pins)?it.pins:[]).slice(0,3).filter(function(f){return Array.isArray(f)&&isFinite(f[0])&&isFinite(f[1]);}).map(function(f){return [Math.min(1,Math.max(0,+f[0])),Math.min(1,Math.max(0,+f[1])),str(f[2],80),str(f[3],160)];});
+      var x={name:str(it.name,80)||"Service",anchor:anchor,screen:S[it.screen]?it.screen:"wa",tone:rgba(it.tone,"rgba(59,91,196,.24)"),col:hex(it.col,"#3B5BC4"),tint:hex(it.tint,"#EEF1FA"),
+        ic:ICON[it.ic]?it.ic:"spark",tag:str(it.tag,300),plans:plans,inc:(Array.isArray(it.inc)?it.inc:[]).slice(0,12).map(function(v){return str(v,200);}).filter(Boolean),note:str(it.note,300),pins:pins};
+      if(it.soon)x.soon=str(it.soon,30);if(it.hlnote)x.hlnote=str(it.hlnote,200);items.push(x);});
+    if(!items.length)return;
+    out.push({id:/^[a-z0-9-]{1,40}$/.test(sec.id)?sec.id:base.id,no:str(sec.no,4)||("0"+(out.length+1)),name:str(sec.name,40)||base.name,col:hex(sec.col,base.col),title:str(sec.title,160),sub:str(sec.sub,200),items:items});});
+  return out.length?out:null;
+}
+/* the plain list under the runways (also what search engines and screen readers read) */
+function priceTable(){var list=$(".prw-list tbody");if(!list)return;var rows=[];
+  SECTIONS.forEach(function(sec){rows.push('<tr class="grp"><td colspan="3">'+esc(sec.name)+'</td></tr>');
+    sec.items.forEach(function(it){it.plans.forEach(function(P,k){rows.push("<tr>"+(k?"":'<th scope="row" rowspan="'+it.plans.length+'">'+esc(it.name)+(it.soon?' <span class="soon-tag">'+esc(it.soon)+'</span>':"")+"</th>")+
+      "<td>"+esc(P.n)+(P.badge&&P.hl?' <span class="pbadge-s">'+esc(P.badge)+"</span>":"")+"</td><td><b>"+price(P)+"</b> "+esc(P.u)+"</td></tr>");});
+      if(it.anchor==="ai-calling"&&/₹\s*5\b/.test(it.note))rows.push('<tr><th scope="row">AI Calling call charges</th><td>Pay only for what you use</td><td><b>₹5</b> per minute</td></tr>');});});
+  list.innerHTML=rows.join("");}
+var io=null,built=null;
+var built0=0;
+function build(){var o=window.AMUWA_PRICING,c=cleanPricing(o),key=JSON.stringify(c);if(key===built)return;built=key;
+  RW.forEach(function(r){r.visible=false;r.setPlay(false);r.el.remove();});RW.length=0;
+  SECTIONS=c||DEFAULT;SECTIONS.forEach(function(s){RW.push(new Runway(s));});
+  if(io)RW.forEach(function(r){io.observe(r.el);});
+  if(c||built0)priceTable();built0=1;
+  setTimeout(function(){RW.forEach(function(r){r.showPins();});},300);}
+build();
+document.addEventListener("amuwa:pricing",function(){build();openHash();});
 addEventListener("resize",function(){RW.forEach(function(r){r.measure();});});
 document.addEventListener("visibilitychange",function(){RW.forEach(function(r){r.auto();});});
 
@@ -164,7 +203,7 @@ function openHash(){var h=decodeURIComponent((location.hash||"").slice(1));if(!h
   RW.forEach(function(r){var i=r.indexOf(h);if(i>=0){r.go(i,0,true);r.el.scrollIntoView({block:"start"});}});}
 addEventListener("hashchange",openHash);openHash();
 
-var io=new IntersectionObserver(function(es){es.forEach(function(e){var r=RW.filter(function(x){return x.el===e.target;})[0];r.visible=e.intersectionRatio>.5;r.auto();});},{threshold:[0,.5,1]});
+io=new IntersectionObserver(function(es){es.forEach(function(e){var r=RW.filter(function(x){return x.el===e.target;})[0];r.visible=e.intersectionRatio>.5;r.auto();});},{threshold:[0,.5,1]});
 RW.forEach(function(r){io.observe(r.el);});
 addEventListener("keydown",function(e){if(/input|textarea|select/i.test(e.target.tagName)||e.target.isContentEditable)return;var r=RW.filter(function(x){return x.visible;})[0];if(!r)return;
   if(e.key==="ArrowLeft"){r.go(r.active-1,-1);}else if(e.key==="ArrowRight"){r.go(r.active+1,1);}});
