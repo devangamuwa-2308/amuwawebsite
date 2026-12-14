@@ -146,6 +146,15 @@ RedirectMatch 404 "^/(supabase|google-apps-script)(/|$)"
   </FilesMatch>
 </IfModule>
 
+# Admin panel (/admin): never in search results, never kept in a shared cache, never framed
+<IfModule mod_headers.c>
+  <If "%{REQUEST_URI} =~ m#^/admin(/|$)#">
+    Header always set X-Robots-Tag "noindex, nofollow"
+    Header always set Cache-Control "no-store"
+    Header always set X-Frame-Options "DENY"
+  </If>
+</IfModule>
+
 # Same file name, same content: one stable validator, so "304 Not Modified" works on every server in a hosting cluster
 FileETag MTime Size
 # Modern image format used by the website (some older servers do not know it)
