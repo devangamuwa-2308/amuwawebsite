@@ -85,7 +85,7 @@
   function renderLogin(msg) {
     me = null;
     var mail = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
-    app.innerHTML = '<main class="ad-auth"><div class="ad-orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i>' +
+    app.innerHTML = '<main class="ad-auth"><div class="ad-orbs" aria-hidden="true">' +
       '<span class="ad-ghost g1"><b></b><b></b><b></b></span><span class="ad-ghost g2"><b></b><b></b></span></div>' +
       '<form class="ad-card ad-login" id="f-login" novalidate data-tilt>' +
       '<div class="ad-logo"><img src="/assets/img/logo-mark.svg" alt="" width="44" height="44"></div>' +
