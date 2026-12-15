@@ -426,6 +426,6 @@
         .then(function () { btn.disabled = false; btn.textContent = "Save and publish"; });
     }
 
-    return { prices: prices, pages: pages, isDirty: X.isDirty, leave: function () { if (G.w) finishText(true); dirty = null; } };
+    return { prices: prices, pages: pages, readPhoto: readPhoto, isDirty: X.isDirty, leave: function () { if (G.w) finishText(true); dirty = null; } };
   };
 })();
