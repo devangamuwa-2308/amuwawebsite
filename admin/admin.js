@@ -31,7 +31,7 @@
     cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', cv: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><circle cx="12" cy="13" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>',
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
-    eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', cam: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>'
+    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', cam: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>'
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + "</svg>"; }
   /* a side panel with any content (also used by the price and page editors) */
@@ -87,7 +87,7 @@
     var mail = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
     app.innerHTML = '<main class="ad-auth"><div class="ad-orbs" aria-hidden="true">' +
       '<span class="ad-ghost g1"><b></b><b></b><b></b></span><span class="ad-ghost g2"><b></b><b></b></span></div>' +
-      '<form class="ad-card ad-login" id="f-login" novalidate data-tilt>' +
+      '<form class="ad-card ad-login" id="f-login" novalidate>' +
       '<div class="ad-logo"><img src="/assets/img/logo-mark.svg" alt="" width="44" height="44"></div>' +
       '<h1>Welcome back</h1><p class="lead">Sign in to the Amuwa admin panel.</p>' +
       '<label class="ad-f"><span>Email</span><span class="ad-iw"><i class="ad-ii">' + mail + '</i><input class="ad-in" name="email" type="email" autocomplete="username" inputmode="email" placeholder="you@amuwa.com" required></span></label>' +
@@ -96,7 +96,7 @@
       '<button class="ad-btn full ad-go" type="submit"><span>Sign in</span></button><p class="ad-msg" role="alert">' + esc(msg || "") + "</p>" +
       '<p class="ad-foot">' + ic("shield") + "<span>Only Amuwa admins can sign in. You are signed out after " + idleMin() + ' minutes without activity.</span></p></form>' +
       '<a class="ad-back" href="/">← Back to amuwa.com</a></main>';
-    var f = $("#f-login"); f.email.focus(); tilt(app);
+    var f = $("#f-login"); f.email.focus();
     var eye = $(".ad-eye", f);
     eye.addEventListener("click", function () { var show = f.password.type === "password"; f.password.type = show ? "text" : "password"; eye.setAttribute("aria-label", show ? "Hide password" : "Show password"); eye.classList.toggle("on", show); f.password.focus(); });
     var caps = $(".ad-caps", f);
@@ -121,7 +121,7 @@
       var user = u.data && u.data.user; if (!user) { renderLogin(); return; }
       sb.from("admins").select("*").eq("user_id", user.id).maybeSingle().then(function (r) {
         if (!r.data) { sb.auth.signOut().then(function () { renderLogin("This account is not an Amuwa admin."); }); return; }
-        me = { id: user.id, email: user.email, name: r.data.display_name || "", avatar: r.data.avatar || "", last: user.last_sign_in_at, created: user.created_at, profile: "display_name" in r.data }; poke(); renderApp();
+        me = { id: user.id, email: user.email, name: r.data.display_name || "", avatar: r.data.avatar || "", last: user.last_sign_in_at, created: user.created_at, newEmail: user.new_email || "", profile: "display_name" in r.data }; poke(); renderApp();
       });
     });
   }
@@ -154,7 +154,7 @@
   function leads(m) {
     m.innerHTML = '<div class="ad-top"><div><h2>Leads</h2><p>Every form on the website, newest first. Times are India time.</p></div>' +
       '<div style="display:flex;gap:8px"><button class="ad-btn ghost sm" type="button" id="b-refresh">Refresh</button><button class="ad-btn sm" type="button" id="b-export">Export to Excel (CSV)</button></div></div>' +
-      '<div class="ad-stats" id="stats">' + [["New leads waiting", "bell", "o"], ["Today", "sun", "b"], ["Last 7 days", "cal", "v"], ["New CVs", "cv", "g"]].map(function (l) { return '<div class="ad-stat" data-tilt><i class="ad-si c-' + l[2] + '">' + ic(l[1]) + "</i><small>" + l[0] + "</small><b>…</b></div>"; }).join("") + "</div>" +
+      '<div class="ad-stats" id="stats">' + [["New leads waiting", "bell", "o"], ["Today", "sun", "b"], ["Last 7 days", "cal", "v"], ["New CVs", "cv", "g"]].map(function (l) { return '<div class="ad-stat"><i class="ad-si c-' + l[2] + '">' + ic(l[1]) + "</i><small>" + l[0] + "</small><b>…</b></div>"; }).join("") + "</div>" +
       '<div class="ad-tabs" role="tablist">' + Object.keys(TABS).map(function (k) { return '<button class="ad-tab" role="tab" type="button" data-tab="' + k + '" aria-selected="' + (state.tab === k) + '">' + TABS[k].label + "<em></em></button>"; }).join("") + "</div>" +
       '<div class="ad-tools"><label class="sr" for="q">Search</label><input class="ad-in ad-search" id="q" type="search" placeholder="Search name, phone, email, message…" value="' + esc(state.q) + '">' +
       '<label class="sr" for="fs">Status</label><select class="ad-in" id="fs"></select>' +
@@ -167,7 +167,7 @@
     $("#fd").addEventListener("change", function () { state.days = this.value; draw(); });
     $("#b-refresh").addEventListener("click", function () { state.rows = {}; stats(); load(); });
     $("#b-export").addEventListener("click", exportCsv);
-    fillStatus(); stats(); load(); tilt(m);
+    fillStatus(); stats(); load();
   }
   function fillStatus() { var s = TABS[state.tab].statuses, el = $("#fs"); el.hidden = !s; el.innerHTML = '<option value="">All statuses</option>' + (s || []).map(function (x) { return "<option>" + x + "</option>"; }).join(""); el.value = state.status; }
 
@@ -302,25 +302,6 @@
     el.style.width = a.offsetWidth + "px"; el.style.height = a.offsetHeight + "px"; el.style.transform = "translate(" + a.offsetLeft + "px," + a.offsetTop + "px)";
     if (now) requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.remove("now"); }); });
   }
-  /* glass cards lean toward the mouse, with a soft glare (computers only) */
-  function tilt(root) {
-    if (!matchMedia("(hover:hover) and (pointer:fine)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    $$("[data-tilt]", root).forEach(function (el) {
-      if (el.dataset.tiltOn) return; el.dataset.tiltOn = "1";
-      var g = document.createElement("span"); g.className = "tg-glare"; g.setAttribute("aria-hidden", "true"); el.appendChild(g);
-      var raf = 0, outT = 0;
-      el.addEventListener("pointermove", function (e) {
-        var r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, max = r.width > 420 ? 3 : 6;
-        cancelAnimationFrame(raf);
-        raf = requestAnimationFrame(function () {
-          el.classList.remove("tg-out"); el.classList.add("tg-on");
-          el.style.setProperty("--try", ((x - .5) * max * 2).toFixed(2) + "deg"); el.style.setProperty("--trx", ((.5 - y) * max * 2).toFixed(2) + "deg");
-          el.style.setProperty("--gx", (x * 100).toFixed(1) + "%"); el.style.setProperty("--gy", (y * 100).toFixed(1) + "%");
-        });
-      });
-      el.addEventListener("pointerleave", function () { cancelAnimationFrame(raf); el.classList.remove("tg-on"); el.classList.add("tg-out"); clearTimeout(outT); outT = setTimeout(function () { el.classList.remove("tg-out"); }, 460); });
-    });
-  }
   function strength(p) {
     var s = 0; if (p.length >= 10) s++; if (p.length >= 14) s++; if (/[a-z]/.test(p) && /[A-Z]/.test(p)) s++; if (/\d/.test(p)) s++; if (/[^A-Za-z0-9]/.test(p)) s++;
     if (/^(.)\1+$/.test(p) || /password|amuwa|12345|qwerty/i.test(p)) s = Math.min(s, 1);
@@ -364,7 +345,7 @@
     m.innerHTML = '<div class="ad-top"><div><h2>Account</h2><p>Your profile, password and sign-in settings.</p></div></div>' +
       '<div class="ad-acc">' +
       /* profile */
-      '<section class="ad-gc ad-prof" data-tilt><div class="ad-gh"><i class="ad-si c-b">' + ic("me") + "</i><h3>Profile</h3></div>" +
+      '<section class="ad-gc ad-prof"><div class="ad-gh"><i class="ad-si c-b">' + ic("me") + "</i><h3>Profile</h3></div>" +
       '<div class="ad-profrow"><div class="ad-facewrap" id="acc-face">' + face(me, "lg") + '<button class="ad-camb" type="button" id="acc-photo" aria-label="Change photo">' + ic("cam") + "</button></div>" +
       '<div class="ad-profid"><b id="acc-nm">' + esc(me.name || "Add your name") + "</b><small>" + esc(me.email) + '</small><span class="pill s-converted">Admin</span></div></div>' +
       '<div class="ad-row" style="margin:4px 0 14px"><button class="ad-btn ghost sm" type="button" id="acc-photo2">Change photo</button>' + (me.avatar ? '<button class="ad-btn ghost sm" type="button" id="acc-rmphoto">Remove photo</button>' : "") + "</div>" +
@@ -372,26 +353,33 @@
       '<label class="ad-f"><span>Email (used to sign in)</span><input class="ad-in" value="' + esc(me.email) + '" disabled></label>' +
       '<button class="ad-btn sm" type="button" id="acc-savename">Save name</button></section>' +
       /* password */
-      '<section class="ad-gc" data-tilt><div class="ad-gh"><i class="ad-si c-v">' + ic("lock") + "</i><h3>Change password</h3></div>" +
+      '<section class="ad-gc"><div class="ad-gh"><i class="ad-si c-v">' + ic("lock") + "</i><h3>Change password</h3></div>" +
       '<form id="acc-pw" autocomplete="on" novalidate><input type="email" autocomplete="username" value="' + esc(me.email) + '" hidden>' +
       '<label class="ad-f"><span>Current password</span><span class="ad-pwf"><input class="ad-in" name="cur" type="password" autocomplete="current-password" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
       '<label class="ad-f"><span>New password</span><span class="ad-pwf"><input class="ad-in" name="nw" type="password" autocomplete="new-password" minlength="10" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
       '<div class="ad-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div><p class="ad-hint" id="acc-str">At least 10 characters. Mix capitals, small letters, numbers and a symbol.</p>' +
       '<label class="ad-f"><span>Type the new password again</span><span class="ad-pwf"><input class="ad-in" name="nw2" type="password" autocomplete="new-password" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
       '<button class="ad-btn sm" type="submit">Change password</button><p class="ad-msg" role="alert"></p></form></section>' +
+      /* change email */
+      '<section class="ad-gc"><div class="ad-gh"><i class="ad-si c-b">' + ic("mail") + "</i><h3>Change email</h3></div>" +
+      '<form id="acc-em" novalidate><p class="ad-hint">You sign in with <b>' + esc(me.email) + "</b>.</p>" +
+      (me.newEmail ? '<p class="ad-pending">Waiting for confirmation of <b>' + esc(me.newEmail) + "</b>. Click the link in the email (check spam too).</p>" : "") +
+      '<label class="ad-f"><span>New email</span><input class="ad-in" name="nem" type="email" autocomplete="email" inputmode="email" placeholder="name@company.com" required></label>' +
+      '<label class="ad-f"><span>Current password</span><span class="ad-pwf"><input class="ad-in" name="cur" type="password" autocomplete="current-password" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
+      '<button class="ad-btn sm" type="submit">Send confirmation link</button><p class="ad-msg" role="alert"></p>' +
+      '<p class="ad-hint" style="margin-top:10px">Supabase emails a link to your current and your new address. Your email changes once the links are clicked; until then, keep signing in with your current email.</p></form></section>' +
       /* sign-in and safety */
-      '<section class="ad-gc" data-tilt><div class="ad-gh"><i class="ad-si c-g">' + ic("shield") + "</i><h3>Sign-in and safety</h3></div>" +
+      '<section class="ad-gc"><div class="ad-gh"><i class="ad-si c-g">' + ic("shield") + "</i><h3>Sign-in and safety</h3></div>" +
       '<dl class="ad-dl"><dt>Last sign-in</dt><dd>' + (me.last ? when(me.last) : "Now") + "</dd><dt>Account since</dt><dd>" + (me.created ? when(me.created) : "") + "</dd><dt>This tab</dt><dd>Signed out when you close it</dd></dl>" +
       '<label class="ad-f"><span>Sign me out after no activity for</span><select class="ad-in" id="acc-idle"><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 hour</option></select></label>' +
       '<div class="ad-row"><button class="ad-btn ghost sm" type="button" id="acc-out">Sign out</button><button class="ad-btn danger sm" type="button" id="acc-outall">Sign out on all devices</button></div></section>' +
       /* recent changes */
-      '<section class="ad-gc" data-tilt><div class="ad-gh"><i class="ad-si c-o">' + ic("clock") + "</i><h3>Recent website changes</h3></div><div id=\"acc-recent\" class=\"ad-recent\"><p class=\"ad-hint\">Loading…</p></div></section>" +
+      '<section class="ad-gc"><div class="ad-gh"><i class="ad-si c-o">' + ic("clock") + "</i><h3>Recent website changes</h3></div><div id=\"acc-recent\" class=\"ad-recent\"><p class=\"ad-hint\">Loading…</p></div></section>" +
       /* quick links */
-      '<section class="ad-gc" data-tilt><div class="ad-gh"><i class="ad-si c-r">' + ic("link") + "</i><h3>Quick links</h3></div><div class=\"ad-links\">" +
+      '<section class="ad-gc"><div class="ad-gh"><i class="ad-si c-r">' + ic("link") + "</i><h3>Quick links</h3></div><div class=\"ad-links\">" +
       [["Open the website", "/"], ["Pricing page", "/pricing.html"], ["Contact page", "/contact-us.html"], ["Supabase dashboard", "https://supabase.com/dashboard/project/wmearxeriwwhtdgidlnl"]].map(function (l) { return '<a class="ad-link" href="' + esc(l[1]) + '" target="_blank" rel="noopener noreferrer"><span>' + esc(l[0]) + "</span><i>↗</i></a>"; }).join("") +
       '</div><p class="ad-hint" style="margin-top:12px">Forgot your password? In Supabase: Authentication, Users, your account, Send password recovery.</p></section>' +
       "</div>";
-    tilt(m);
     $("#acc-idle").value = String(idle);
     $("#acc-idle").addEventListener("change", function () { try { localStorage.setItem("amuwa-admin-idle", this.value); } catch (e) {} IDLE_MS = +this.value * 60000; poke(); toast("You will be signed out after " + this.options[this.selectedIndex].text + " without activity"); });
     /* photo */
@@ -422,6 +410,30 @@
         if (r.error) { msg.textContent = /invalid/i.test(r.error.message) ? "Your current password is wrong." : r.error.message; return; }
         return sb.auth.updateUser({ password: nw }).then(function (u) { if (u.error) { msg.textContent = /different/i.test(u.error.message) ? "The new password must be different from the current one." : u.error.message; return; } done(); });
       }).catch(function (x) { msg.textContent = (x && x.message) || "Could not change the password."; }).then(end);
+    });
+    /* change email */
+    var fe = $("#acc-em"), em = $(".ad-msg", fe);
+    fe.addEventListener("submit", function (e) {
+      e.preventDefault(); em.className = "ad-msg"; em.textContent = "";
+      var nem = fe.nem.value.trim().toLowerCase(), cur = fe.cur.value, b = $("button[type=submit]", fe);
+      if (!/^[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test(nem)) { em.textContent = "Enter a valid email address, for example name@company.com."; fe.nem.focus(); return; }
+      if (nem === String(me.email).toLowerCase()) { em.textContent = "That is already your email."; return; }
+      if (!cur) { em.textContent = "Type your current password."; fe.cur.focus(); return; }
+      var ok = function () { fe.reset(); em.className = "ad-msg ok"; em.textContent = "Done. Open the confirmation emails sent to " + me.email + " and " + nem + " and click the links. Check spam too."; me.newEmail = nem; toast("Confirmation link sent"); };
+      b.disabled = true; b.textContent = "Sending…";
+      var end = function () { b.disabled = false; b.textContent = "Send confirmation link"; };
+      if (DEMO) { setTimeout(function () { ok(); end(); }, 500); return; }
+      sb.auth.signInWithPassword({ email: me.email, password: cur }).then(function (r) {
+        if (r.error) { em.textContent = /invalid/i.test(r.error.message) ? "Your current password is wrong." : r.error.message; return; }
+        return sb.auth.updateUser({ email: nem }, { emailRedirectTo: location.origin + "/admin/" }).then(function (u) {
+          if (!u.error) return ok();
+          var m = u.error.message || "";
+          em.textContent = /not authori[sz]ed/i.test(m) ? "Supabase can't email " + nem + " yet. Add that address to your Supabase team (Organization settings, Team), or set up your own email sending (custom SMTP), then try again."
+            : /rate|too many|seconds/i.test(m) ? "Supabase has sent too many emails for now. Please try again in an hour."
+            : /already|registered|exists/i.test(m) ? "That email is already used by another account."
+            : m;
+        });
+      }).catch(function (x) { em.textContent = (x && x.message) || "Could not send the link."; }).then(end);
     });
     /* sign out */
     $("#acc-out").addEventListener("click", function () { if (DEMO) { toast("Demo: no real login"); return; } sb.auth.signOut().then(function () { renderLogin("You are signed out."); }); });
