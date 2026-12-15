@@ -31,7 +31,8 @@
     cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>', cv: '<path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><circle cx="12" cy="13" r="2"/><path d="M8.5 18a3.5 3.5 0 0 1 7 0"/>',
     lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>', shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>',
-    mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', cam: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>'
+    moon: '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/>', sunny: '<circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v2M12 20.5v2M4.6 4.6 6 6M18 18l1.4 1.4M1.5 12h2M20.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+    trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 15h10l1-15M10 11v6M14 11v6"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>', eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', cam: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>'
   };
   function ic(n) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[n] + "</svg>"; }
   /* a side panel with any content (also used by the price and page editors) */
@@ -61,7 +62,7 @@
     news: { table: "newsletter_subscribers", label: "Newsletter", statuses: null, title: function (r) { return r.email; },
       sub: function (r) { return r.page || ""; }, what: function (r) { return r.topic || ""; }, fields: [["Email", "email"], ["Page", "page"], ["Consent", "consent"], ["Topic", "topic"]] }
   };
-  var state = { view: "leads", tab: "enq", rows: {}, more: {}, q: "", status: "", days: "all", open: null };
+  var state = { view: "leads", tab: "enq", rows: {}, more: {}, q: "", status: "", days: "all", open: null, sel: {} };
 
   /* ---------- sample data for ?demo=1 ---------- */
   function demoRows(tab) {
@@ -87,15 +88,17 @@
     var mail = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
     app.innerHTML = '<main class="ad-auth"><div class="ad-orbs" aria-hidden="true">' +
       '<span class="ad-ghost g1"><b></b><b></b><b></b></span><span class="ad-ghost g2"><b></b><b></b></span></div>' +
-      '<form class="ad-card ad-login" id="f-login" novalidate>' +
+      '<div class="ad-ring"><span class="ad-ring-hl" aria-hidden="true"></span><form class="ad-card ad-login" id="f-login" novalidate>' +
       '<div class="ad-logo"><img src="/assets/img/logo-mark.svg" alt="" width="44" height="44"></div>' +
-      '<h1>Welcome back</h1><p class="lead">Sign in to the Amuwa admin panel.</p>' +
-      '<label class="ad-f"><span>Email</span><span class="ad-iw"><i class="ad-ii">' + mail + '</i><input class="ad-in" name="email" type="email" autocomplete="username" inputmode="email" placeholder="you@amuwa.com" required></span></label>' +
-      '<label class="ad-f"><span>Password</span><span class="ad-iw ad-pwf"><i class="ad-ii">' + ic("lock") + '</i><input class="ad-in" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
+      '<h1>Welcome back</h1><p class="lead">Amuwa admin panel</p>' +
+      '<label class="ad-f"><span class="sr">Email</span><span class="ad-iw"><i class="ad-ii">' + mail + '</i><input class="ad-in" name="email" type="email" autocomplete="username" inputmode="email" placeholder="you@amuwa.com" required></span></label>' +
+      '<label class="ad-f"><span class="sr">Password</span><span class="ad-iw ad-pwf"><i class="ad-ii">' + ic("lock") + '</i><input class="ad-in" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
       '<p class="ad-caps" hidden>Caps Lock is on</p>' +
       '<button class="ad-btn full ad-go" type="submit"><span>Sign in</span></button><p class="ad-msg" role="alert">' + esc(msg || "") + "</p>" +
-      '<p class="ad-foot">' + ic("shield") + "<span>Only Amuwa admins can sign in. You are signed out after " + idleMin() + ' minutes without activity.</span></p></form>' +
+      "</form></div>" +
+      '<p class="ad-foot">' + ic("shield") + "<span>Only Amuwa admins can sign in. You are signed out after " + idleMin() + " minutes without activity.</span></p>" +
       '<a class="ad-back" href="/">← Back to amuwa.com</a></main>';
+    document.body.classList.add("is-login"); themeFab();
     var f = $("#f-login"); f.email.focus();
     var eye = $(".ad-eye", f);
     eye.addEventListener("click", function () { var show = f.password.type === "password"; f.password.type = show ? "text" : "password"; eye.setAttribute("aria-label", show ? "Hide password" : "Show password"); eye.classList.toggle("on", show); f.password.focus(); });
@@ -127,12 +130,28 @@
   }
 
   /* ---------- 3. the panel ---------- */
+  /* ----- light / dark theme (remembered in this browser) ----- */
+  function theme() { try { return localStorage.getItem("amuwa-admin-theme") === "dark" ? "dark" : "light"; } catch (e) { return "light"; } }
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    var meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.setAttribute("content", t === "dark" ? "#161B3D" : "#F6F7FB");
+    $$("[data-theme-btn]").forEach(function (b) { b.innerHTML = ic(t === "dark" ? "sunny" : "moon") + (b.dataset.themeBtn === "full" ? "<span>" + (t === "dark" ? "Light mode" : "Dark mode") + "</span>" : ""); b.setAttribute("aria-label", t === "dark" ? "Switch to light mode" : "Switch to dark mode"); b.setAttribute("aria-pressed", t === "dark" ? "true" : "false"); });
+  }
+  function toggleTheme() { var t = theme() === "dark" ? "light" : "dark"; try { localStorage.setItem("amuwa-admin-theme", t); } catch (e) {} applyTheme(t); }
+  function themeFab() {   /* the round switch on the login page and on phones */
+    var b = document.getElementById("ad-theme-fab");
+    if (!b) { b = document.createElement("button"); b.id = "ad-theme-fab"; b.type = "button"; b.className = "ad-theme-fab"; b.setAttribute("data-theme-btn", "icon"); b.addEventListener("click", toggleTheme); document.body.appendChild(b); }
+    applyTheme(theme());
+  }
+  applyTheme(theme());
+
   function renderApp() {
     var nav = [["leads", "Leads", "leads"], ["prices", "Prices", "price"], ["pages", "Pages & photos", "pages"], ["blog", "Blogs", "blog", 1], ["account", "Account", "me"]];
     app.innerHTML = '<div class="ad-shell"><aside class="ad-side" aria-label="Admin menu">' + brand() +
       nav.map(function (n) { return '<button class="ad-nav" type="button" data-view="' + n[0] + '"' + (state.view === n[0] ? ' aria-current="page"' : "") + ">" + ic(n[2]) + "<span>" + n[1] + "</span>" + (n[3] ? '<span class="soon">Next</span>' : "") + "</button>"; }).join("") +
-      '<div class="grow"></div><button class="ad-me" type="button" id="b-me">' + face(me, "sm") + "<span><b>" + esc(me.name || me.email) + "</b><small>" + (me.name ? esc(me.email) : "Signed in") + (DEMO ? " (demo)" : "") + "</small>" + '</span></button><span class="ad-ind" aria-hidden="true"></span></aside>' +
+      '<div class="grow"></div><button class="ad-theme" type="button" data-theme-btn="full"></button><button class="ad-me" type="button" id="b-me">' + face(me, "sm") + "<span><b>" + esc(me.name || me.email) + "</b><small>" + (me.name ? esc(me.email) : "Signed in") + (DEMO ? " (demo)" : "") + "</small>" + '</span></button><span class="ad-ind" aria-hidden="true"></span></aside>' +
       '<main class="ad-main" id="main"></main></div><div class="ad-scrim"></div><aside class="ad-drawer" aria-hidden="true" aria-label="Details"></aside>';
+    document.body.classList.remove("is-login"); themeFab(); $(".ad-theme").addEventListener("click", toggleTheme);
     $("#b-me").addEventListener("click", function () { var a = $('.ad-nav[data-view="account"]'); if (a) a.click(); });
     $$(".ad-nav").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.view === state.view) return; if (CT && CT.isDirty() && !confirm("You have unsaved changes. Leave them without saving?")) return; if (CT) CT.leave(); state.view = b.dataset.view; $$(".ad-nav").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "page"); ind(); show(); }); });
     ind(true); addEventListener("resize", function () { ind(true); });
@@ -159,14 +178,17 @@
       '<div class="ad-tools"><label class="sr" for="q">Search</label><input class="ad-in ad-search" id="q" type="search" placeholder="Search name, phone, email, message…" value="' + esc(state.q) + '">' +
       '<label class="sr" for="fs">Status</label><select class="ad-in" id="fs"></select>' +
       '<label class="sr" for="fd">Period</label><select class="ad-in" id="fd"><option value="all">All time</option><option value="1">Today</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option></select></div>' +
-      '<div class="ad-box" id="list"><div class="ad-empty">Loading…</div></div>';
+      '<div class="ad-box" id="list"><div class="ad-empty">Loading…</div></div>' +
+      '<div class="ad-selbar" id="selbar" hidden><span id="sel-n"></span><button class="ad-btn ghost sm" type="button" id="sel-clear">Clear</button><button class="ad-btn danger-solid sm" type="button" id="sel-del">' + ic("trash") + 'Delete</button></div>';
     $("#fd").value = state.days;
-    $$(".ad-tab").forEach(function (b) { b.addEventListener("click", function () { state.tab = b.dataset.tab; state.status = ""; $$(".ad-tab").forEach(function (x) { x.setAttribute("aria-selected", x === b); }); fillStatus(); load(); }); });
+    $$(".ad-tab").forEach(function (b) { b.addEventListener("click", function () { state.tab = b.dataset.tab; state.status = ""; state.sel = {}; $$(".ad-tab").forEach(function (x) { x.setAttribute("aria-selected", x === b); }); fillStatus(); load(); }); });
     $("#q").addEventListener("input", function () { state.q = this.value; draw(); });
     $("#fs").addEventListener("change", function () { state.status = this.value; draw(); });
     $("#fd").addEventListener("change", function () { state.days = this.value; draw(); });
-    $("#b-refresh").addEventListener("click", function () { state.rows = {}; stats(); load(); });
+    $("#b-refresh").addEventListener("click", function () { state.rows = {}; state.sel = {}; stats(); load(); });
     $("#b-export").addEventListener("click", exportCsv);
+    $("#sel-clear").addEventListener("click", function () { state.sel = {}; draw(); });
+    $("#sel-del").addEventListener("click", function () { askDelete(Object.keys(state.sel)); });
     fillStatus(); stats(); load();
   }
   function fillStatus() { var s = TABS[state.tab].statuses, el = $("#fs"); el.hidden = !s; el.innerHTML = '<option value="">All statuses</option>' + (s || []).map(function (x) { return "<option>" + x + "</option>"; }).join(""); el.value = state.status; }
@@ -212,12 +234,59 @@
     if (!rows.length) { list.innerHTML = '<div class="ad-empty">' + ((state.rows[state.tab] || []).length ? "Nothing matches these filters." : "No entries yet.") + "</div>"; return; }
     var pill = function (r) { return T.statuses ? '<span class="pill s-' + slug(r.status) + '">' + esc(r.status) + "</span>" : '<span class="pill s-subscribed">Subscribed</span>'; };
     var imp = function (r) { return r.imported_from ? '<span class="pill imp" title="Copied from the Google Sheet">Sheet</span>' : ""; };
-    list.innerHTML = '<table class="ad-table"><thead><tr><th>Received</th><th>Name</th><th>' + (state.tab === "partners" ? "Partnership" : state.tab === "cvs" ? "Applying for" : state.tab === "news" ? "Topic" : "Interested in") + "</th><th>Status</th></tr></thead><tbody>" +
-      rows.map(function (r, i) { return '<tr data-i="' + i + '"><td>' + when(r.received_at) + "</td><td><b>" + esc(T.title(r)) + "</b>" + imp(r) + "<small>" + esc(T.sub(r)) + '</small></td><td class="clip">' + esc(T.what(r)) + "</td><td>" + pill(r) + "</td></tr>"; }).join("") + "</tbody></table>" +
-      '<div class="ad-cards">' + rows.map(function (r, i) { return '<button class="ad-cardrow" type="button" data-i="' + i + '"><span class="r1"><b>' + esc(T.title(r)) + "</b>" + pill(r) + "</span><small>" + esc(T.sub(r)) + "</small><small>" + esc(T.what(r)) + " · " + when(r.received_at) + "</small></button>"; }).join("") + "</div>" +
+    var ck = function (r) { var id = String(r.id); return '<input type="checkbox" class="ad-ck" data-id="' + esc(id) + '"' + (state.sel[id] ? " checked" : "") + ' aria-label="Select ' + esc(T.title(r)) + '">'; };
+    var allOn = rows.length && rows.every(function (r) { return state.sel[String(r.id)]; });
+    list.innerHTML = '<table class="ad-table"><thead><tr><th class="ck"><input type="checkbox" class="ad-ck" id="ck-all" aria-label="Select all shown"' + (allOn ? " checked" : "") + '></th><th>Received</th><th>Name</th><th>' + (state.tab === "partners" ? "Partnership" : state.tab === "cvs" ? "Applying for" : state.tab === "news" ? "Topic" : "Interested in") + "</th><th>Status</th></tr></thead><tbody>" +
+      rows.map(function (r, i) { return '<tr data-i="' + i + '"' + (state.sel[String(r.id)] ? ' class="on"' : "") + '><td class="ck">' + ck(r) + "</td><td>" + when(r.received_at) + "</td><td><b>" + esc(T.title(r)) + "</b>" + imp(r) + "<small>" + esc(T.sub(r)) + '</small></td><td class="clip">' + esc(T.what(r)) + "</td><td>" + pill(r) + "</td></tr>"; }).join("") + "</tbody></table>" +
+      '<div class="ad-cards">' + rows.map(function (r, i) { return '<div class="ad-cwrap' + (state.sel[String(r.id)] ? " on" : "") + '"><label class="ad-cck">' + ck(r) + '</label><button class="ad-cardrow" type="button" data-i="' + i + '"><span class="r1"><b>' + esc(T.title(r)) + "</b>" + pill(r) + "</span><small>" + esc(T.sub(r)) + "</small><small>" + esc(T.what(r)) + " · " + when(r.received_at) + "</small></button></div>"; }).join("") + "</div>" +
       (state.more[state.tab] ? '<div class="ad-more"><button class="ad-btn ghost sm" type="button" id="b-more">Load older entries</button></div>' : "");
-    $$("[data-i]", list).forEach(function (el) { el.addEventListener("click", function () { openDrawer(rows[+el.dataset.i]); }); });
+    $$("[data-i]", list).forEach(function (el) { el.addEventListener("click", function (e) { if (e.target.closest(".ck,.ad-cck")) return; openDrawer(rows[+el.dataset.i]); }); });
+    $$(".ad-ck[data-id]", list).forEach(function (c) { c.addEventListener("change", function () { if (c.checked) state.sel[c.dataset.id] = 1; else delete state.sel[c.dataset.id]; draw(); }); });
+    var all = $("#ck-all", list); if (all) all.addEventListener("change", function () { rows.forEach(function (r) { if (all.checked) state.sel[String(r.id)] = 1; else delete state.sel[String(r.id)]; }); draw(); });
     var more = $("#b-more"); if (more) more.addEventListener("click", function () { load(true); });
+    selbar();
+  }
+  function selbar() {
+    var n = Object.keys(state.sel).length, bar = $("#selbar"); if (!bar) return;
+    bar.hidden = !n; $("#sel-n").textContent = n + " selected";
+  }
+  /* delete: asks once, removes the rows from the database (and their CV files), then checks how many really went */
+  function askDelete(ids) {
+    if (!ids.length) return;
+    var T = TABS[state.tab], n = ids.length, d = drawer('<h3>Delete ' + n + (n === 1 ? " entry" : " entries") + "?</h3><p>" + esc(T.label) + "</p>",
+      '<p class="ad-warn">' + ic("trash") + '<span>This removes ' + (n === 1 ? "it" : "them") + " from the database for good. It cannot be undone." + (state.tab === "cvs" ? " The CV files are deleted too." : "") + "</span></p>" +
+      '<p class="ad-hint">Copies already saved in the Google Sheet stay there; delete them in the Sheet if you want them gone too.</p>',
+      '<button class="ad-btn ghost sm" type="button" id="dl-no">Cancel</button><button class="ad-btn danger-solid sm" type="button" id="dl-yes">Delete ' + n + "</button>");
+    $("#dl-no", d).addEventListener("click", closeDrawer);
+    $("#dl-yes", d).addEventListener("click", function () { var b = this; b.disabled = true; b.textContent = "Deleting…"; deleteMany(ids).then(function () { closeDrawer(); }); });
+    setTimeout(function () { var x = $("#dl-no", d); if (x) x.focus(); }, 50);
+  }
+  function deleteMany(ids) {
+    var T = TABS[state.tab], tab = state.tab, want = ids.map(String), rows = state.rows[tab] || [];
+    var finish = function (gone) {
+      var g = {}; gone.forEach(function (id) { g[String(id)] = 1; });
+      state.rows[tab] = rows.filter(function (x) { return !g[String(x.id)]; });
+      want.forEach(function (id) { if (g[id]) delete state.sel[id]; });
+      draw(); stats();
+      if (gone.length === want.length) toast(gone.length === 1 ? "Deleted" : gone.length + " entries deleted");
+      else toast("Deleted " + gone.length + " of " + want.length + ". The rest could not be deleted; sign in again and retry.");
+    };
+    if (DEMO) { finish(want); return Promise.resolve(); }
+    var chunks = []; for (var i = 0; i < want.length; i += 100) chunks.push(want.slice(i, i + 100));
+    var gone = [];
+    return chunks.reduce(function (p, c) {
+      return p.then(function () {
+        return sb.from(T.table).delete().in("id", c).select("id").then(function (res) {
+          if (res.error) throw res.error;
+          (res.data || []).forEach(function (r) { gone.push(String(r.id)); });
+        });
+      });
+    }, Promise.resolve()).then(function () {
+      if (tab === "cvs") {
+        var paths = rows.filter(function (r) { return gone.indexOf(String(r.id)) > -1 && r.cv_path; }).map(function (r) { return r.cv_path; });
+        if (paths.length) return sb.storage.from("cvs").remove(paths).catch(function () {});
+      }
+    }).then(function () { finish(gone); }).catch(function (e) { if (gone.length) finish(gone); toast("Could not delete: " + (e.message || e)); });
   }
 
   /* ----- one lead ----- */
@@ -253,16 +322,7 @@
     if (DEMO) { done(); return; }
     sb.from(TABS[state.tab].table).update({ status: status, notes: notes || null }).eq("id", r.id).then(function (res) { if (res.error) { btn.disabled = false; toast("Could not save: " + res.error.message); return; } done(); });
   }
-  function deleteLead(r) {
-    var T = TABS[state.tab];
-    var gone = function () { state.rows[state.tab] = (state.rows[state.tab] || []).filter(function (x) { return x.id !== r.id; }); closeDrawer(); draw(); stats(); toast("Deleted"); };
-    if (DEMO) { gone(); return; }
-    sb.from(T.table).delete().eq("id", r.id).then(function (res) {
-      if (res.error) { toast("Could not delete: " + res.error.message); return; }
-      if (state.tab === "cvs" && r.cv_path) sb.storage.from("cvs").remove([r.cv_path]);
-      gone();
-    });
-  }
+  function deleteLead(r) { deleteMany([String(r.id)]).then(function () { closeDrawer(); }); }
   function openCv(r) {
     if (!r.cv_path && r.cv_drive_url) { window.open(r.cv_drive_url, "_blank", "noopener"); return; }
     if (DEMO) { toast("In the real panel this opens " + r.cv_name); return; }
