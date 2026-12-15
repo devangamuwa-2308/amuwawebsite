@@ -1118,3 +1118,23 @@ wrap.parentNode.insertBefore(bar,wrap);wrap.classList.add("ux-on");
 function move(i){var t=tabs[i];pill.style.width=t.offsetWidth+"px";pill.style.transform="translateX("+t.offsetLeft+"px)";var st=gps[i].getAttribute("style")||"";var c=/--c:([^;]+)/.exec(st),tt=/--t:([^;]+)/.exec(st);if(c)bar.style.setProperty("--c",c[1]);if(tt)bar.style.setProperty("--t",tt[1])}
 function sel(i,focus){gps.forEach(function(g,j){g.hidden=j!==i});tabs.forEach(function(t,j){t.setAttribute("aria-selected",j===i?"true":"false");t.tabIndex=j===i?0:-1});move(i)}
 sel(0);addEventListener("resize",function(){var i=tabs.findIndex(function(t){return t.getAttribute("aria-selected")==="true"});move(Math.max(i,0))});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){var i=tabs.findIndex(function(t){return t.getAttribute("aria-selected")==="true"});move(Math.max(i,0))})})();
+
+/* newsletter: "Unsubscribe" link from the newsletter email (newsletter.html?unsubscribe=<token>).
+   Asks first, then tells the server; link scanners in email apps only open the page, so they never unsubscribe anyone. */
+(function () {
+  "use strict";
+  var t = (new URLSearchParams(location.search).get("unsubscribe") || "").trim(), C = window.AMUWA_CONFIG;
+  if (!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t) || !C || !C.SUPABASE_URL) return;
+  var host = document.querySelector(".pg-hero .wrap") || document.querySelector("main"); if (!host) return;
+  var box = document.createElement("div"); box.className = "nl-unsub"; box.setAttribute("role", "region"); box.setAttribute("aria-label", "Unsubscribe");
+  box.innerHTML = '<h2>Unsubscribe from the Amuwa newsletter?</h2><p>You will stop receiving our newsletter emails.</p><div class="btns"><button class="btn btn-red" type="button" data-yes>Unsubscribe</button><a class="btn btn-line" href="newsletter.html">Keep me subscribed</a></div><p class="nl-msg" role="status" aria-live="polite"></p>';
+  var h1 = host.querySelector("h1"); if (h1 && h1.nextSibling) host.insertBefore(box, h1.nextSibling); else host.appendChild(box);
+  var yes = box.querySelector("[data-yes]"), msg = box.querySelector(".nl-msg");
+  yes.addEventListener("click", function () {
+    yes.disabled = true; msg.textContent = "Please wait…";
+    fetch(String(C.SUPABASE_URL).replace(/\/+$/, "") + "/functions/v1/newsletter-unsubscribe", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ t: t }) })
+      .then(function (r) { if (!r.ok) throw 0; box.innerHTML = '<h2>You are unsubscribed</h2><p>You will not get any more newsletter emails from us. Changed your mind? You can subscribe again below at any time.</p>'; try { history.replaceState(null, "", "newsletter.html"); } catch (e) {} })
+      .catch(function () { yes.disabled = false; msg.textContent = "Could not unsubscribe right now. Please try again, or email us and we will do it for you."; });
+  });
+  box.scrollIntoView({ block: "center" });
+})();

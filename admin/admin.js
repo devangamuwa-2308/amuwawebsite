@@ -45,6 +45,9 @@
   }
   var CT = null;
   function content() { return CT || (CT = window.AmuwaContent({ esc: esc, $: $, $$: $$, toast: toast, sb: sb, DEMO: DEMO, URL_: URL_, ic: ic, drawer: drawer, closeDrawer: closeDrawer })); }
+  var PS = null;   /* blogs, newsletter, documentation and case studies: admin/posts.js */
+  function posts() { return PS || (PS = window.AmuwaPosts({ esc: esc, $: $, $$: $$, toast: toast, sb: sb, DEMO: DEMO, URL_: URL_, ic: ic, drawer: drawer, closeDrawer: closeDrawer, readPhoto: function (f) { return content().readPhoto(f); }, me: function () { return me || {}; } })); }
+  function unsaved() { return (CT && CT.isDirty()) || (PS && PS.isDirty()); }
   function brand(sub) { return '<div class="ad-brand"><img src="/assets/img/logo-mark.svg" alt=""><div><b>Amuwa Admin' + (DEMO ? '<span class="ad-demo-tag">DEMO</span>' : "") + "</b><small>" + esc(sub || "amuwa.com") + "</small></div></div>"; }
 
   /* ---------- what each list shows ---------- */
@@ -146,14 +149,14 @@
   applyTheme(theme());
 
   function renderApp() {
-    var nav = [["leads", "Leads", "leads"], ["prices", "Prices", "price"], ["pages", "Pages & photos", "pages"], ["blog", "Blogs", "blog", 1], ["account", "Account", "me"]];
+    var nav = [["leads", "Leads", "leads"], ["prices", "Prices", "price"], ["pages", "Pages & photos", "pages"], ["blog", "Blogs & news", "blog"], ["account", "Account", "me"]];
     app.innerHTML = '<div class="ad-shell"><aside class="ad-side" aria-label="Admin menu">' + brand() +
       nav.map(function (n) { return '<button class="ad-nav" type="button" data-view="' + n[0] + '"' + (state.view === n[0] ? ' aria-current="page"' : "") + ">" + ic(n[2]) + "<span>" + n[1] + "</span>" + (n[3] ? '<span class="soon">Next</span>' : "") + "</button>"; }).join("") +
       '<div class="grow"></div><button class="ad-theme" type="button" data-theme-btn="full"></button><button class="ad-me" type="button" id="b-me">' + face(me, "sm") + "<span><b>" + esc(me.name || me.email) + "</b><small>" + (me.name ? esc(me.email) : "Signed in") + (DEMO ? " (demo)" : "") + "</small>" + '</span></button><span class="ad-ind" aria-hidden="true"></span></aside>' +
       '<main class="ad-main" id="main"></main></div><div class="ad-scrim"></div><aside class="ad-drawer" aria-hidden="true" aria-label="Details"></aside>';
     document.body.classList.remove("is-login"); themeFab(); $(".ad-theme").addEventListener("click", toggleTheme);
     $("#b-me").addEventListener("click", function () { var a = $('.ad-nav[data-view="account"]'); if (a) a.click(); });
-    $$(".ad-nav").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.view === state.view) return; if (CT && CT.isDirty() && !confirm("You have unsaved changes. Leave them without saving?")) return; if (CT) CT.leave(); state.view = b.dataset.view; $$(".ad-nav").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "page"); ind(); show(); }); });
+    $$(".ad-nav").forEach(function (b) { b.addEventListener("click", function () { if (b.dataset.view === state.view) return; if (unsaved() && !confirm("You have unsaved changes. Leave them without saving?")) return; if (CT) CT.leave(); if (PS) PS.leave(); state.view = b.dataset.view; $$(".ad-nav").forEach(function (x) { x.removeAttribute("aria-current"); }); b.setAttribute("aria-current", "page"); ind(); show(); }); });
     ind(true); addEventListener("resize", function () { ind(true); });
     $(".ad-scrim").addEventListener("click", closeDrawer);
     addEventListener("keydown", function (e) { if (e.key === "Escape") closeDrawer(); });
@@ -165,8 +168,7 @@
     if (state.view === "account") return account(m);
     if (state.view === "prices") return content().prices(m);
     if (state.view === "pages") return content().pages(m);
-    var t = { blog: ["Blogs and new pages", "Write blog posts and new pages with pictures. They appear on the website the moment you publish."] }[state.view];
-    m.innerHTML = '<div class="ad-top"><div><h2>' + t[0] + '</h2><p>Coming in the next part of the admin panel.</p></div></div><div class="ad-soon"><h3>Being built next</h3><p>' + t[1] + "</p></div>";
+    if (state.view === "blog") return posts().view(m);
   }
 
   /* ----- leads ----- */
