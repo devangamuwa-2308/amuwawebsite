@@ -357,3 +357,52 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .ad-toast{bottom:calc(96px + env(safe-area-inset-bottom))}
 }
 @media (prefers-reduced-motion:reduce){.ad-side .ad-ind{transition:none}}
+
+/* ---------- login: a glass card floating over soft colour ---------- */
+.ad-auth{position:relative;overflow:hidden;min-height:100vh;min-height:100dvh;display:grid;place-items:center;align-content:center;gap:18px;padding:24px 16px}
+.ad-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.ad-orbs i{position:absolute;border-radius:50%;filter:blur(2px);opacity:.9;animation:adDrift 16s ease-in-out infinite alternate}
+.ad-orbs .o1{width:360px;height:360px;left:calc(50% - 400px);top:calc(50% - 300px);background:radial-gradient(circle at 35% 35%,#8FA6F0,#3B5BC4 70%)}
+.ad-orbs .o2{width:280px;height:280px;left:calc(50% + 110px);top:calc(50% - 250px);background:radial-gradient(circle at 35% 35%,#C3A8F4,#6D3FD0 72%);animation-delay:-5s}
+.ad-orbs .o3{width:220px;height:220px;left:calc(50% + 150px);top:calc(50% + 90px);background:radial-gradient(circle at 35% 35%,#9FE0BF,#2E9E6B 72%);animation-delay:-9s}
+.ad-orbs .o4{width:150px;height:150px;left:calc(50% - 330px);top:calc(50% + 150px);background:radial-gradient(circle at 35% 35%,#FFB4B0,#E53935 75%);opacity:.75;animation-delay:-3s}
+.ad-ghost{position:absolute;display:grid;gap:8px;padding:16px;border-radius:20px;background:linear-gradient(160deg,rgba(255,255,255,.55),rgba(255,255,255,.25));border:1px solid rgba(255,255,255,.7);box-shadow:var(--edge),0 20px 40px -24px rgba(16,24,40,.25);animation:adDrift 20s ease-in-out infinite alternate}
+.ad-ghost b{display:block;height:9px;border-radius:9px;background:rgba(59,91,196,.18)}
+.ad-ghost b:first-child{width:60%;background:rgba(109,63,208,.22)}
+.ad-ghost.g1{width:190px;left:calc(50% - 470px);top:calc(50% - 40px);transform:rotate(-6deg)}
+.ad-ghost.g2{width:150px;left:calc(50% + 300px);top:calc(50% - 60px);transform:rotate(5deg);animation-delay:-7s}
+@keyframes adDrift{from{translate:0 0}to{translate:18px -22px}}
+.ad-login{position:relative;z-index:1;max-width:420px;padding:34px 30px 24px;border-radius:30px;overflow:hidden;
+  background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.48));-webkit-backdrop-filter:blur(30px) saturate(170%);backdrop-filter:blur(30px) saturate(170%);
+  border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,inset 0 0 0 1px rgba(255,255,255,.55),0 2px 6px rgba(16,24,40,.06),0 30px 70px -26px rgba(40,50,110,.45)}
+.ad-login::before{content:"";position:absolute;inset:0 0 auto 0;height:140px;pointer-events:none;background:radial-gradient(120% 100% at 30% 0%,rgba(255,255,255,.85),rgba(255,255,255,0) 70%)}
+.ad-login>*{position:relative}
+.ad-logo{display:grid;place-items:center;width:68px;height:68px;margin:0 auto 16px;border-radius:22px;background:linear-gradient(160deg,rgba(255,255,255,.95),rgba(255,255,255,.6));box-shadow:var(--edge),0 12px 26px -14px rgba(59,91,196,.6)}
+.ad-logo img{width:42px;height:42px}
+.ad-login h1{text-align:center;font-size:1.45rem;margin:0 0 4px}
+.ad-login p.lead{text-align:center;margin:0 0 22px}
+.ad-iw{position:relative;display:block}
+.ad-ii{position:absolute;left:14px;top:50%;transform:translateY(-50%);display:grid;color:var(--mute);pointer-events:none}
+.ad-ii svg,.ad-foot svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ad-login .ad-in{height:50px;padding-left:44px;background:rgba(255,255,255,.7);border-radius:14px}
+.ad-login .ad-pwf .ad-in{padding-right:48px}
+.ad-iw:focus-within .ad-ii{color:var(--blue)}
+.ad-caps{margin:-6px 0 12px;font-size:.78rem;font-weight:600;color:var(--orange)}
+.ad-go{height:50px;border-radius:14px;margin-top:6px;font-size:.95rem;background:linear-gradient(135deg,#4A69D2,#3B5BC4 55%,#6D3FD0);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 14px 26px -12px rgba(59,91,196,.7)}
+.ad-go.busy span::after{content:"";display:inline-block;width:14px;height:14px;margin-left:10px;vertical-align:-2px;border-radius:50%;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;animation:adSpin .8s linear infinite}
+@keyframes adSpin{to{transform:rotate(360deg)}}
+.ad-login .ad-msg{text-align:center}
+.ad-foot{display:flex;gap:8px;align-items:flex-start;margin:16px 0 0;padding-top:14px;border-top:1px solid rgba(214,218,230,.7);font-size:.76rem;line-height:1.5;color:var(--mute)}
+.ad-foot svg{flex:none;width:16px;height:16px;color:var(--green);margin-top:1px}
+.ad-back{position:relative;z-index:1;font-size:.84rem;font-weight:500;color:var(--body);text-decoration:none;padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.55);box-shadow:var(--edge)}
+.ad-back:hover{background:rgba(255,255,255,.85);color:var(--blue)}
+.ad-login.shake{animation:adShake .42s cubic-bezier(.36,.07,.19,.97)}
+@keyframes adShake{20%,60%{translate:-8px 0}40%,80%{translate:8px 0}}
+@media (max-width:560px){
+  .ad-orbs .o1{width:260px;height:260px;left:-80px;top:-60px}.ad-orbs .o2{width:200px;height:200px;left:auto;right:-60px;top:18%}
+  .ad-orbs .o3{width:180px;height:180px;left:auto;right:-40px;top:auto;bottom:-40px}.ad-orbs .o4{width:120px;height:120px;left:-30px;top:auto;bottom:16%}
+  .ad-ghost{display:none}
+  .ad-login{padding:28px 20px 20px;border-radius:26px}
+  .ad-orbs i{animation:none}
+}
+@media (prefers-reduced-motion:reduce){.ad-orbs i,.ad-ghost{animation:none}.ad-login.shake{animation:none}}

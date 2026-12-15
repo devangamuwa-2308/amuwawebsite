@@ -84,21 +84,36 @@
   /* ---------- 1. login ---------- */
   function renderLogin(msg) {
     me = null;
-    app.innerHTML = '<main class="ad-auth"><form class="ad-card" id="f-login" novalidate>' + brand("Admin panel") +
-      '<h1>Sign in</h1><p class="lead">For the Amuwa team only.</p>' +
-      '<label class="ad-f"><span>Email</span><input class="ad-in" name="email" type="email" autocomplete="username" required></label>' +
-      '<label class="ad-f"><span>Password</span><input class="ad-in" name="password" type="password" autocomplete="current-password" required></label>' +
-      '<button class="ad-btn full" type="submit">Continue</button><p class="ad-msg" role="alert">' + esc(msg || "") + "</p></form></main>";
-    var f = $("#f-login"); f.email.focus();
+    var mail = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
+    app.innerHTML = '<main class="ad-auth"><div class="ad-orbs" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i><i class="o4"></i>' +
+      '<span class="ad-ghost g1"><b></b><b></b><b></b></span><span class="ad-ghost g2"><b></b><b></b></span></div>' +
+      '<form class="ad-card ad-login" id="f-login" novalidate data-tilt>' +
+      '<div class="ad-logo"><img src="/assets/img/logo-mark.svg" alt="" width="44" height="44"></div>' +
+      '<h1>Welcome back</h1><p class="lead">Sign in to the Amuwa admin panel.</p>' +
+      '<label class="ad-f"><span>Email</span><span class="ad-iw"><i class="ad-ii">' + mail + '</i><input class="ad-in" name="email" type="email" autocomplete="username" inputmode="email" placeholder="you@amuwa.com" required></span></label>' +
+      '<label class="ad-f"><span>Password</span><span class="ad-iw ad-pwf"><i class="ad-ii">' + ic("lock") + '</i><input class="ad-in" name="password" type="password" autocomplete="current-password" placeholder="Your password" required><button type="button" class="ad-eye" aria-label="Show password">' + ic("eye") + "</button></span></label>" +
+      '<p class="ad-caps" hidden>Caps Lock is on</p>' +
+      '<button class="ad-btn full ad-go" type="submit"><span>Sign in</span></button><p class="ad-msg" role="alert">' + esc(msg || "") + "</p>" +
+      '<p class="ad-foot">' + ic("shield") + "<span>Only Amuwa admins can sign in. You are signed out after " + idleMin() + ' minutes without activity.</span></p></form>' +
+      '<a class="ad-back" href="/">← Back to amuwa.com</a></main>';
+    var f = $("#f-login"); f.email.focus(); tilt(app);
+    var eye = $(".ad-eye", f);
+    eye.addEventListener("click", function () { var show = f.password.type === "password"; f.password.type = show ? "text" : "password"; eye.setAttribute("aria-label", show ? "Hide password" : "Show password"); eye.classList.toggle("on", show); f.password.focus(); });
+    var caps = $(".ad-caps", f);
+    f.password.addEventListener("keyup", function (e) { if (e.getModifierState) caps.hidden = !e.getModifierState("CapsLock"); });
+    f.password.addEventListener("blur", function () { caps.hidden = true; });
     f.addEventListener("submit", function (e) {
-      e.preventDefault(); var btn = $("button", f), m = $(".ad-msg", f);
-      m.textContent = ""; btn.disabled = true;
+      e.preventDefault(); var btn = $(".ad-go", f), m = $(".ad-msg", f);
+      m.textContent = "";
+      if (!f.email.value.trim() || !f.password.value) { m.textContent = "Enter your email and password."; shake(); return; }
+      btn.disabled = true; btn.classList.add("busy"); $("span", btn).textContent = "Signing in…";
       sb.auth.signInWithPassword({ email: f.email.value.trim(), password: f.password.value }).then(function (r) {
-        btn.disabled = false;
-        if (r.error) { m.textContent = /invalid/i.test(r.error.message) ? "Email or password is wrong." : r.error.message; return; }
+        btn.disabled = false; btn.classList.remove("busy"); $("span", btn).textContent = "Sign in";
+        if (r.error) { m.textContent = /invalid/i.test(r.error.message) ? "Email or password is wrong." : r.error.message; shake(); f.password.select(); return; }
         checkAdmin();
       });
     });
+    function shake() { f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake"); }
   }
 
   function checkAdmin() {
