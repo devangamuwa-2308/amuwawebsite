@@ -1138,3 +1138,16 @@ sel(0);addEventListener("resize",function(){var i=tabs.findIndex(function(t){ret
   });
   box.scrollIntoView({ block: "center" });
 })();
+
+/* phones: while someone is typing in a form, hide the bottom "Book a free demo" bar, the WhatsApp button and the
+   chat bubble, so they never sit on top of the field (the keyboard leaves only half the screen). Back when they finish. */
+(function () {
+  "use strict";
+  var html = document.documentElement, t = 0;
+  function field(el) { return !!(el && el.matches && el.matches('input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]):not([type=reset]):not([type=range]):not([type=file]):not([type=hidden]),textarea,select,[contenteditable="true"]')); }
+  document.addEventListener("focusin", function (e) { if (field(e.target)) { clearTimeout(t); html.classList.add("is-typing"); } });
+  document.addEventListener("focusout", function (e) {
+    if (!field(e.target)) return;
+    clearTimeout(t); t = setTimeout(function () { if (!field(document.activeElement)) html.classList.remove("is-typing"); }, 150);   /* moving to the next field keeps them hidden */
+  });
+})();
