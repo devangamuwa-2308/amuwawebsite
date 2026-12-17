@@ -126,16 +126,29 @@
     ["Partnership", '<path d="M11 17l2 2a1.4 1.4 0 0 0 2-2M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2L14 10M3 11l4-4 4 3 2-2 3 1 5 4M6 14l3 3"/>'],
     ["Other", '<circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/>']
   ];
-  /* phones: keep the popup the size of the screen that is left above the keyboard */
+  /* phones: keep the popup the size of the screen that is left above the keyboard.
+     Phones report the size while the keyboard is still sliding up, so it is measured again after a moment.
+     When little height is left, "cvf-kb" switches the popup to a compact layout, and the box being typed in
+     is scrolled into view inside the question area. */
   function followKeyboard(on) {
-    var vv = window.visualViewport, root = document.documentElement;
+    var vv = window.visualViewport, root = document.documentElement, F = followKeyboard;
     if (!vv) return;
-    if (!followKeyboard.fn) followKeyboard.fn = function () {
-      root.style.setProperty("--vvh", Math.round(vv.height) + "px");
-      root.style.setProperty("--vvt", Math.round(vv.offsetTop) + "px");
-    };
-    if (on) { followKeyboard.fn(); vv.addEventListener("resize", followKeyboard.fn); vv.addEventListener("scroll", followKeyboard.fn); }
-    else { vv.removeEventListener("resize", followKeyboard.fn); vv.removeEventListener("scroll", followKeyboard.fn); root.style.removeProperty("--vvh"); root.style.removeProperty("--vvt"); }
+    if (!F.fn) {
+      F.fn = function () {
+        root.style.setProperty("--vvh", Math.round(vv.height) + "px");
+        root.style.setProperty("--vvt", Math.round(vv.offsetTop) + "px");
+        root.classList.toggle("cvf-kb", vv.height < 620 && innerWidth <= 560);
+        var a = document.activeElement, st = a && a.closest && a.closest(".cvf-stage");
+        if (st) {
+          var box = (a.closest(".cvf-ph") || a).getBoundingClientRect(), r = st.getBoundingClientRect();
+          if (box.bottom > r.bottom - 6) st.scrollTop += box.bottom - r.bottom + 10;
+          else if (box.top < r.top + 4) st.scrollTop -= r.top - box.top + 10;
+        }
+      };
+      F.later = function () { F.fn(); clearTimeout(F.t1); clearTimeout(F.t2); clearTimeout(F.t3); F.t1 = setTimeout(F.fn, 150); F.t2 = setTimeout(F.fn, 400); F.t3 = setTimeout(F.fn, 800); };
+    }
+    if (on) { F.fn(); vv.addEventListener("resize", F.later); vv.addEventListener("scroll", F.fn); addEventListener("resize", F.later); document.addEventListener("focusin", F.later); }
+    else { vv.removeEventListener("resize", F.later); vv.removeEventListener("scroll", F.fn); removeEventListener("resize", F.later); document.removeEventListener("focusin", F.later); root.style.removeProperty("--vvh"); root.style.removeProperty("--vvt"); root.classList.remove("cvf-kb"); }
   }
   function demoPane() {
     var root = el("div", "ctp-pane cvf"), form = el("form", "cvf-form"), fin = false, cur = 0, moving = false, choice = "";
