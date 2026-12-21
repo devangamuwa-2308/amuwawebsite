@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI QR onboarding</title>
+<link rel="icon" href="aiqr-logo.webp" type="image/webp">
 <meta name="claude:search" content="A cinematic, mobile-first onboarding journey for AI QR, a one-QR digital presence product for local businesses. Visitors pick their industry, type their business name, watch an illustrated story of their daily problems, then see an acrylic QR stand reveal, an interactive phone demo, a before/after slider and a personalised sign-up call to action. Light, Apple-like premium look with sky-blue accents, like an interactive product film.">
 <style>
 /* AI QR light premium system: white / off-white grounds, sky + deep blue accents, navy ink */
@@ -59,8 +60,9 @@ h1:focus,h2:focus{outline:none}
 
 <style>
 #top{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;gap:14px;padding:calc(env(safe-area-inset-top) + 10px) max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));background:linear-gradient(rgba(255,255,255,.94) 55%,rgba(255,255,255,0))}
+.brand .logo{width:34px;height:34px;border-radius:50%;box-shadow:0 4px 14px -6px rgba(80,40,200,.45)}
+.st-l img{width:1.3em;height:1.3em;border-radius:50%}
 .brand{display:flex;align-items:center;gap:9px;font:700 17px/1 var(--disp);letter-spacing:-.01em;white-space:nowrap}
-.mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(145deg,var(--sky),var(--deep));color:#fff;display:grid;place-items:center;font-size:18px;box-shadow:0 6px 14px -6px rgba(23,105,170,.7)}
 #prog{flex:1;display:flex;gap:5px;max-width:440px;margin:0 auto}
 #prog button{flex:1;height:44px;position:relative}
 #prog button::before{content:"";position:absolute;inset:20px 0 auto;height:4px;border-radius:4px;background:var(--line);transition:background .4s}
@@ -83,7 +85,7 @@ h1:focus,h2:focus{outline:none}
 .head{display:grid;gap:10px;text-align:center;justify-items:center}
 </style>
 <header id="top">
-  <div class="brand"><span class="mark"><svg class="ic" aria-hidden="true"><use href="#i-qr"/></svg></span>AI QR</div>
+  <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">AI QR</div>
   <nav id="prog" aria-label="Onboarding progress"></nav>
   <button id="skip" type="button">Skip</button>
 </header>
@@ -243,55 +245,15 @@ h1:focus,h2:focus{outline:none}
 .st-base::after{content:"AI QR";position:absolute;left:0;right:0;bottom:.7em;text-align:center;font:700 .95em/1 var(--disp);letter-spacing:.02em;color:#8E9AAB}
 </style>
 
-<!-- SCENE 05 · REVEAL -->
+<!-- shared animated connector lines (hub) -->
 <style>
-#s4{background:linear-gradient(#E9EDF2,#DDE3EA);transition:background 1.4s var(--ease),opacity .65s var(--ease),transform .9s var(--ease),visibility 0s .9s}
-#s4.st1{background:linear-gradient(#fff,#F4F9FE)}
-#s4.on.st1{transition:background 1.4s var(--ease),opacity .65s var(--ease),transform .9s var(--ease)}
-.w4{align-items:center;gap:20px}
-.rv{position:relative;width:min(92vw,560px,calc(100dvh - 330px));min-width:260px;aspect-ratio:1;container-type:inline-size;transform:scale(1.28);transition:transform 2.4s var(--ease)}
-.st1 .rv{transform:none}
-.rv-glow{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(56,167,245,.32),rgba(56,167,245,.08) 60%,transparent);opacity:0;transform:scale(.6);transition:1.4s var(--ease)}
-.st3 .rv-glow{opacity:1;transform:none}
-.rv-lines{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .8s}
-.st4 .rv-lines{opacity:1}
-.rv-lines line,.hub-lines line{stroke:var(--sky);stroke-width:.35;stroke-dasharray:.05 .035;animation:flow 2.4s linear infinite;vector-effect:non-scaling-stroke;stroke-width:1.5}
+.hub-lines line{stroke:var(--sky);stroke-dasharray:.05 .035;animation:flow 2.4s linear infinite;vector-effect:non-scaling-stroke;stroke-width:1.5}
 @keyframes flow{to{stroke-dashoffset:-.34}}
-.rv .stand{--s:1.9cqw;position:absolute;left:50%;top:50%;margin:-16em 0 0 -11em;opacity:0;transform:translateX(70cqw) rotateY(-42deg) scale(.9);transition:transform 2s var(--ease),opacity .7s}
-.st2 .rv .stand{opacity:1;transform:none}
-.ri{position:absolute;left:50%;top:50%;width:14cqw;height:14cqw;margin:-7cqw;opacity:0;transform:rotate(var(--a)) translate(42cqw) rotate(calc(-1 * var(--a))) scale(.3);transition:transform .9s var(--ease) var(--d),opacity .6s var(--d)}
-.st3 .ri{opacity:1;transform:rotate(var(--a)) translate(42cqw) rotate(calc(-1 * var(--a)))}
-.ri-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease) var(--d)}
-.st4 .ri-in{transform:rotateY(180deg)}
-.f{position:absolute;inset:0;border-radius:30%;display:grid;place-items:center;font-size:5.6cqw;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.f.p{background:var(--warnbg);color:var(--warn);box-shadow:0 10px 24px -14px rgba(194,65,12,.6)}
-.f.s{background:#fff;color:var(--deep);transform:rotateY(180deg);box-shadow:inset 0 0 0 1px rgba(56,167,245,.3),0 12px 26px -12px rgba(23,105,170,.55)}
-.f.s b{position:absolute;top:106%;left:50%;transform:translateX(-50%);font-size:max(12px,2.5cqw);font-weight:600;color:var(--ink);white-space:nowrap}
-.w4t{text-align:center;display:grid;gap:10px;justify-items:center;opacity:0;transform:translateY(20px);transition:1s var(--ease)}
-.st5 .w4t{opacity:1;transform:none}
-.w4t h2{font-size:clamp(28px,5.6vw,48px)}
-.w4 .rp{opacity:0;transition:opacity .6s}
-.st5 .rp{opacity:1}
 </style>
-<section class="scene" id="s4" aria-labelledby="h4">
-  <div class="wrap w4">
-    <div class="rv" aria-hidden="true">
-      <div class="rv-glow"></div>
-      <svg class="rv-lines" id="rvLines" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
-      <div id="ring"></div>
-      <div id="rvStand"></div>
-    </div>
-    <div class="w4t">
-      <h2 id="h4" tabindex="-1">ONE QR. EVERYTHING YOUR BUSINESS NEEDS.</h2>
-      <p class="sub">Your business, beautifully connected.</p>
-    </div>
-    <button class="btn sec sm rp" id="replay4" type="button"><svg class="ic" aria-hidden="true"><use href="#i-replay"/></svg>Replay</button>
-  </div>
-</section>
 
-<!-- SCENE 06 · ONE QR, MULTIPLE SOLUTIONS -->
+<!-- SCENE 05 · ONE QR, MULTIPLE SOLUTIONS -->
 <style>
-#s5{background:var(--bg2)}
+#s4{background:var(--bg2)}
 .w5{gap:22px}
 .w5g{display:grid;gap:26px;justify-items:center;align-items:center}
 .hub{position:relative;width:min(100%,440px);aspect-ratio:1;container-type:inline-size}
@@ -304,7 +266,7 @@ h1:focus,h2:focus{outline:none}
 .hc i{width:clamp(44px,11cqw,54px);aspect-ratio:1;border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--deep);font-size:21px;font-style:normal;box-shadow:inset 0 0 0 1px rgba(56,167,245,.2),0 10px 22px -12px rgba(23,43,77,.45);transition:transform .3s var(--ease),background .3s,color .3s}
 .hc:hover i{transform:translateY(-2px)}
 .hc.lit i{background:var(--deep);color:#fff}
-#s5.on .hc{animation:pop .6s var(--ease) both;animation-delay:var(--d)}
+#s4.on .hc{animation:pop .6s var(--ease) both;animation-delay:var(--d)}
 .phw{display:grid;gap:10px;justify-items:center}
 .phone{width:min(300px,84vw);aspect-ratio:9/18.6;border-radius:46px;padding:10px;background:linear-gradient(145deg,#F3F6F9,#C9D3DF 50%,#E7ECF2);box-shadow:inset 0 0 0 1px rgba(255,255,255,.9),0 40px 70px -34px rgba(23,43,77,.55),0 10px 24px -12px rgba(23,43,77,.25);position:relative}
 .phone::before{content:"";position:absolute;top:20px;left:50%;width:30%;height:24px;margin-left:-15%;border-radius:20px;background:#0E1726;z-index:3}
@@ -408,7 +370,7 @@ h1:focus,h2:focus{outline:none}
 .lnk{display:grid;gap:8px}
 .ptoast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;font-weight:500;padding:9px 14px;border-radius:12px;white-space:nowrap;animation:pop .4s var(--ease) both;z-index:5}
 </style>
-<section class="scene" id="s5" aria-labelledby="h5">
+<section class="scene" id="s4" aria-labelledby="h5">
   <div class="wrap w5">
     <div class="head"><h2 id="h5" tabindex="-1">One QR. Multiple Solutions.</h2><p class="sub">Tap any service, or scan the stand to see what your customers get.</p></div>
     <div class="w5g">
@@ -425,7 +387,7 @@ h1:focus,h2:focus{outline:none}
   </div>
 </section>
 
-<!-- SCENE 07 · BEFORE VS AFTER -->
+<!-- SCENE 06 · BEFORE VS AFTER -->
 <style>
 .w6{gap:20px}
 .ba{--p:100%;position:relative;width:100%;max-width:1000px;margin:0 auto;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:var(--sh);user-select:none;-webkit-user-select:none;touch-action:pan-y}
@@ -456,7 +418,7 @@ h1:focus,h2:focus{outline:none}
 .bal h3{font-size:15px;letter-spacing:0;margin-bottom:2px}
 @media(min-width:700px){.ba{aspect-ratio:16/9;width:min(100%,calc((100dvh - 400px) * 1.78));min-width:min(100%,560px)}.bal{max-width:min(1000px,max(560px,calc((100dvh - 400px) * 1.78)))}.mess{max-width:30%;font-size:14px}.bal{gap:20px}.bal ul{padding:20px 22px;font-size:16px}}
 </style>
-<section class="scene" id="s6" aria-labelledby="h6">
+<section class="scene" id="s5" aria-labelledby="h6">
   <div class="wrap w6">
     <div class="head"><h2 id="h6" tabindex="-1">Everything Your Business Needs. Connected in One Place.</h2><p class="sub">Drag the handle to compare.</p></div>
     <div class="ba" id="ba">
@@ -473,9 +435,9 @@ h1:focus,h2:focus{outline:none}
   </div>
 </section>
 
-<!-- SCENE 08 · FINAL CTA -->
+<!-- SCENE 07 · FINAL CTA -->
 <style>
-#s7{background:radial-gradient(110% 70% at 50% 30%,#fff,#EEF6FD 70%,#E3EFFA)}
+#s6{background:radial-gradient(110% 70% at 50% 30%,#fff,#EEF6FD 70%,#E3EFFA)}
 .w7{align-items:center;text-align:center;gap:22px}
 .w7s{position:relative;width:min(56vw,30vh,240px);aspect-ratio:22/32;container-type:inline-size}
 .w7s::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(56,167,245,.3),transparent)}
@@ -486,12 +448,12 @@ h1:focus,h2:focus{outline:none}
 .svl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .svl span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--mute);padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.7)}
 .svl .ic{color:var(--deep)}
-#s7.on .w7s{animation:rise 1s var(--ease) both}
-#s7.on .w7t>*{animation:rise .9s var(--ease) both}
-#s7.on .w7t>:nth-child(2){animation-delay:.12s}#s7.on .w7t>:nth-child(3){animation-delay:.24s}#s7.on .w7t>:nth-child(4){animation-delay:.36s}#s7.on .w7t>:nth-child(5){animation-delay:.48s}
+#s6.on .w7s{animation:rise 1s var(--ease) both}
+#s6.on .w7t>*{animation:rise .9s var(--ease) both}
+#s6.on .w7t>:nth-child(2){animation-delay:.12s}#s6.on .w7t>:nth-child(3){animation-delay:.24s}#s6.on .w7t>:nth-child(4){animation-delay:.36s}#s6.on .w7t>:nth-child(5){animation-delay:.48s}
 @media(min-width:900px){.w7{flex-direction:row;text-align:left;justify-content:center;gap:72px}.w7t{justify-items:start}.ctas,.svl{justify-content:flex-start}.w7s{width:min(26vw,46vh,300px)}}
 </style>
-<section class="scene" id="s7" aria-labelledby="h7">
+<section class="scene" id="s6" aria-labelledby="h7">
   <div class="wrap w7">
     <div class="w7s" id="w7s" aria-hidden="true"></div>
     <div class="w7t">
@@ -711,7 +673,7 @@ const IND = [
     {i:'pin',t:'"Where is the campus?"',s:'maps'}],
   lines:['Every parent asks the same questions.','Demo classes are hard to schedule.','Reputation lives online, and mine is quiet.'],
   draw:p=>`<rect x="30" y="30" width="150" height="82" rx="4" fill="#fff" stroke="#C9D3DF" stroke-width="3"/><path d="M48 54q10-10 20 0t20 0M48 74h54M48 92h76M136 50l20 20M156 50l-20 20" stroke="${p.c.accent}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="290" y="36" width="92" height="156" rx="4" fill="#C8A77E"/>`+[76,116,156].map(y=>`<rect x="296" y="${y}" width="80" height="4" fill="#A88458"/>`+rows(6,i=>`<rect x="${300+i*12}" y="${y-[30,24,32,26,28,22][i]}" width="9" height="${[30,24,32,26,28,22][i]}" rx="1.5" fill="${['#2E7D4F','#F2B544','#fff','#E5484D','#1769AA','#9AA5B4'][(i+y)%6]}"/>`)).join('')+`<rect x="48" y="150" width="96" height="6" rx="3" fill="#A88458"/><rect x="54" y="156" width="5" height="36" fill="#A88458"/><rect x="134" y="156" width="5" height="36" fill="#A88458"/><circle cx="124" cy="143" r="6" fill="#E5484D"/>`+plant(250,192,.8)},
-{ id:'retail', shop:'kirana', name:'Retail', sample:'Daily Fresh Mart', book:'Book a Pickup Slot',
+{ id:'retail', shop:'kirana', name:'Grocery & Kirana', sample:'Daily Fresh Mart', book:'Book a Pickup Slot',
   c:{wall:'#F7F9FC',wall2:'#E9EFF6',floor:'#DBE2EB',accent:'#E0533D',accent2:'#2F8F6B'},
   o:{skin:'#D9A27E',hair:'#2B2230',top:'#2F8F6B',apron:'#E0533D'},
   problems:[
@@ -731,6 +693,42 @@ const IND = [
     {i:'star',t:'Big chains look more trusted online',s:'reviews'},
     {i:'pin',t:'Shoppers nearby walk past to the chain',s:'maps'}],
   lines:['They tried it here, then bought online.','Customers never knew our offers.','Repair calls got lost in my phone.']},
+{ id:'studio', shop:'studio', name:'Creative Studio', sample:'Pixel Craft Studio', book:'Book a Session',
+  problems:[
+    {i:'insta',t:'My best work is buried in my feed',s:'instagram'},
+    {i:'cal',t:'Shoot and session dates clash',s:'booking'},
+    {i:'star',t:'Happy clients rarely leave reviews',s:'reviews'},
+    {i:'globe',t:'No portfolio website to share',s:'website'},
+    {i:'chat',t:'Quotes and briefs get lost in chats',s:'whatsapp'},
+    {i:'unlink',t:'My links are scattered everywhere',s:'links'}],
+  lines:['My best work is buried in my feed.','Clients keep asking for a portfolio link.','Bookings live in scattered chats.']},
+{ id:'footwear', shop:'footwear', name:'Footwear', sample:'Step Up Footwear', book:'Book a Visit',
+  problems:[
+    {i:'phone',t:'"Do you have this in size 9?" calls',s:'call'},
+    {i:'insta',t:'New arrivals go unnoticed',s:'instagram'},
+    {i:'chat',t:'Sending photos of every design one by one',s:'whatsapp'},
+    {i:'star',t:'Few reviews next to big brands',s:'reviews'},
+    {i:'pin',t:'"Where exactly is your shop?"',s:'maps'},
+    {i:'repeat',t:'Festive buyers never come back',s:'facebook'}],
+  lines:['Every caller asks if their size is in stock.','New arrivals go unnoticed.','Festive buyers never come back.']},
+{ id:'hardware', shop:'hardware', name:'Hardware & Tools', sample:'Sharma Hardware', book:'Request a Quote',
+  problems:[
+    {i:'phone',t:'"Is this part in stock?" calls all day',s:'call'},
+    {i:'chat',t:'Contractors send long lists on WhatsApp',s:'whatsapp'},
+    {i:'cal',t:'Bulk orders and pickups get mixed up',s:'booking'},
+    {i:'pin',t:'New contractors can\u2019t find my shop',s:'maps'},
+    {i:'star',t:'Online, I look like any other shop',s:'reviews'},
+    {i:'globe',t:'No list of the brands we stock online',s:'website'}],
+  lines:['The phone rings all day for stock checks.','Big orders arrive as long WhatsApp lists.','New contractors don\u2019t know my shop.']},
+{ id:'sweets', shop:'sweets', name:'Sweet Shop', sample:'Shree Mithai Bhandar', book:'Pre-order Sweets',
+  problems:[
+    {i:'cal',t:'Festival orders pile up at the last minute',s:'booking'},
+    {i:'chat',t:'Gift box orders take endless messages',s:'whatsapp'},
+    {i:'insta',t:'Festive specials go unseen',s:'instagram'},
+    {i:'star',t:'Loyal customers, very few reviews',s:'reviews'},
+    {i:'pin',t:'"Which branch is nearest to me?"',s:'maps'},
+    {i:'phone',t:'Missed calls on the busiest days',s:'call'}],
+  lines:['Festival orders all arrive at once.','Gift box orders take endless messages.','My festive specials go unseen.']},
 { id:'other', shop:'studio', name:'Other', sample:'Your Business', book:'Book Appointment',
   c:{wall:'#F5F8FC',wall2:'#E5EDF6',floor:'#D6DFEA',accent:'#1769AA',accent2:'#38A7F5'},
   o:{skin:'#E1AC86',hair:'#2E2A28',top:'#1769AA'},
@@ -758,21 +756,24 @@ const owner = p => { const o = p.o;
 <path class="sweat" d="M66 22q5 7 0 10q-5-3 0-10z" fill="#8CCBF7"/></g></g>`; };
 
 const SHOP = {
-  jewellery:{"day":{"b":[14.17,14.57,70.87,11.02],"t":"#634530","m":"#5d432d","e":"#7d613b","f":"#dcc698"},"night":{"b":[25.98,15.75,48.82,10.24],"t":"#593a26","m":"#583a26","e":"#583a25","f":"#d6b978"}},
-  salon:{"day":{"b":[10.59,8.66,78.04,14.57],"t":"#7e5e3d","m":"#5c4433","e":"#736352","f":"#d6cec3"},"night":{"b":[10.59,8.66,78.04,14.57],"t":"#7e674b","m":"#594a3d","e":"#423627","f":"#dfd9d1"}},
-  cafe:{"day":{"b":[17.12,10.24,65.76,11.42],"t":"#29342f","m":"#2a352f","e":"#222d28","f":"#cccbc4"},"night":{"b":[17.12,10.24,65.76,11.42],"t":"#3b443b","m":"#3d483e","e":"#2c3830","f":"#d3cec0"}},
-  restaurant:{"day":{"b":[14.45,10.24,71.09,12.6],"t":"#483425","m":"#3e2d21","e":"#3a291c","f":"#cec7bf"},"night":{"b":[14.45,10.24,71.09,12.6],"t":"#5a4330","m":"#4f3b2c","e":"#554332","f":"#d4caba"}},
-  bakery:{"day":{"b":[16.34,9.45,67.32,11.42],"t":"#8e4c35","m":"#964736","e":"#8b442f","f":"#ebddd4"},"night":{"b":[16.34,9.45,67.32,11.42],"t":"#764430","m":"#774333","e":"#7a4e3b","f":"#e1d3c4"}},
-  fashion:{"day":{"b":[14.17,9.8,71.26,13.33],"t":"#894e38","m":"#753d30","e":"#72442b","f":"#ded1c9"},"night":{"b":[14.17,9.8,71.26,13.33],"t":"#815240","m":"#6d453b","e":"#74523c","f":"#dacdc0"}},
-  clinic:{"day":{"b":[15.29,12.55,69.02,9.41],"t":"#f5efe2","m":"#f0e7d6","e":"#ece2ce","f":"#5b5146"},"night":{"b":[15.29,12.55,69.02,9.41],"t":"#486f60","m":"#44695b","e":"#355a4e","f":"#dadacb"}},
-  pharmacy:{"day":{"b":[19.07,13.33,62.26,10.2],"t":"#25724e","m":"#266a49","e":"#1a583b","f":"#d7ddd1"},"night":{"b":[19.07,13.33,62.26,10.2],"t":"#3d7355","m":"#386c52","e":"#205641","f":"#dcdbca"}},
-  realestate:{"day":{"b":[15.62,11.37,68.36,12.94],"t":"#4b382b","m":"#503827","e":"#563e23","f":"#d7cfc6"},"night":{"b":[15.62,11.37,68.36,12.94],"t":"#403123","m":"#3c2c20","e":"#52412c","f":"#cac1b3"}},
-  automobile:{"day":{"b":[14.4,10.98,71.21,14.51],"t":"#5f4f43","m":"#433429","e":"#32251d","f":"#d9d3cb"},"night":{"b":[14.4,10.98,71.21,14.51],"t":"#453a2b","m":"#332820","e":"#221a14","f":"#cec6b9"}},
-  electronics:{"day":{"b":[15.35,8.73,68.9,13.89],"t":"#364e55","m":"#2c3d46","e":"#202c34","f":"#d1d1cc"},"night":{"b":[15.35,8.73,68.9,13.89],"t":"#385251","m":"#2b373d","e":"#1f2c2d","f":"#ccc7bc"}},
-  kirana:{"day":{"b":[12.55,11.51,74.12,9.92],"t":"#e0ccb4","m":"#e1d0b1","e":"#d8c5a0","f":"#58493c"},"night":{"b":[12.55,11.51,74.12,9.92],"t":"#604932","m":"#594533","e":"#433324","f":"#d8cfbf"}},
-  education:{"day":{"b":[14.4,12.7,71.6,11.9],"t":"#79463f","m":"#8d4534","e":"#8b4a31","f":"#e5d5cc"},"night":{"b":[14.4,12.7,71.6,11.9],"t":"#8a5f4c","m":"#884f3d","e":"#7e4934","f":"#e3d4c5"}},
-  gym:{"day":{"b":[12.89,10.32,74.22,11.51],"t":"#40352f","m":"#3c312b","e":"#332823","f":"#d7d2cb"},"night":{"b":[12.89,10.32,74.22,11.51],"t":"#40362d","m":"#3e3631","e":"#2a2420","f":"#d6d1ca"}},
-  studio:{"day":{"b":[14.79,11.11,70.82,12.7],"t":"#a45747","m":"#974c3e","e":"#803a2f","f":"#ede1d9"},"night":{"b":[14.79,11.11,70.82,12.7],"t":"#683d32","m":"#61392e","e":"#3f2017","f":"#ddd1c3"}},
+  jewellery:{"day":{"b":[17.38,21.97,65.23,11.13],"t":"#6e412a","m":"#673924","e":"#63391a","f":"#f4d78f"},"night":{"b":[17.38,21.97,65.23,11.13],"t":"#6b391e","m":"#542a15","e":"#48270e","f":"#f1cd79"}},
+  salon:{"day":{"b":[15.62,23.14,68.75,7.03],"t":"#743c1c","m":"#5e3219","e":"#552f1b","f":"#f4cb7d"},"night":{"b":[15.82,23.14,68.55,7.03],"t":"#4f260c","m":"#41200b","e":"#341b0b","f":"#edb454"}},
+  cafe:{"day":{"b":[18.16,20.41,63.67,9.18],"t":"#313b22","m":"#333d24","e":"#2c3823","f":"#f7deb1"},"night":{"b":[18.55,20.41,63.67,9.18],"t":"#292811","m":"#2f2d13","e":"#2c2a13","f":"#f2be71"}},
+  restaurant:{"day":{"b":[15.23,23.14,69.92,7.23],"t":"#6e4026","m":"#682b20","e":"#652920","f":"#f0c06d"},"night":{"b":[16.02,24.12,67.97,6.05],"t":"#59261a","m":"#4e2115","e":"#471e14","f":"#e8b15a"}},
+  bakery:{"day":{"b":[20.31,19.82,59.38,10.55],"t":"#a65d18","m":"#9b3a1a","e":"#832e14","f":"#f9dfad"},"night":{"b":[20.31,22.17,59.57,8.2],"t":"#b43911","m":"#7c270b","e":"#662008","f":"#f7c879"}},
+  fashion:{"day":{"b":[16.6,21.78,66.6,10.74],"t":"#813218","m":"#762f18","e":"#5d2613","f":"#f2d791"},"night":{"b":[18.55,22.75,63.09,8.79],"t":"#692b0d","m":"#59250c","e":"#58250c","f":"#f8d881"}},
+  clinic:{"day":{"b":[17.77,23.14,64.26,6.45],"t":"#00564b","m":"#054f44","e":"#004f45","f":"#f8f3e9"},"night":{"b":[17.97,23.14,64.26,6.45],"t":"#1e3a33","m":"#203931","e":"#1f3730","f":"#f8f0dd"}},
+  pharmacy:{"day":{"b":[19.14,22.95,61.72,7.23],"t":"#385146","m":"#2e4c43","e":"#294943","f":"#f6e2c2"},"night":{"b":[17.97,22.75,64.26,7.62],"t":"#383b29","m":"#2e3627","e":"#2c3627","f":"#f6d291"}},
+  realestate:{"day":{"b":[18.16,25.88,63.87,8.2],"t":"#5d321a","m":"#593119","e":"#593119","f":"#f8d085"},"night":{"b":[17.97,25.88,64.06,8.2],"t":"#4b2511","m":"#46230f","e":"#45230f","f":"#f9c973"}},
+  automobile:{"day":{"b":[19.14,23.34,62.5,7.81],"t":"#4b3425","m":"#493222","e":"#4a3222","f":"#f8d484"},"night":{"b":[18.55,22.95,63.67,8.2],"t":"#351f10","m":"#331e0f","e":"#351f10","f":"#f4c058"}},
+  electronics:{"day":{"b":[16.21,23.93,67.77,9.38],"t":"#2c333d","m":"#282f3a","e":"#2d333c","f":"#f8ecd6"},"night":{"b":[16.21,23.93,67.58,9.38],"t":"#4c3c32","m":"#292627","e":"#443730","f":"#f7e0ba"}},
+  kirana:{"day":{"b":[16.99,21.0,66.02,10.74],"t":"#4f2615","m":"#56261a","e":"#522a13","f":"#f3e0a5"},"night":{"b":[17.38,21.0,65.82,10.74],"t":"#4f2308","m":"#481e0c","e":"#481d09","f":"#f1cc76"}},
+  education:{"day":{"b":[15.23,22.95,69.73,7.81],"t":"#26524b","m":"#204b44","e":"#214d46","f":"#f8e6c0"},"night":{"b":[15.23,22.75,69.92,8.01],"t":"#232f25","m":"#252f26","e":"#212f28","f":"#f5c376"}},
+  gym:{"day":{"b":[15.82,23.93,68.16,8.01],"t":"#37332c","m":"#38332c","e":"#39362f","f":"#f2e4d0"},"night":{"b":[16.02,23.73,68.16,8.2],"t":"#322111","m":"#2e1f11","e":"#332314","f":"#f8e0aa"}},
+  studio:{"day":{"b":[15.43,20.21,69.34,8.01],"t":"#5a3622","m":"#52311d","e":"#4f301e","f":"#f9e7bc"},"night":{"b":[15.04,19.82,69.53,8.79],"t":"#4c2711","m":"#4c2710","e":"#422210","f":"#f8e2a0"}},
+  hardware:{"day":{"b":[16.6,23.34,66.99,8.01],"t":"#464c4f","m":"#44494b","e":"#3e4447","f":"#f6e4c1"},"night":{"b":[16.8,23.34,66.99,8.01],"t":"#353533","m":"#2f2e2d","e":"#292a2b","f":"#e9c38b"}},
+  sweets:{"day":{"b":[17.48,17.87,65.04,11.43],"t":"#662a21","m":"#5e271d","e":"#825132","f":"#f2d293"},"night":{"b":[17.48,17.87,65.04,11.43],"t":"#652b1e","m":"#582517","e":"#804a25","f":"#ecbf73"}},
+  footwear:{"day":{"b":[16.11,23.05,67.87,10.64],"t":"#642f0d","m":"#692f0f","e":"#642b0e","f":"#f4c369"},"night":{"b":[16.11,23.05,67.87,10.64],"t":"#5b2705","m":"#572307","e":"#4d1e06","f":"#e2a84d"}},
 };
 /* shop picture with the business name painted on its signboard (blank on the category cards and until a name is typed). b = sign box in % of the picture (x, y, w, h); t/m/e = plate colours; f = letter colour */
 /* long names wrap onto two lines; the size is in cqw (1% of the picture's width) */
@@ -799,11 +800,11 @@ const qr = seed => { if (qrCache[seed]) return qrCache[seed];
   }
   return qrCache[seed] = `<svg class="qr" viewBox="-1 -1 27 27" aria-hidden="true"><rect x="-1" y="-1" width="27" height="27" rx="1.2" fill="#fff"/><path d="${d}" fill="currentColor" fill-rule="evenodd"/><rect x="10.2" y="10.2" width="4.6" height="4.6" rx="1.2" fill="#38A7F5"/><path d="M11.4 12.5h2.2M12.5 11.4v2.2" stroke="#fff" stroke-width=".7" stroke-linecap="round"/></svg>`; };
 
-const stand = name => `<div class="stand" aria-hidden="true"><div class="st-sh"></div><div class="st-b"><div class="st-p"><div class="st-c"><div class="st-l">${ic('qr')}<span>AI QR</span></div>${qr(name)}<div class="st-s">Scan to connect</div><div class="st-n">${esc(name)}</div></div><i class="st-g"></i></div><div class="st-base"></div></div></div>`;
+const stand = name => `<div class="stand" aria-hidden="true"><div class="st-sh"></div><div class="st-b"><div class="st-p"><div class="st-c"><div class="st-l"><img src="aiqr-logo.webp" alt=""><span>AI QR</span></div>${qr(name)}<div class="st-s">Scan to connect</div><div class="st-n">${esc(name)}</div></div><i class="st-g"></i></div><div class="st-base"></div></div></div>`;
 
 /* ---------- state ---------- */
 const S = {scene:0, ind:null, name:''};
-const N = 8;
+const N = 7;
 const ind = () => IND.find(i => i.id === S.ind) || IND[IND.length - 1];
 const bname = () => S.name.trim() || ind().sample;
 const valid = n => { n = (n || '').trim(); return n.length >= 2 && n.length <= 40 && /[\p{L}\p{N}]/u.test(n); };
@@ -843,7 +844,7 @@ function chrome() {
   $('#next').hidden = i === N - 1;
   $('#next').disabled = i === 1 && !S.ind;
   const sk = $('#skip');
-  sk.hidden = !(i === 0 || (i >= 3 && i <= 6));
+  sk.hidden = !(i === 0 || (i >= 3 && i <= 5));
   sk.textContent = i === 0 ? 'Skip intro' : 'Skip to end';
 }
 $('#prog').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) go([...b.parentNode.children].indexOf(b)); });
@@ -944,24 +945,10 @@ function play3() {
 }
 $('#replay3').addEventListener('click', play3);
 
-/* ---------- scene 5: reveal ---------- */
-enter[4] = () => {
-  const p = ind(), s = $('#s4');
-  $('#rvStand').innerHTML = stand(bname());
-  const u = []; p.problems.forEach(q => { if (!u.some(x => x.s === q.s)) u.push(q); });
-  const n = u.length;
-  $('#ring').innerHTML = u.map((q, k) => `<div class="ri" style="--a:${k * 360 / n - 90}deg;--d:${k * 110}ms"><div class="ri-in"><span class="f p">${ic(q.i)}</span><span class="f s">${ic(SV[q.s].i)}<b>${SV[q.s].s}</b></span></div></div>`).join('');
-  $('#rvLines').innerHTML = u.map((q, k) => { const a = (k * 360 / n - 90) * Math.PI / 180; return `<line x1="50" y1="50" x2="${(50 + 42 * Math.cos(a)).toFixed(2)}" y2="${(50 + 42 * Math.sin(a)).toFixed(2)}" pathLength="1"/>`; }).join('');
-  s.classList.remove('st1', 'st2', 'st3', 'st4', 'st5');
-  void s.offsetWidth;
-  [60, 350, 1700, 2600, 3300].forEach((t, k) => later(() => s.classList.add('st' + (k + 1)), t));
-};
-$('#replay4').addEventListener('click', () => { clearT(); enter[4](); });
-
-/* ---------- scene 6: hub + phone demo ---------- */
+/* ---------- scene 5: hub + phone demo ---------- */
 const HUB = ['reviews', 'booking', 'website', 'whatsapp', 'call', 'maps', 'instagram', 'facebook', 'links'];
 let PV = 'scan', pd = {};
-enter[5] = () => {
+enter[4] = () => {
   $('#hubStand').innerHTML = stand(bname());
   const n = HUB.length;
   const pt = k => { const a = k / n * 2 * Math.PI - Math.PI / 2; return [50 + 40 * Math.cos(a), 50 + 40 * Math.sin(a)]; };
@@ -1026,7 +1013,7 @@ $('#screen').addEventListener('click', e => {
   renderPhone();
 });
 
-/* ---------- scene 7: before / after ---------- */
+/* ---------- scene 6: before / after ---------- */
 const MESS = [
   {t:'"Send me your location?"', i:'pin', x:6, y:16, r:-6},
   {t:'"What\u2019s your Instagram?"', i:'insta', x:52, y:12, r:4},
@@ -1042,7 +1029,7 @@ $('.bl').innerHTML += BUL.b.map(t => `<li>${ic('x')}${t}</li>`).join('');
 $('.al').innerHTML += BUL.a.map(t => `<li>${ic('check')}${t}</li>`).join('');
 const ba = $('#ba'), baR = $('#baR'); let raf6 = 0;
 const setBA = v => { ba.style.setProperty('--p', v + '%'); baR.value = v; };
-enter[6] = () => {
+enter[5] = () => {
   $('#baA').innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${AO.map((id, k) => { const [x, y] = aoPt(k); return `<line x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#38A7F5" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".55"/>`; }).join('')}</svg>${stand(bname())}` + AO.map((id, k) => { const [x, y] = aoPt(k); return `<span class="ao" style="--x:${x.toFixed(2)}%;--y:${y.toFixed(2)}%">${ic(SV[id].i)}</span>`; }).join('');
   setBA(100);
   if (RM) { setBA(50); return; }
@@ -1050,8 +1037,8 @@ enter[6] = () => {
 };
 baR.addEventListener('input', () => { cancelAnimationFrame(raf6); clearT(); setBA(+baR.value); });
 
-/* ---------- scene 8: final CTA ---------- */
-enter[7] = () => {
+/* ---------- scene 7: final CTA ---------- */
+enter[6] = () => {
   const p = ind(), n = bname();
   $('#w7s').innerHTML = stand(n);
   $('#fCat').innerHTML = `${ic('check')}${esc(p.name)}`;
@@ -1061,7 +1048,7 @@ enter[7] = () => {
   $('#ctas').innerHTML = (url ? `<a class="btn pri" id="create" href="${esc(url)}" target="_blank" rel="noopener">` : `<button class="btn pri" id="create" type="button">`) + `Create My AI QR${ic('right')}` + (url ? '</a>' : '</button>') + `<button class="btn sec" id="explore" type="button">Explore Features</button>`;
 };
 $('#ctas').addEventListener('click', e => {
-  if (e.target.closest('#explore')) go(5);
+  if (e.target.closest('#explore')) go(4);
   else if (e.target.closest('button#create')) openSheet();
 });
 let lastFocus = null;
@@ -1101,7 +1088,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 .shop.night{background:#1E1813}
 .shop-in{position:absolute;left:calc((100cqw - max(100cqw,100cqh)) / 2);top:calc((100cqh - max(100cqw,100cqh)) * var(--oy,.22));width:max(100cqw,100cqh);aspect-ratio:1;container-type:inline-size;transition:scale .6s var(--ease)}
 .shop-in img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
-.sg{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:.3cqw;padding:0 1cqw}
+.sg{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:.3cqw;padding:0 1.5cqw;box-shadow:inset 0 0 0 .25cqw color-mix(in srgb,currentColor 55%,transparent),inset 0 0 1.4cqw rgba(0,0,0,.25)}
 .sg-t{font-family:Georgia,'Times New Roman',serif;font-weight:700;line-height:1.08;text-align:center;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:.01em;text-shadow:0 .2cqw .4cqw rgba(0,0,0,.28)}
 .art3.has-shop{aspect-ratio:5/4}
 .pg-hero .shop,.web-hero .shop{--oy:0}
