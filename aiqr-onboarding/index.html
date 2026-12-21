@@ -428,7 +428,7 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#E4EBDA;box-shadow
 <style>
 
 .w7{align-items:center;text-align:center;gap:22px}
-.w7s{position:relative;width:min(56vw,30vh,240px);aspect-ratio:22/32;container-type:inline-size}
+.w7s{position:relative;width:min(48vw,24vh,240px);aspect-ratio:22/32;container-type:inline-size}
 .w7s::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(111,138,110,.3),transparent)}
 .w7s .stand{--s:4.545cqw;position:absolute;left:0;top:0}
 .w7t{display:grid;gap:14px;justify-items:center;max-width:680px}
@@ -475,6 +475,59 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#E4EBDA;box-shadow
 .sh-row .btn{flex:1}
 @media(min-width:700px){#sheet{align-items:center}.sh{border-radius:28px;padding:28px}}
 </style>
+<style>
+#pk{position:fixed;inset:0;z-index:55;overflow-y:auto;background:var(--bg);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+[data-theme=dark] #pk{background:radial-gradient(120% 60% at 50% 0%,#2A251C,#15130F 60%)}
+#pk.in{opacity:1;visibility:visible;transition-delay:0s}
+.pk-in{width:min(1160px,100%);margin:0 auto;padding:calc(env(safe-area-inset-top) + 20px) 16px calc(env(safe-area-inset-bottom) + 40px)}
+.pk-h{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;margin-bottom:20px}
+.pk-h h2{font-size:clamp(26px,4vw,38px);letter-spacing:-.02em}
+.pk-h p{color:var(--mute);margin-top:6px;font-size:16px}
+#pkX{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--oat);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+#pkG{display:grid;gap:22px;align-items:start}
+#pkG[hidden]{display:none}
+@media(min-width:900px){#pkG{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pkc{display:grid;gap:12px}
+.pk-card{position:relative;padding:22px 20px 20px;border-radius:24px;background:var(--oat);box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -30px rgba(38,51,43,.5);border-top:5px solid var(--sky)}
+.pkc.best .pk-card{border-top-color:#C9A24A;box-shadow:inset 0 0 0 1.5px #C9A24A,0 30px 60px -30px rgba(201,162,74,.55)}
+.pk-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.pk-top h3{font-size:24px;letter-spacing:-.01em}
+.pk-badge{padding:5px 12px;border-radius:999px;background:linear-gradient(135deg,#E9D49A,#C9A24A);color:#2A2112;font-size:12.5px;font-weight:700}
+.pk-d{margin-top:8px;color:var(--mute);font-size:15px;line-height:1.45}
+.pk-d b{color:var(--ink)}
+.pk-p{display:flex;align-items:baseline;gap:6px;margin:14px 0 12px}
+.pk-p b{font-size:clamp(36px,9vw,44px);letter-spacing:-.03em;color:var(--deep);font-variant-numeric:tabular-nums}
+.pkc.best .pk-p b{color:#B48A2C}
+[data-theme=dark] .pkc.best .pk-p b{color:#E2C27E}
+.pk-p span{color:var(--mute);font-weight:600}
+.pk-card ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px}
+.pk-card li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}
+.pk-card li .ic{flex:none;margin-top:2px;color:var(--deep);stroke-width:2.6}
+.pk-card li.no{color:var(--mute)}
+.pk-card li.no i{flex:none;width:1em;text-align:center;font-style:normal;font-weight:800;color:#C2410C}
+.pk-add{margin:-4px 0 14px;font-size:14px;font-weight:700;color:var(--deep)}
+.pkc.best .btn.pri{background:linear-gradient(135deg,#D9BC72,#B48A2C);color:#2A2112}
+.pk-vid{aspect-ratio:16/9;border-radius:20px;overflow:hidden;display:grid;place-items:center;border:2px dashed var(--line);background:rgba(126,156,124,.08)}
+.pk-vid span{display:flex;align-items:center;gap:8px;color:var(--mute);font-weight:600;font-size:14px}
+.pk-vid iframe,.pk-vid video{width:100%;height:100%;border:0;display:block}
+#pkPay{display:none;max-width:520px;margin:0 auto;padding:22px 20px;border-radius:24px;background:var(--oat);box-shadow:inset 0 0 0 1px var(--line),0 24px 50px -30px rgba(38,51,43,.5)}
+#pkPay.in{display:grid;gap:14px}
+#pkPay h3{font-size:26px}
+.pk-back{justify-self:start;display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;color:var(--deep)}
+.pk-sum{display:grid;gap:10px;padding:14px;border-radius:16px;background:var(--bg2)}
+.pk-sum div{display:flex;justify-content:space-between;gap:12px;font-size:15px}
+.pk-sum span{color:var(--mute)}
+.pk-sum .tot{padding-top:10px;border-top:1px solid var(--line);font-size:17px}
+.pk-sum .tot b{color:var(--deep)}
+.pk-note{color:var(--mute);font-size:14px}
+</style>
+<div id="pk" role="dialog" aria-modal="true" aria-labelledby="pkT">
+  <div class="pk-in">
+    <div class="pk-h"><div><h2 id="pkT">AIQR Packages</h2><p id="pkS"></p></div><button type="button" id="pkX" aria-label="Close packages"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div id="pkG"></div>
+    <div id="pkPay"></div>
+  </div>
+</div>
 <div id="sheet" role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="sh">
     <h3 id="shT"></h3>
@@ -488,6 +541,20 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#E4EBDA;box-shadow
 {
 /* Set this to your real registration / setup page. Category and business name are added as ?category=&name= */
 const SETUP_URL = '';
+/* Payment page for the chosen plan (adds ?plan=&amount=&category=&name=). Empty = shows a "coming soon" note. */
+const PAY_URL = '';
+/* Phone number for the "Call us" button, e.g. '+919876543210'. Empty = shows a "coming soon" note. */
+const CALL_NUMBER = '';
+/* AIQR packages (prices per year). v = YouTube/MP4 link for the video under each plan; empty = blank frame. */
+const PLANS = [
+  {id:'basic', n:'Basic', d:'For a small shop starting with customer data and WhatsApp.', pr:5000, v:'',
+   f:['Up to 15 days free trial', 'Coupon codes and Spin the Wheel', 'Up to 100 customers', '5,000 WhatsApp messages', 'Limited links (Instagram, website, WhatsApp)', '-No WebTara', '-No Appointo', '-No loyalty points']},
+  {id:'startup', n:'Startup', d:'For a growing business that wants a verified WhatsApp brand.', pr:10000, v:'',
+   f:['Up to 15 days free trial', 'Coupon codes and Spin the Wheel', 'Unlimited scans', 'Meta-verified WhatsApp', '5,000 WhatsApp messages', 'Client dashboard', '15 links', 'Customer support and training']},
+  {id:'enterprise', n:'Enterprise', d:'<b>Combo: AIQR + WebTara.</b> Everything in Startup plus your AI website.', pr:25000, best:1, v:'',
+   f:['Up to 15 days free trial', 'Coupon codes and Spin the Wheel', 'Unlimited scans', 'Meta-verified WhatsApp', '<b>10,000</b> WhatsApp messages', 'Client dashboard and 15 links', 'Customer support and training', 'Domain + hosting', '24\u00d77 AI sales agent', 'Appointment booking', 'SEO, AEO and GEO friendly website', 'Industry-wise theme'],
+   add:'Add CrocoDial call dialer: \u20b93,000 setup'}
+];
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $ = s => document.querySelector(s);
@@ -908,6 +975,7 @@ syncTheme();
 /* scenes change only with the Back / Next buttons, progress bar and arrow keys (no wheel or swipe paging) */
 addEventListener('keydown', e => {
   if ($('#sheet').classList.contains('in')) { if (e.key === 'Escape') closeSheet(); return; }
+  if ($('#pk').classList.contains('in')) { if (e.key === 'Escape') closePk(); return; }
   if (e.target.matches('input,textarea')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
   if ((e.key === 'ArrowLeft' || e.key === 'PageUp') && S.scene > 0) { e.preventDefault(); go(S.scene - 1); }
@@ -1039,13 +1107,15 @@ function renderPhone() {
     case 'instagram':
       h = `<div class="sv">${hdr('Instagram')}<div class="sv-b"><div class="ig-top"><span class="ig-av"><span>${ini}</span></span><div><b>${esc(n)}</b><small>@${esc(slug)}</small></div></div><button type="button" class="btn ${pd.follow ? 'sec' : 'pri'} full" data-follow>${pd.follow ? 'Following' : 'Follow'}</button><div class="grid9">${rows(9, () => `<span>${art(p)}</span>`)}</div></div></div>`; break;
     case 'website':
-      h = `<div class="sv">${hdr('Website')}<div class="sv-b"><div class="web"><div class="web-bar"><i></i><i></i><i></i>${esc(slug)}.site</div><div class="web-hero">${art(p)}<b>${esc(n)}</b></div><div class="web-body"><span style="width:80%"></span><span></span><span style="width:60%"></span><button type="button" class="btn pri full" data-go="booking">${esc(p.book)}</button></div></div></div></div>`; break;
+      h = `<div class="sv">${hdr('Website')}<div class="sv-b"><div class="web"><div class="web-bar"><i></i><i></i><i></i>${esc(slug)}.site</div><div class="web-hero">${art(p)}${p.shop ? '' : `<b>${esc(n)}</b>`}</div><div class="web-body"><span style="width:80%"></span><span></span><span style="width:60%"></span><button type="button" class="btn pri full" data-go="booking">${esc(p.book)}</button></div></div></div></div>`; break;
     case 'facebook':
-      h = `<div class="sv">${hdr('Facebook')}<div class="sv-b"><div class="web"><div class="web-hero">${art(p)}<b>${esc(n)}</b></div><div class="web-body"><span style="width:70%"></span><span style="width:90%"></span><button type="button" class="btn ${pd.like ? 'sec' : 'pri'} full" data-like>${ic('fb')}${pd.like ? 'Following page' : 'Follow page'}</button></div></div></div></div>`; break;
+      h = `<div class="sv">${hdr('Facebook')}<div class="sv-b"><div class="web"><div class="web-hero">${art(p)}${p.shop ? '' : `<b>${esc(n)}</b>`}</div><div class="web-body"><span style="width:70%"></span><span style="width:90%"></span><button type="button" class="btn ${pd.like ? 'sec' : 'pri'} full" data-like>${ic('fb')}${pd.like ? 'Following page' : 'Follow page'}</button></div></div></div></div>`; break;
     case 'links':
       h = `<div class="sv">${hdr('All links')}<div class="sv-b lnk">${['instagram', 'facebook', 'website', 'whatsapp', 'maps', 'reviews'].map(id => `<button type="button" class="act" data-go="${id}"><i>${ic(SV[id].i)}</i>${SV[id].l}${ic('right', 'chev')}</button>`).join('')}</div></div>`; break;
   }
   sc.innerHTML = h; sc.scrollTop = 0;
+  const fk = PV === 'instagram' ? 'follow' : PV === 'facebook' ? 'like' : '';
+  if (fk && !pd[fk] && !pd.auto) { pd.auto = 1; const v = PV; later(() => { if (PV === v && !pd[fk]) { pd[fk] = 1; renderPhone(); ptoast(`You started following ${bname()}`, 1); } }, 1100); }
   const lit = PV === 'booked' ? 'booking' : PV === 'reviewed' ? 'reviews' : PV;
   $$('#hubChips .hc').forEach(b => b.classList.toggle('lit', b.dataset.sv === lit));
   $$('#hubLines line').forEach(l => l.classList.toggle('lit', l.dataset.sv === lit));
@@ -1073,12 +1143,35 @@ enter[5] = () => {
   $('#fCat').innerHTML = `${ic('check')}${esc(p.name)}`;
   $('#h7').textContent = `${n}, Your Digital Experience Starts Here.`;
   $('#fSv').innerHTML = ['booking', 'reviews', 'whatsapp', 'call', 'maps', 'instagram', 'website'].map(s => `<span>${ic(SV[s].i)}${SV[s].s}</span>`).join('');
-  const url = SETUP_URL ? `${SETUP_URL}${SETUP_URL.includes('?') ? '&' : '?'}category=${encodeURIComponent(p.id)}&name=${encodeURIComponent(n)}` : '';
-  $('#ctas').innerHTML = (url ? `<a class="btn pri" id="create" href="${esc(url)}" target="_blank" rel="noopener">` : `<button class="btn pri" id="create" type="button">`) + `Create My AIQR${ic('right')}` + (url ? '</a>' : '</button>') + `<button class="btn sec" id="explore" type="button">Explore Features</button>`;
+  $('#ctas').innerHTML = `<button class="btn pri" id="pkgs" type="button">${ic('book')}Packages</button>` + (CALL_NUMBER ? `<a class="btn sec" id="callus" href="tel:${esc(CALL_NUMBER.replace(/[^+\d]/g, ''))}">${ic('phone')}Call us</a>` : `<button class="btn sec" id="callus" type="button">${ic('phone')}Call us</button>`);
 };
 $('#ctas').addEventListener('click', e => {
-  if (e.target.closest('#explore')) go(4);
-  else if (e.target.closest('button#create')) openSheet();
+  if (e.target.closest('#pkgs')) openPk();
+  else if (e.target.closest('button#callus')) toast('Our phone number will be added here soon');
+});
+/* ---------- packages ---------- */
+const inr = v => '\u20b9' + v.toLocaleString('en-IN');
+let pkFocus = null;
+function openPk() {
+  const n = bname();
+  $('#pkS').textContent = `Pick a plan for ${n}. Every plan starts with a free trial.`;
+  $('#pkG').innerHTML = PLANS.map(q => `<div class="pkc${q.best ? ' best' : ''}"><div class="pk-card"><div class="pk-top"><h3>${q.n}</h3>${q.best ? '<span class="pk-badge">Best value</span>' : ''}</div><p class="pk-d">${q.d}</p><p class="pk-p"><b>${inr(q.pr)}</b><span>/year</span></p><ul>${q.f.map(f => f[0] === '-' ? `<li class="no"><i>\u2013</i><span>${f.slice(1)}</span></li>` : `<li>${ic('check')}<span>${f}</span></li>`).join('')}</ul>${q.add ? `<p class="pk-add">${q.add}</p>` : ''}<button type="button" class="btn pri full" data-plan="${q.id}">Choose ${q.n}${ic('right')}</button></div><div class="pk-vid">${q.v ? (/youtu/.test(q.v) ? `<iframe src="${esc(q.v)}" title="${q.n} plan video" allowfullscreen loading="lazy"></iframe>` : `<video src="${esc(q.v)}" controls preload="metadata"></video>`) : `<span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l5.5-3.5z" fill="currentColor"/></svg>${q.n} plan video</span>`}</div></div>`).join('');
+  $('#pkPay').classList.remove('in'); $('#pkG').hidden = false;
+  pkFocus = document.activeElement; $('#pk').classList.add('in'); $('#pk').scrollTop = 0; $('#pkX').focus();
+}
+function closePk() { $('#pk').classList.remove('in'); pkFocus && pkFocus.focus(); }
+function choosePlan(id) {
+  const q = PLANS.find(x => x.id === id), p = ind(), n = bname();
+  const url = PAY_URL ? `${PAY_URL}${PAY_URL.includes('?') ? '&' : '?'}plan=${q.id}&amount=${q.pr}&category=${encodeURIComponent(p.id)}&name=${encodeURIComponent(n)}` : '';
+  $('#pkPay').innerHTML = `<button type="button" class="pk-back" id="pkBack">${ic('left')}All packages</button><h3>${q.n} plan</h3><div class="pk-sum"><div><span>Business</span><b>${esc(n)}</b></div><div><span>Category</span><b>${esc(p.name)}</b></div><div><span>Plan</span><b>AIQR ${q.n}</b></div><div class="tot"><span>Total per year</span><b>${inr(q.pr)}</b></div></div><p class="pk-note">Up to 15 days free trial included.</p>` + (url ? `<a class="btn pri full" href="${esc(url)}" target="_blank" rel="noopener">Pay ${inr(q.pr)}${ic('right')}</a>` : `<button type="button" class="btn pri full" id="pkGo">Pay ${inr(q.pr)}${ic('right')}</button>`);
+  $('#pkG').hidden = true; $('#pkPay').classList.add('in'); $('#pk').scrollTop = 0; $('#pkBack').focus();
+}
+$('#pk').addEventListener('click', e => {
+  const t = e.target;
+  if (t.id === 'pk' || t.closest('#pkX')) closePk();
+  else if (t.closest('[data-plan]')) choosePlan(t.closest('[data-plan]').dataset.plan);
+  else if (t.closest('#pkBack')) { $('#pkPay').classList.remove('in'); $('#pkG').hidden = false; }
+  else if (t.closest('#pkGo')) toast('Online payment will be connected here soon');
 });
 let lastFocus = null;
 function openSheet() {
