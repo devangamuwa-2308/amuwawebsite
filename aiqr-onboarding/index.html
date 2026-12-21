@@ -71,6 +71,11 @@ h1:focus,h2:focus{outline:none}
 #prog button.done::before{background:var(--sky)}
 #prog button.on::before{background:var(--deep)}
 #prog button:disabled{cursor:default}
+#saveBtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--deep);background:rgba(0,170,110,.12);box-shadow:inset 0 0 0 1px rgba(0,170,110,.28)}
+#saveBtn.ok{background:var(--pri);color:var(--on-pri)}
+[data-theme=dark] #saveBtn,body.dk-scene #saveBtn{color:#00FDA1;background:rgba(0,253,161,.1);box-shadow:inset 0 0 0 1px rgba(0,253,161,.35)}
+[data-theme=dark] #saveBtn.ok,body.dk-scene #saveBtn.ok{background:#00FDA1;color:#062A1D}
+@media(max-width:430px){#saveBtn{padding:0;justify-content:center}#saveBtn span{display:none}#top{gap:10px}}
 #skip{min-height:44px;padding:0 12px;color:var(--mute);font-weight:600;font-size:15px;border-radius:12px;white-space:nowrap}
 #skip:hover{color:var(--deep)}
 #bot{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 14px) max(16px,env(safe-area-inset-left));background:linear-gradient(to top,rgba(214,222,203,.96) 62%,rgba(214,222,203,0));transition:transform .5s var(--ease)}
@@ -79,6 +84,8 @@ h1:focus,h2:focus{outline:none}
 #back[hidden],#next[hidden],#skip[hidden]{display:none}
 #toast{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:40;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:15px;font-weight:500;transition:.35s var(--ease);max-width:calc(100vw - 32px);text-align:center}
 #toast.in{opacity:1;transform:translate(-50%,0)}
+[data-theme=dark] #toast{background:#F7EECA;color:#062A1D;box-shadow:0 14px 34px -10px rgba(0,0,0,.6)}
+#toast{width:max-content;text-align:center}
 #stage{position:fixed;inset:0}
 .scene{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:var(--sage-grad);padding:calc(env(safe-area-inset-top) + 72px) max(18px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 96px) max(18px,env(safe-area-inset-left));opacity:0;visibility:hidden;transform:translateY(48px) scale(.985);transition:opacity .65s var(--ease),transform .9s var(--ease),visibility 0s .9s;overscroll-behavior:contain}
 .scene.prev{transform:translateY(-48px) scale(.985)}
@@ -90,6 +97,7 @@ h1:focus,h2:focus{outline:none}
 <header id="top">
   <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">AIQR</div>
   <nav id="prog" aria-label="Onboarding progress"></nav>
+  <button id="saveBtn" type="button" aria-label="Save my progress" title="Save my progress"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg><span>Save</span></button>
   <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
   <button id="skip" type="button">Skip</button>
 </header>
@@ -106,9 +114,16 @@ h1:focus,h2:focus{outline:none}
 .arch{position:relative;width:min(70vw,38vh,300px);aspect-ratio:270/340;border-radius:999px 999px 28px 28px;overflow:hidden;border:6px solid #FFFCF0;background:#FFFCF0;box-shadow:0 30px 50px -24px rgba(10,40,30,.5)}
 .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.22);opacity:0;transition:opacity 1.2s var(--ease)}
 .arch img.on{opacity:1}
-#startBtn{background:linear-gradient(135deg,#00C98A,var(--sage));color:#FFFCF0;box-shadow:0 14px 28px -12px rgba(0,128,90,.6),inset 0 1px 0 rgba(255,255,255,.25);min-width:min(100%,320px)}
+#startBtn{min-width:min(100%,320px)}
 #startBtn:hover{filter:brightness(1.06)}
 .w0 .time{font-size:14px;color:var(--mute)}
+.resume{display:grid;gap:8px;width:min(100%,440px);padding:18px;border-radius:22px;background:var(--oat);box-shadow:inset 0 0 0 1.5px var(--sky),0 20px 40px -24px rgba(10,40,30,.5);text-align:center;animation:rise .6s var(--ease) both}
+.resume[hidden]{display:none}
+.resume b{font-size:19px}
+.resume p{color:var(--mute);font-size:15.5px}
+.rs-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.rs-row .btn{flex:1 1 140px}
+.w0.has-resume #startBtn,.w0.has-resume .time{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes glare{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
 #s0.on .rise{animation:rise .9s var(--ease) both;animation-delay:var(--d,0s)}
@@ -119,6 +134,7 @@ h1:focus,h2:focus{outline:none}
     <div class="arch rise" id="arch" style="--d:.1s" aria-hidden="true"></div>
     <div class="w0t">
       <h1 id="h0" tabindex="-1" class="rise" style="--d:.3s">Your Business Deserves a Smarter Digital Experience.</h1>
+      <div class="resume" id="resume" hidden><b id="rsT"></b><p id="rsP"></p><div class="rs-row"><button class="btn pri" id="rsGo" type="button">Continue <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button><button class="btn sec" id="rsNew" type="button">Start over</button></div></div>
       <button class="btn pri rise" id="startBtn" type="button" style="--d:.6s">Let's Get Started <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
       <span class="time rise" style="--d:.7s">Takes about 2 minutes</span>
     </div>
@@ -428,12 +444,15 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 <style>
 
 .w7{align-items:center;text-align:center;gap:22px}
-.w7s{position:relative;width:min(48vw,24vh,240px);aspect-ratio:22/32;container-type:inline-size}
+.w7s{position:relative;width:min(40vw,20vh,240px);aspect-ratio:22/32;container-type:inline-size}
 .w7s::before{content:"";position:absolute;inset:-30%;background:radial-gradient(closest-side,rgba(0,170,110,.3),transparent)}
 .w7s .stand{--s:4.545cqw;position:absolute;left:0;top:0}
 .w7t{display:grid;gap:14px;justify-items:center;max-width:680px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#fff;color:var(--deep);font-weight:600;font-size:14px;box-shadow:0 6px 16px -10px rgba(10,40,30,.4)}
-.ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,420px);margin-top:6px}
+.ctas #create{grid-column:1/-1}
+@media(max-width:600px) and (max-height:900px){#s5 .svl{display:none}}
+.ctas .btn{padding:0 16px}
 .svl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .svl span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--mute);padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.7)}
 .svl .ic{color:var(--deep)}
@@ -923,7 +942,7 @@ const uniqSv = p => [...new Set(p.problems.map(q => q.s))];
 let timers = [];
 const later = (fn, ms) => timers.push(setTimeout(fn, RM ? 0 : ms));
 const clearT = () => { timers.forEach(clearTimeout); timers = []; };
-const save = () => { try { localStorage.setItem('aiqr-onb', JSON.stringify({ind:S.ind, name:S.name})); } catch (e) {} };
+const save = () => { try { localStorage.setItem('aiqr-onb', JSON.stringify({ind:S.ind, name:S.name, scene:S.scene, at:Date.now()})); } catch (e) {} };
 let tt;
 const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('in'); clearTimeout(tt); tt = setTimeout(() => t.classList.remove('in'), 2400); };
 
@@ -935,7 +954,7 @@ function go(i, opt = {}) {
   i = Math.max(0, Math.min(N - 1, i | 0));
   if (!can(i)) { if (!S.ind) { i = 1; if (S.scene !== 1) toast('Choose your business type first'); } else { i = 2; if (S.scene !== 2) toast('Add your business name first'); } }
   clearT(); stopParts();
-  S.scene = i;
+  S.scene = i; save();
   scenes.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k < i); s.inert = k !== i; if (k === i) s.scrollTop = 0; });
   enter[i] && enter[i]();
   chrome();
@@ -963,6 +982,21 @@ $('#next').addEventListener('click', next);
 $('#back').addEventListener('click', () => go(S.scene - 1));
 $('#skip').addEventListener('click', () => go(S.scene === 0 ? 1 : N - 1));
 $('#startBtn').addEventListener('click', () => go(1));
+const STEP = ['Welcome', 'Choose your business', 'Your business name', 'Your problems', 'The AIQR demo', 'Packages'];
+let resumeAt = 0;
+function showResume(i) {
+  resumeAt = i;
+  $('#rsT').textContent = S.name.trim() ? `Welcome back, ${S.name.trim()}!` : 'Welcome back!';
+  $('#rsP').textContent = `Your progress is saved. Continue from step ${i + 1}: ${STEP[i]}.`;
+  $('#resume').hidden = false; $('.w0').classList.add('has-resume');
+}
+function hideResume() { $('#resume').hidden = true; $('.w0').classList.remove('has-resume'); }
+$('#rsGo').addEventListener('click', () => { hideResume(); go(resumeAt); });
+$('#rsNew').addEventListener('click', () => { S.ind = null; S.name = ''; inp.value = ''; pvFor = null; renderCats(); hideResume(); go(0); toast('Starting fresh'); });
+$('#saveBtn').addEventListener('click', () => {
+  save(); const b = $('#saveBtn'); b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1600);
+  toast(S.scene ? `Saved. Come back any time to continue from step ${S.scene + 1}: ${STEP[S.scene]}.` : 'Saved. Come back any time to continue.');
+});
 function syncTheme() { const d = dark(); $('#theme').setAttribute('aria-pressed', d); $('#theme').setAttribute('aria-label', d ? 'Dark theme on' : 'Dark theme off'); }
 $('#theme').addEventListener('click', () => {
   document.documentElement.dataset.theme = dark() ? 'light' : 'dark';
@@ -1143,10 +1177,12 @@ enter[5] = () => {
   $('#fCat').innerHTML = `${ic('check')}${esc(p.name)}`;
   $('#h7').textContent = `${n}, Your Digital Experience Starts Here.`;
   $('#fSv').innerHTML = ['booking', 'reviews', 'whatsapp', 'call', 'maps', 'instagram', 'website'].map(s => `<span>${ic(SV[s].i)}${SV[s].s}</span>`).join('');
-  $('#ctas').innerHTML = `<button class="btn pri" id="pkgs" type="button">${ic('book')}Packages</button>` + (CALL_NUMBER ? `<a class="btn sec" id="callus" href="tel:${esc(CALL_NUMBER.replace(/[^+\d]/g, ''))}">${ic('phone')}Call us</a>` : `<button class="btn sec" id="callus" type="button">${ic('phone')}Call us</button>`);
+  const url = SETUP_URL ? `${SETUP_URL}${SETUP_URL.includes('?') ? '&' : '?'}category=${encodeURIComponent(p.id)}&name=${encodeURIComponent(n)}` : '';
+  $('#ctas').innerHTML = (url ? `<a class="btn pri" id="create" href="${esc(url)}" target="_blank" rel="noopener">` : `<button class="btn pri" id="create" type="button">`) + `Create My AIQR${ic('right')}` + (url ? '</a>' : '</button>') + `<button class="btn sec" id="pkgs" type="button">${ic('book')}Packages</button>` + (CALL_NUMBER ? `<a class="btn sec" id="callus" href="tel:${esc(CALL_NUMBER.replace(/[^+\d]/g, ''))}">${ic('phone')}Call us</a>` : `<button class="btn sec" id="callus" type="button">${ic('phone')}Call us</button>`);
 };
 $('#ctas').addEventListener('click', e => {
   if (e.target.closest('#pkgs')) openPk();
+  else if (e.target.closest('button#create')) openSheet();
   else if (e.target.closest('button#callus')) toast('Our phone number will be added here soon');
 });
 /* ---------- packages ---------- */
@@ -1197,7 +1233,9 @@ function start(d) {
   if (typeof st.name === 'string') S.name = st.name.slice(0, 40);
   inp.value = S.name;
   renderCats();
-  go(Number.isInteger(st.scene) ? st.scene : 0, {focus:false});
+  const at = Number.isInteger(st.scene) ? Math.max(0, Math.min(N - 1, st.scene)) : 0;
+  if (!d && at > 0) { go(0, {focus:false}); showResume(at); }
+  else go(at, {focus:false});
 }
 window.claude?.hot?.snapshot(() => ({scene:S.scene, ind:S.ind, name:S.name}));
 window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data);
