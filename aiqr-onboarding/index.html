@@ -51,6 +51,8 @@ h1:focus,h2:focus{outline:none}
 <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
 <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
 <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 17-8.5-8.5-5 5L2 7"/><path d="M16 17h6v-6"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"/></symbol>
 <symbol id="i-replay" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
 <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
@@ -84,9 +86,11 @@ h1:focus,h2:focus{outline:none}
 .wrap{max-width:1180px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;justify-content:center;gap:24px}
 .head{display:grid;gap:10px;text-align:center;justify-items:center}
 </style>
+<script>document.documentElement.dataset.theme = (function () { try { return localStorage.getItem('aiqr-theme'); } catch (e) {} })() || 'dark';</script>
 <header id="top">
   <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">AI QR</div>
   <nav id="prog" aria-label="Onboarding progress"></nav>
+  <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
   <button id="skip" type="button">Skip</button>
 </header>
 
@@ -94,17 +98,17 @@ h1:focus,h2:focus{outline:none}
 
 <!-- SCENE 01 · WELCOME (design 2 · Sage & Oat) -->
 <style>
-#s0{--sage:var(--deep);padding-bottom:calc(env(safe-area-inset-bottom) + 28px);background:linear-gradient(170deg,#F3F1E8 0%,#E3E7D8 50%,#CBD5C0 100%)}
+#s0{--sage:var(--deep);padding-bottom:calc(env(safe-area-inset-bottom) + 28px);background:var(--sage-grad)}
 .w0{flex-direction:column;align-items:center;text-align:center;gap:clamp(24px,4vh,40px)}
 .w0t{display:grid;gap:16px;justify-items:center;max-width:560px}
-.w0 h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(30px,6.6vw,48px);line-height:1.15;letter-spacing:-.01em;color:#26332B}
-.w0 .sub{color:#56665A}
+.w0 h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(30px,6.6vw,48px);line-height:1.15;letter-spacing:-.01em;color:var(--ink)}
+.w0 .sub{color:var(--mute)}
 .arch{position:relative;width:min(70vw,38vh,300px);aspect-ratio:270/340;border-radius:999px 999px 28px 28px;overflow:hidden;border:6px solid #FAF8F1;background:#FAF8F1;box-shadow:0 30px 50px -24px rgba(48,70,52,.5)}
 .arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.22);opacity:0;transition:opacity 1.2s var(--ease)}
 .arch img.on{opacity:1}
 #startBtn{background:linear-gradient(135deg,#6F8A6E,var(--sage));color:#F7F8F1;box-shadow:0 14px 28px -12px rgba(79,107,82,.6),inset 0 1px 0 rgba(255,255,255,.25);min-width:min(100%,320px)}
 #startBtn:hover{filter:brightness(1.06)}
-.w0 .time{font-size:14px;color:#56665A}
+.w0 .time{font-size:14px;color:var(--mute)}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 @keyframes glare{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
 #s0.on .rise{animation:rise .9s var(--ease) both;animation-delay:var(--d,0s)}
@@ -197,10 +201,10 @@ h1:focus,h2:focus{outline:none}
 .w3 .head{gap:8px}
 #cap{min-height:1.6em;font-weight:600;color:var(--ink);opacity:0;transform:translateY(8px);transition:.5s var(--ease)}
 #cap.in{opacity:1;transform:none}
-.stg3{position:relative;width:100%;margin:0 auto}
+.stg3{position:relative;width:100%;margin:0 auto;padding:10px;border-radius:32px;background:rgba(250,248,241,.75);box-shadow:var(--sh),inset 0 0 0 1px rgba(255,255,255,.6)}
 .art3{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1/.8;box-shadow:var(--sh)}
 .art3 svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bubs{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:-34px;padding:0 10px;z-index:2}
+.bubs{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .bb{display:none;align-items:center;gap:12px;padding:11px 14px 11px 11px;border-radius:18px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 16px 34px -18px rgba(48,70,52,.45);font-weight:600;font-size:15px;line-height:1.3}
 .bb.in{display:flex;animation:pop .6s var(--ease) both}
 .bb small{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-bottom:2px}
@@ -209,11 +213,9 @@ h1:focus,h2:focus{outline:none}
 .bb.old{display:none}
 .rp{align-self:center}
 .btn.sm{min-height:44px;padding:0 18px;font-size:15px}
-@media(min-width:768px){
- .stg3{width:min(100%,calc((100dvh - 300px) * 1.54))}
- .art3{aspect-ratio:400/260}
- .bubs{position:absolute;inset:0;margin:0;padding:0;display:block}
- .bb{position:absolute;left:var(--x);top:var(--y);width:min(250px,31%)}
+@media(min-width:900px){
+ .stg3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;width:min(100%,1040px)}
+ .bubs{margin:0}
  .bb.old{display:flex}
 }
 </style>
@@ -776,7 +778,8 @@ const SHOP = {
 /* shop picture with the business name painted on its signboard (blank on the category cards and until a name is typed). b = sign box in % of the picture (x, y, w, h); t/m/e = plate colours; f = letter colour */
 /* long names wrap onto two lines; the size is in cqw (1% of the picture's width) */
 const signFs = (n, w, h) => { const two = n.length > 16, per = two ? Math.ceil(n.length / 2) + 1 : n.length; return Math.min(h * (two ? .36 : .5), w / (Math.max(per, 5) * .56)).toFixed(2); };
-const shopArt = (p, opt) => { const v = opt.night ? 'night' : 'day', s = SHOP[p.shop][v], [x, y, w, h] = s.b, n = opt.blank ? '' : S.name.trim();
+const dark = () => document.documentElement.dataset.theme === 'dark';
+const shopArt = (p, opt) => { const v = opt.night || dark() ? 'night' : 'day', s = SHOP[p.shop][v], [x, y, w, h] = s.b, n = opt.blank ? '' : S.name.trim();
   const sign = `<span class="sg" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background:linear-gradient(${s.t},${s.m} 50%,${s.e});color:${s.f}"><b class="sg-t" data-w="${w}" data-h="${h}" style="font-size:${signFs(n, w, h)}cqw">${esc(n)}</b></span>`;
   return `<div class="shop ${v}" role="img" aria-label="${esc(n ? n + ', ' + p.name : p.name)}"><div class="shop-in"><img src="shops/${v}/${p.shop}.webp" alt="" decoding="async" draggable="false">${sign}</div></div>`; };
 const refreshSigns = root => { const n = S.name.trim(); root.querySelectorAll('.sg-t').forEach(b => { b.textContent = n; b.style.fontSize = signFs(n, +b.dataset.w, +b.dataset.h) + 'cqw'; }); if (root.querySelector('.shop')) root.querySelector('.shop').setAttribute('aria-label', n ? n + ', ' + ind().name : ind().name); };
@@ -850,6 +853,14 @@ $('#next').addEventListener('click', next);
 $('#back').addEventListener('click', () => go(S.scene - 1));
 $('#skip').addEventListener('click', () => go(S.scene === 0 ? 1 : N - 1));
 $('#startBtn').addEventListener('click', () => go(1));
+function syncTheme() { const d = dark(); $('#theme').setAttribute('aria-pressed', d); $('#theme').setAttribute('aria-label', d ? 'Dark theme on' : 'Dark theme off'); }
+$('#theme').addEventListener('click', () => {
+  document.documentElement.dataset.theme = dark() ? 'light' : 'dark';
+  try { localStorage.setItem('aiqr-theme', document.documentElement.dataset.theme); } catch (e) {}
+  syncTheme(); stopParts(); renderArch(); renderCats(); pvFor = null;
+  if (S.scene >= 2) go(S.scene, {focus:false}); else if (S.scene === 0) startParts();
+});
+syncTheme();
 
 /* scenes change only with the Back / Next buttons, progress bar and arrow keys (no wheel or swipe paging) */
 addEventListener('keydown', e => {
@@ -862,8 +873,9 @@ addEventListener('keydown', e => {
 /* ---------- scene 1: welcome ---------- */
 /* the arch window slowly cross-fades through a few storefronts (static with reduced motion) */
 const ARCH = ['cafe', 'jewellery', 'salon', 'bakery', 'automobile'];
-$('#arch').innerHTML = ARCH.map((k, i) => `<img src="shops/day/${k}.webp" alt=""${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}" decoding="async">`).join('');
+const renderArch = () => { ak = 0; $('#arch').innerHTML = ARCH.map((k, i) => `<img src="shops/${dark() ? 'night' : 'day'}/${k}.webp" alt=""${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}" decoding="async">`).join(''); };
 let pr = 0, ak = 0;
+renderArch();
 function startParts() { if (RM || pr) return; pr = setInterval(() => { const im = $$('#arch img'); im[ak].classList.remove('on'); ak = (ak + 1) % im.length; im[ak].classList.add('on'); }, 3200); }
 function stopParts() { clearInterval(pr); pr = 0; }
 enter[0] = startParts;
@@ -1059,6 +1071,30 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 </script>
 <style>
 /* owner moods */
+
+/* ---------- theme switch + dark theme (Sage & Oat at night) ---------- */
+#theme{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--deep);background:rgba(111,138,110,.12);box-shadow:inset 0 0 0 1px rgba(111,138,110,.28);font-size:20px;transition:background .3s,color .3s}
+#theme:hover{background:rgba(111,138,110,.2)}
+#theme .moon,[data-theme=dark] #theme .sun{display:none}
+[data-theme=dark] #theme .moon{display:block}
+[data-theme=dark]{color-scheme:dark;--bg:#15130F;--bg2:#1B1915;--sky:#A7C4A3;--deep:#9DBB99;--ink:#F2EEE5;--mute:#B7BBAC;--line:#3A3F35;--oat:#2E2921;--warn:#F2A07B;--warnbg:rgba(242,160,123,.14);
+ --sage-grad:radial-gradient(120% 75% at 50% 0%,#2C3026 0%,#1B1C16 55%,#12110D 100%);--sh:0 24px 60px -24px rgba(0,0,0,.7),0 6px 16px -8px rgba(0,0,0,.5)}
+[data-theme=dark] #theme{color:#F3D98B;background:rgba(243,217,139,.12);box-shadow:inset 0 0 0 1px rgba(243,217,139,.35),0 0 18px -4px rgba(243,217,139,.45)}
+[data-theme=dark] #top{background:linear-gradient(rgba(26,26,21,.94) 55%,rgba(26,26,21,0))}
+[data-theme=dark] #bot{background:linear-gradient(to top,rgba(18,17,13,.96) 62%,rgba(18,17,13,0))}
+[data-theme=dark] .btn.pri,[data-theme=dark] #startBtn{background:linear-gradient(135deg,#B5CFAF,#83A57F);color:#12160F;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 30px -10px rgba(157,187,153,.55)}
+[data-theme=dark] .btn.sec{background:rgba(167,196,163,.1);color:var(--sky);box-shadow:inset 0 0 0 1px rgba(167,196,163,.3)}
+[data-theme=dark] #bname,[data-theme=dark] .pv,[data-theme=dark] .bb,[data-theme=dark] .pv-chips span,[data-theme=dark] .hc i,[data-theme=dark] .chip,[data-theme=dark] .svl span,[data-theme=dark] .sh,[data-theme=dark] .ao,[data-theme=dark] .stg3{background:rgba(38,35,29,.92);color:var(--ink)}
+[data-theme=dark] #bname{border-color:var(--line)}
+[data-theme=dark] .pv-chips span,[data-theme=dark] .chip{color:var(--sky)}
+[data-theme=dark] .cat-art{box-shadow:0 0 0 1px rgba(243,217,139,.18),0 22px 40px -18px rgba(0,0,0,.8),0 0 40px -14px rgba(243,197,110,.35)}
+[data-theme=dark] .cat.sel .cat-art{border-color:#F3D98B;box-shadow:0 0 0 2px var(--oat),0 0 44px -10px rgba(243,197,110,.6)}
+[data-theme=dark] .arch{box-shadow:0 0 0 1px rgba(243,217,139,.2),0 30px 60px -24px rgba(0,0,0,.8),0 0 70px -16px rgba(243,197,110,.45)}
+[data-theme=dark] .w0 h1{color:#F6EFDF}
+[data-theme=dark] .arch{border-color:var(--oat);background:var(--oat)}
+.st-c,[data-theme=dark] .st-c .qr{color:#26332B}
+[data-theme=dark] .bl{background:rgba(255,255,255,.06);color:#C9C6BC}
+[data-theme=dark] .al{background:rgba(157,187,153,.14);color:var(--ink)}
 /* shop pictures (industries with a shop photo) */
 .shop{position:absolute;inset:0;overflow:hidden;container-type:size;background:#EFE9E1}
 .shop.night{background:#1E1813}
@@ -1068,7 +1104,7 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 .sg-t{font-family:Georgia,'Times New Roman',serif;font-weight:700;line-height:1.08;text-align:center;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:.01em;text-shadow:0 .2cqw .4cqw rgba(0,0,0,.28)}
 .art3.has-shop{aspect-ratio:5/4}
 .pg-hero .shop,.web-hero .shop{--oy:0}
-@media(min-width:768px){.art3.has-shop{aspect-ratio:5/4}.stg3:has(.has-shop){width:min(100%,calc((100dvh - 300px) * 1.25))}}
+
 .art .bl,.art .br{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease)}
 .art .m-sad,.art .sweat{opacity:0;transition:opacity .4s}
 .art .m-ok{transition:opacity .4s}
