@@ -72,6 +72,7 @@ h1:focus,h2:focus{outline:none}
 #prog button.on::before{background:var(--deep)}
 #prog button:disabled{cursor:default}
 #saveBtn br.mb{display:none}
+#saveBtn[hidden]{display:none!important}
 @media(max-width:430px){#saveBtn br.mb{display:inline}}
 #saveBtn{flex:0 1 auto;margin:0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:4px 16px;border-radius:999px;font-weight:700;font-size:14.5px;line-height:1.15;text-align:center;color:var(--deep);background:rgba(0,170,110,.12);box-shadow:inset 0 0 0 1px rgba(0,170,110,.28)}
 #saveBtn.ok{background:var(--pri);color:var(--on-pri)}
@@ -99,7 +100,7 @@ h1:focus,h2:focus{outline:none}
 <header id="top">
   <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">AIQR</div>
   <nav id="prog" aria-label="Onboarding progress"></nav>
-  <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
+  <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Switch to dark theme"><span class="tg-i tg-sun"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><span class="tg-i tg-moon"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="tg-k"></span></button>
   <button id="skip" type="button">Skip</button>
 </header>
 
@@ -145,7 +146,7 @@ h1:focus,h2:focus{outline:none}
 <!-- SCENE 02 · CHOOSE BUSINESS -->
 <style>
 
-.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
+.cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px;width:min(100%,320px);margin:0 auto}
 .cat{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;background:transparent;border-radius:0;overflow:visible;box-shadow:none;transition:transform .35s var(--ease),box-shadow .35s}
 .cat-art{position:relative;display:block;width:100%;aspect-ratio:270/340;overflow:hidden;border-radius:999px 999px 22px 22px;border:5px solid var(--oat);background:var(--oat);box-shadow:0 22px 36px -22px rgba(10,40,30,.55);transition:box-shadow .35s,border-color .35s}
 .cat-art .shop{--oy:.12}
@@ -159,8 +160,8 @@ h1:focus,h2:focus{outline:none}
 .cat.sel .cat-art{border-color:var(--deep);box-shadow:0 0 0 2px var(--oat),0 22px 36px -20px rgba(10,40,30,.7)}
 .cat.sel .cat-ck{transform:scale(1)}
 #s1.on .cat{animation:rise .7s var(--ease) both;animation-delay:var(--d)}
-@media(min-width:640px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
-@media(min-width:1000px){.cats{grid-template-columns:repeat(4,minmax(0,1fr))}.cat-n{font-size:16px}}
+@media(min-width:640px){.cats{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;width:min(100%,560px)}}
+@media(min-width:1000px){.cats{grid-template-columns:repeat(5,minmax(0,1fr));width:min(100%,900px)}.cat-n{font-size:15px}}
 </style>
 <section class="scene" id="s1" aria-labelledby="h1">
   <div class="wrap">
@@ -295,8 +296,10 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .hub-lines line{opacity:.45;transition:opacity .3s}
 .hub-lines line.lit{opacity:1;stroke:var(--deep)}
 .hub .stand{--s:1.3cqw;position:absolute;left:50%;top:50%;margin:-16em 0 0 -11em}
-.hc{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:5px;font-size:12.5px;font-weight:600;color:var(--ink);min-width:56px}
-.hc i{width:clamp(44px,11cqw,54px);aspect-ratio:1;border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--deep);font-size:21px;font-style:normal;box-shadow:inset 0 0 0 1px rgba(0,170,110,.2),0 10px 22px -12px rgba(10,40,30,.45);transition:transform .3s var(--ease),background .3s,color .3s}
+.hc{--sz:clamp(44px,11cqw,54px);position:absolute;width:var(--sz);height:var(--sz);margin:calc(var(--sz) / -2) 0 0 calc(var(--sz) / -2);font-size:12.5px;font-weight:600;color:var(--ink)}
+.hc>span{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);white-space:nowrap;pointer-events:none}
+.hub-ring{fill:none;stroke:var(--sky);stroke-width:1;opacity:.35;vector-effect:non-scaling-stroke;stroke-dasharray:3 5}
+.hc i{width:100%;aspect-ratio:1;border-radius:16px;display:grid;place-items:center;background:#fff;color:var(--deep);font-size:21px;font-style:normal;box-shadow:inset 0 0 0 1px rgba(0,170,110,.2),0 10px 22px -12px rgba(10,40,30,.45);transition:transform .3s var(--ease),background .3s,color .3s}
 .hc:hover i{transform:translateY(-2px)}
 .hc.lit i{background:var(--deep);color:var(--on-deep)}
 #s4.on .hc{animation:pop .6s var(--ease) both;animation-delay:var(--d)}
@@ -305,7 +308,14 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .phone::before{content:"";position:absolute;top:20px;left:50%;width:30%;height:24px;margin-left:-15%;border-radius:20px;background:#0E1726;z-index:3}
 .screen{--on-deep:#fff;--bg:#FBF6E2;--bg2:#F7EECA;--sky:#00D68A;--deep:#00805A;--ink:#10231C;--mute:#4E5E56;--line:#E9DFB8;--oat:#FFFCF0;color-scheme:light;color:#10231C;position:relative;height:100%;border-radius:37px;background:#fff;overflow-y:auto;overflow-x:hidden;scrollbar-width:none}
 .screen::-webkit-scrollbar{display:none}
-.demo{font-size:13px;color:var(--mute)}
+.demo{font-size:14px;font-weight:600;color:var(--mute)}
+.phw{position:relative}
+#demoReplay{position:absolute;top:-10px;right:calc(50% - min(150px,42vw) - 14px);z-index:7;min-height:40px;padding:0 14px;font-size:13px;background:var(--oat)}
+#demoReplay[hidden]{display:none}
+.tapf{position:absolute;z-index:6;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:rgba(0,253,161,.35);box-shadow:0 0 0 2px rgba(255,255,255,.9),0 6px 18px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:left .55s var(--ease),top .55s var(--ease),opacity .25s}
+.tapf.on{opacity:1}
+.tapf.hit{animation:tapHit .45s ease-out}
+@keyframes tapHit{0%{transform:scale(1)}40%{transform:scale(.7)}100%{transform:scale(1.15)}}
 @media(min-width:960px){.w5g{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px}}
 </style>
 <style>
@@ -435,7 +445,7 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
       </div>
       <div class="phw">
         <div class="phone"><div class="screen" id="screen" aria-live="polite"></div></div>
-        <p class="demo">Interactive demo with sample content</p>
+        <p class="demo" id="demoCap">What your customer sees on their phone</p><button type="button" class="btn sec" id="demoReplay" hidden><svg class="ic" aria-hidden="true"><use href="#i-replay"/></svg>Replay customer demo</button>
       </div>
     </div>
   </div>
@@ -707,7 +717,8 @@ const EXTRA = {
   jewellery:['New Collection','star','Bridal sets','Daily wear','Temple gold','Diamond rings'],
   restaurant:['Menu','book','Starters','Main course','Biryani','Desserts'],
   cafe:['Menu','book','Coffee','Cold brew','Sandwiches','Desserts'],
-  bakery:['Cake Menu','book','Birthday cakes','Pastries','Cookies','Breads'],
+  bakery:['Cakes & Sweets Menu','book','Birthday cakes','Pastries','Mithai','Gift boxes'],
+  carwash:['Wash Packages','book','Foam wash','Interior cleaning','Ceramic coating','Monthly plan'],
   fashion:['New Collection','star','Kurtas','Sarees','Western wear','Festive'],
   healthcare:['Doctors & Timings','clock','General physician','Paediatrics','Dental','Lab tests'],
   pharmacy:['Order Medicines','chat','Send prescription','Refill reminder','Wellness','Baby care'],
@@ -764,20 +775,6 @@ const rows = (n, f) => Array.from({length:n}, (_, i) => f(i)).join('');
    Add an industry by adding one object here: palette, owner look, problems (icon, text, the service that solves it),
    story lines and a draw() function for its environment. Nothing else in the app needs to change. */
 const IND = [
-{ id:'salon', shop:'salon', name:'Salon & Beauty', sample:'Royal Hair Studio', book:'Book Appointment',
-  c:{wall:'#F6EFF3',wall2:'#EADDE5',floor:'#DCCBD5',accent:'#C98BA8',accent2:'#A9688A'},
-  o:{skin:'#E8B896',hair:'#2B2230',top:'#2B3445',apron:'#C98BA8'},
-  problems:[
-    {i:'cal',t:'Appointments are getting mixed up',s:'booking',c:'Mixed-up bookings',d:'Two clients, one chair, same 4 pm slot. Someone leaves unhappy.'},
-    {i:'clock',t:'Clients keep arriving late',s:'whatsapp',c:'Late arrivals',d:'One late client pushes back the whole afternoon.'},
-    {i:'star',t:'They visit, but rarely leave reviews',s:'reviews',c:'Few Google reviews',d:'They love the new look, take a selfie, and never post a review.'},
-    {i:'insta',t:'Instagram barely gets seen',s:'instagram',c:'Low Instagram reach',d:'Great before-and-after photos, seen by almost no one nearby.'},
-    {i:'repeat',t:'Hard to bring clients back',s:'call',c:'No repeat clients',d:'A client comes once for a festive look, then you never hear back.'},
-    {i:'globe',t:'No professional website yet',s:'website',c:'No website',d:'People search your name and find nothing official.'},
-    {i:'search',t:'"What are your timings and address?"',s:'maps',c:'Same questions daily',d:'Timings, address, prices: answered again on every call.'}],
-  lines:['Appointments are becoming difficult to manage.','Customers visit, but rarely leave reviews.','My business needs better online visibility.'],
-  draw:p=>{const ch=x=>`<rect x="${x}" y="50" width="74" height="104" rx="37" fill="#fff"/><rect x="${x+6}" y="56" width="62" height="92" rx="31" fill="#F7EECA"/><path d="M${x+16} 76l18-9M${x+16} 90l30-15" stroke="#fff" stroke-width="5" opacity=".75" stroke-linecap="round"/><rect x="${x+10}" y="128" width="54" height="38" rx="12" fill="${p.c.accent}"/><rect x="${x+5}" y="158" width="64" height="14" rx="7" fill="${p.c.accent2}"/><rect x="${x+34}" y="172" width="6" height="18" fill="#A9B4C2"/><ellipse cx="${x+37}" cy="192" rx="22" ry="4" fill="#A9B4C2"/>`;
-    return ch(34)+ch(292)+`<rect x="150" y="70" width="100" height="5" rx="2" fill="#fff"/>`+rows(5,i=>`<rect x="${158+i*18}" y="${52-i%2*6}" width="11" height="${18+i%2*6}" rx="3" fill="${i%2?p.c.accent:'#fff'}"/>`)+plant(130,192,.8)+plant(272,192,.8);}},
 { id:'jewellery', shop:'jewellery', name:'Jewellery', sample:'Aurum Fine Jewels', book:'Book a Visit',
   c:{wall:'#FBF6EE',wall2:'#F0E4D0',floor:'#E4D3B8',accent:'#C9A24A',accent2:'#E9D49A'},
   o:{skin:'#C98E6A',hair:'#1F1A17',top:'#3B2F2A'},
@@ -792,6 +789,29 @@ const IND = [
   draw:p=>{const cs=x=>`<rect x="${x}" y="138" width="120" height="54" rx="4" fill="#fff" stroke="#E8DCC6"/><rect x="${x+4}" y="112" width="112" height="30" rx="3" fill="#EAF4FB" opacity=".85" stroke="#fff"/>`+rows(4,i=>`<circle cx="${x+18+i*28}" cy="130" r="5" fill="none" stroke="${p.c.accent}" stroke-width="2"/><circle cx="${x+18+i*28}" cy="124" r="2" fill="${p.c.accent2}"/>`);
     const bust=x=>`<path d="M${x-15} 110q15-32 30 0z" fill="#3B3F4A"/><rect x="${x-3}" y="86" width="6" height="10" fill="#3B3F4A"/><ellipse cx="${x}" cy="82" rx="7" ry="8" fill="#3B3F4A"/><path d="M${x-9} 92q9 13 18 0" stroke="${p.c.accent}" stroke-width="2" fill="none"/><circle cx="${x}" cy="99" r="2.6" fill="${p.c.accent2}"/>`;
     return `<rect width="400" height="30" fill="${p.c.accent}" opacity=".14"/>`+[60,140,260,340].map(x=>lamp(x,12,p.c.accent)).join('')+bust(78)+bust(322)+cs(18)+cs(262)+spark(82,122,.8)+spark(300,118,.9)+spark(356,126,.7);}},
+{ id:'salon', shop:'salon', name:'Salon & Beauty', sample:'Royal Hair Studio', book:'Book Appointment',
+  c:{wall:'#F6EFF3',wall2:'#EADDE5',floor:'#DCCBD5',accent:'#C98BA8',accent2:'#A9688A'},
+  o:{skin:'#E8B896',hair:'#2B2230',top:'#2B3445',apron:'#C98BA8'},
+  problems:[
+    {i:'cal',t:'Appointments are getting mixed up',s:'booking',c:'Mixed-up bookings',d:'Two clients, one chair, same 4 pm slot. Someone leaves unhappy.'},
+    {i:'clock',t:'Clients keep arriving late',s:'whatsapp',c:'Late arrivals',d:'One late client pushes back the whole afternoon.'},
+    {i:'star',t:'They visit, but rarely leave reviews',s:'reviews',c:'Few Google reviews',d:'They love the new look, take a selfie, and never post a review.'},
+    {i:'insta',t:'Instagram barely gets seen',s:'instagram',c:'Low Instagram reach',d:'Great before-and-after photos, seen by almost no one nearby.'},
+    {i:'repeat',t:'Hard to bring clients back',s:'call',c:'No repeat clients',d:'A client comes once for a festive look, then you never hear back.'},
+    {i:'globe',t:'No professional website yet',s:'website',c:'No website',d:'People search your name and find nothing official.'},
+    {i:'search',t:'"What are your timings and address?"',s:'maps',c:'Same questions daily',d:'Timings, address, prices: answered again on every call.'}],
+  lines:['Appointments are becoming difficult to manage.','Customers visit, but rarely leave reviews.','My business needs better online visibility.'],
+  draw:p=>{const ch=x=>`<rect x="${x}" y="50" width="74" height="104" rx="37" fill="#fff"/><rect x="${x+6}" y="56" width="62" height="92" rx="31" fill="#F7EECA"/><path d="M${x+16} 76l18-9M${x+16} 90l30-15" stroke="#fff" stroke-width="5" opacity=".75" stroke-linecap="round"/><rect x="${x+10}" y="128" width="54" height="38" rx="12" fill="${p.c.accent}"/><rect x="${x+5}" y="158" width="64" height="14" rx="7" fill="${p.c.accent2}"/><rect x="${x+34}" y="172" width="6" height="18" fill="#A9B4C2"/><ellipse cx="${x+37}" cy="192" rx="22" ry="4" fill="#A9B4C2"/>`;
+    return ch(34)+ch(292)+`<rect x="150" y="70" width="100" height="5" rx="2" fill="#fff"/>`+rows(5,i=>`<rect x="${158+i*18}" y="${52-i%2*6}" width="11" height="${18+i%2*6}" rx="3" fill="${i%2?p.c.accent:'#fff'}"/>`)+plant(130,192,.8)+plant(272,192,.8);}},
+{ id:'cafe', shop:'cafe', name:'Cafe', sample:'Brew & Co', book:'Reserve a Table',
+  problems:[
+    {i:'star',t:'Guests love it, but rarely leave reviews',s:'reviews',c:'Few Google reviews',d:'Regulars love the coffee, but the rating still shows 12 reviews.'},
+    {i:'insta',t:'Reel crowds visit once, then vanish',s:'instagram',c:'One-time visitors',d:'A reel brings a crowd on Sunday. By Wednesday, nobody returns.'},
+    {i:'repeat',t:'Delivery apps keep my customers\u2019 numbers',s:'whatsapp',c:'Lost customer numbers',d:'Delivery apps keep the customers. You keep the commission bill.'},
+    {i:'cal',t:'Weekend tables fill up with no plan',s:'booking',c:'Unplanned weekend rush',d:'Saturday: a queue at the door. Tuesday: echoing tables.'},
+    {i:'search',t:'"Where exactly is your cafe?"',s:'maps',c:'Hard to find the cafe',d:'First-time guests walk past the entrance twice.'},
+    {i:'globe',t:'No menu online to share',s:'website',c:'No online menu',d:'People ask what you serve before deciding to drop by.'}],
+  lines:['Guests loved us, but never left reviews.','Reel crowds came once, then vanished.','Delivery apps kept my customers\u2019 numbers.']},
 { id:'restaurant', shop:'restaurant', name:'Restaurant', sample:'The Olive Table', book:'Reserve a Table',
   c:{wall:'#FFF6EE',wall2:'#F4E2D2',floor:'#D7B596',floor2:'#C9A280',accent:'#D9653B',accent2:'#2F6B4F'},
   o:{skin:'#D9A27E',hair:'#3A2A22',top:'#FFFFFF',apron:'#2F6B4F'},
@@ -804,16 +824,7 @@ const IND = [
   lines:['Every table asks for the menu.','Happy diners leave without a review.','Bookings and enquiries come from everywhere.'],
   draw:p=>{const tb=x=>`<rect x="${x-30}" y="150" width="60" height="6" rx="3" fill="#8A5A3B"/><rect x="${x-3}" y="156" width="6" height="34" fill="#8A5A3B"/><ellipse cx="${x}" cy="192" rx="16" ry="3" fill="#8A5A3B" opacity=".6"/><rect x="${x-8}" y="138" width="4" height="12" rx="2" fill="${p.c.accent2}"/><circle cx="${x+10}" cy="146" r="4" fill="#fff"/><path d="M${x-46} 192v-40h14v16M${x+46} 192v-40h-14v16" stroke="${p.c.accent}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     return `<rect x="150" y="18" width="100" height="48" rx="6" fill="#2F3A33"/>`+[28,37,46,55].map((y,i)=>`<rect x="162" y="${y}" width="${[64,44,72,40][i]}" height="3" rx="1.5" fill="#fff" opacity=".75"/>`).join('')+[70,330].map(x=>lamp(x,40,p.c.accent)).join('')+tb(70)+tb(330)+plant(140,192,.75)+plant(262,192,.75);}},
-{ id:'cafe', shop:'cafe', name:'Cafe', sample:'Brew & Co', book:'Reserve a Table',
-  problems:[
-    {i:'star',t:'Guests love it, but rarely leave reviews',s:'reviews',c:'Few Google reviews',d:'Regulars love the coffee, but the rating still shows 12 reviews.'},
-    {i:'insta',t:'Reel crowds visit once, then vanish',s:'instagram',c:'One-time visitors',d:'A reel brings a crowd on Sunday. By Wednesday, nobody returns.'},
-    {i:'repeat',t:'Delivery apps keep my customers\u2019 numbers',s:'whatsapp',c:'Lost customer numbers',d:'Delivery apps keep the customers. You keep the commission bill.'},
-    {i:'cal',t:'Weekend tables fill up with no plan',s:'booking',c:'Unplanned weekend rush',d:'Saturday: a queue at the door. Tuesday: echoing tables.'},
-    {i:'search',t:'"Where exactly is your cafe?"',s:'maps',c:'Hard to find the cafe',d:'First-time guests walk past the entrance twice.'},
-    {i:'globe',t:'No menu online to share',s:'website',c:'No online menu',d:'People ask what you serve before deciding to drop by.'}],
-  lines:['Guests loved us, but never left reviews.','Reel crowds came once, then vanished.','Delivery apps kept my customers\u2019 numbers.']},
-{ id:'bakery', shop:'bakery', name:'Bakery & Cakes', sample:'Meetha Bakery', book:'Pre-order a Cake',
+{ id:'bakery', shop:'bakery', name:'Bakery & Sweets', sample:'Meetha Bakery', book:'Pre-order a Cake',
   problems:[
     {i:'chat',t:'Ten messages to settle one cake order',s:'whatsapp',c:'Long order chats',d:'Flavour, weight, eggless, message on top: ten messages for one cake.'},
     {i:'clock',t:'Late-night enquiries go unanswered',s:'booking',c:'Late-night enquiries',d:'A birthday order asked at 11 pm goes to whoever replies first.'},
@@ -854,17 +865,6 @@ const IND = [
     {i:'star',t:'Trust takes years, and reviews are few',s:'reviews',c:'Few reviews',d:'Years of trust, but only a few reviews online.'},
     {i:'unlink',t:'No single place for all my details',s:'links',c:'Scattered details',d:'Timings, number and location are never in one place.'}],
   lines:['My regulars are drifting to online apps.','The phone rings all day for stock checks.','New families nearby don\u2019t know my shop.']},
-{ id:'hotel', name:'Hotel & Hospitality', sample:'Seabreeze Residency', book:'Enquire for a Stay',
-  c:{wall:'#F8F4EE',wall2:'#ECE3D5',floor:'#C9B79C',floor2:'#B8A385',accent:'#1F4E79',accent2:'#C9A24A'},
-  o:{skin:'#C98E6A',hair:'#1F1A17',top:'#1F4E79'},
-  problems:[
-    {i:'globe',t:'"What\u2019s the Wi-Fi? Breakfast timings?"',s:'website',c:'Same guest questions',d:'Wi-Fi, breakfast, checkout: asked at the desk all day.'},
-    {i:'chat',t:'Booking enquiries on too many channels',s:'whatsapp',c:'Bookings everywhere',d:'Enquiries arrive by call, chat and email, and some slip through.'},
-    {i:'star',t:'Happy guests leave without reviewing',s:'reviews',c:'Few reviews',d:'Guests check out smiling and never write a word.'},
-    {i:'pin',t:'Guests can\u2019t find the entrance',s:'maps',c:'Hard to find',d:'Taxis stop at the wrong gate.'},
-    {i:'insta',t:'Low social presence',s:'instagram',c:'Low social presence',d:'Travellers book the property they saw online first.'}],
-  lines:['Guests ask the same questions every day.','Enquiries arrive on every channel.','Great stays rarely turn into reviews.'],
-  draw:p=>`<rect x="34" y="40" width="100" height="58" rx="6" fill="#fff"/>`+rows(8,i=>`<circle cx="${50+(i%4)*22}" cy="${56+Math.floor(i/4)*22}" r="2.4" fill="#9AA5B4"/><rect x="${48+(i%4)*22}" y="${59+Math.floor(i/4)*22}" width="4" height="9" rx="1" fill="${p.c.accent2}"/>`)+`<rect x="18" y="126" width="146" height="66" rx="6" fill="${p.c.accent}"/><rect x="14" y="120" width="154" height="10" rx="4" fill="#F3EDE2"/><path d="M122 120a10 10 0 0 1 20 0z" fill="${p.c.accent2}"/><circle cx="132" cy="108" r="2" fill="${p.c.accent2}"/><path d="M252 112v-62a24 24 0 0 1 48 0v62z" fill="#F7EECA" stroke="#fff" stroke-width="4"/><rect x="306" y="138" width="40" height="52" rx="6" fill="${p.c.accent2}"/><path d="M318 138v-12h16v12" stroke="#7A5A2B" stroke-width="3" fill="none"/><rect x="350" y="152" width="30" height="38" rx="5" fill="${p.c.accent}"/>`+plant(240,192,.8)},
 { id:'realestate', shop:'realestate', name:'Real Estate', sample:'Skyline Realty', book:'Book a Site Visit',
   c:{wall:'#F4F7FA',wall2:'#E5ECF3',floor:'#D4DDE7',accent:'#2E6FB0',accent2:'#F2B544'},
   o:{skin:'#E1AC86',hair:'#2E2A28',top:'#2B3445'},
@@ -885,28 +885,16 @@ const IND = [
     {i:'pin',t:'"How do I reach the showroom?"',s:'maps',c:'Hard to find the showroom',d:'Families call from the highway asking for the turn.'},
     {i:'globe',t:'Buyers can\u2019t find our official website',s:'website',c:'Hidden website',d:'Buyers can not tell your official page from the others.'}],
   lines:['Walk-ins left, and I never got their number.','Buyers research online before they visit.','Test drives are still booked on paper.']},
-{ id:'gym', shop:'gym', name:'Fitness & Gym', sample:'Iron Pulse Fitness', book:'Book a Trial Session',
-  c:{wall:'#F1F4F8',wall2:'#E1E7EF',floor:'#5A6578',floor2:'#4A5466',accent:'#F26B3A',accent2:'#00D68A'},
-  o:{skin:'#B97E5C',hair:'#1A1A1A',top:'#F26B3A'},
+{ id:'carwash', shop:'carwash', name:'Car Wash & Detailing', sample:'Sparkle Car Wash', book:'Book a Wash Slot',
   problems:[
-    {i:'cal',t:'Trial sessions booked over calls',s:'booking',c:'Trials by phone',d:'Trial sessions booked on calls, then forgotten.'},
-    {i:'repeat',t:'Members quietly drift away',s:'whatsapp',c:'Members drift away',d:'Members stop coming quietly, and nobody notices.'},
-    {i:'star',t:'Hardly any Google reviews',s:'reviews',c:'Few Google reviews',d:'Real results, but almost no reviews to prove it.'},
-    {i:'clock',t:'"What\u2019s the class schedule?"',s:'website',c:'Schedule questions',d:'Class timings asked again in every chat.'},
-    {i:'insta',t:'Transformations never reach Instagram',s:'instagram',c:'Wins never shared',d:'Member transformations never reach Instagram.'}],
-  lines:['Trial bookings eat up my day.','Members stop coming and I never know why.','My gym needs to be seen online.'],
-  draw:p=>`<rect y="118" width="400" height="10" fill="${p.c.accent}" opacity=".85"/><rect x="160" y="24" width="80" height="88" rx="4" fill="#F7EECA" opacity=".8"/><rect x="22" y="150" width="124" height="6" rx="3" fill="#9AA5B4"/><rect x="28" y="156" width="5" height="36" fill="#9AA5B4"/><rect x="136" y="156" width="5" height="36" fill="#9AA5B4"/>`+[38,64,90,116].map(x=>`<rect x="${x}" y="139" width="6" height="12" rx="2" fill="#2B3445"/><rect x="${x+6}" y="143" width="10" height="4" fill="#9AA5B4"/><rect x="${x+16}" y="139" width="6" height="12" rx="2" fill="#2B3445"/>`).join('')+`<path d="M262 186l92-10" stroke="#2B3445" stroke-width="10" stroke-linecap="round"/><path d="M346 176l14-70" stroke="#2B3445" stroke-width="5" stroke-linecap="round"/><rect x="348" y="94" width="28" height="15" rx="3" fill="#2B3445"/><rect x="352" y="97" width="20" height="9" rx="2" fill="${p.c.accent2}"/><circle cx="244" cy="182" r="9" fill="${p.c.accent}"/><path d="M238 174a6 6 0 0 1 12 0" stroke="${p.c.accent}" stroke-width="3" fill="none"/>`},
-{ id:'education', shop:'education', name:'Education', sample:'BrightPath Academy', book:'Book a Demo Class',
-  c:{wall:'#F6F8F1',wall2:'#E8EDDD',floor:'#D8CBB4',accent:'#2E7D4F',accent2:'#F2B544'},
-  o:{skin:'#E1AC86',hair:'#5A4030',top:'#2E7D4F',long:1},
-  problems:[
-    {i:'msgq',t:'Parents asking for course details',s:'website',c:'Course enquiries',d:'Parents ask for fees and batches one call at a time.'},
-    {i:'cal',t:'Demo classes scheduled by hand',s:'booking',c:'Manual demo classes',d:'Demo classes arranged by hand and easily missed.'},
-    {i:'chat',t:'Enquiries spread over many numbers',s:'whatsapp',c:'Scattered enquiries',d:'Leads spread over many numbers and chats.'},
-    {i:'star',t:'Few reviews from parents',s:'reviews',c:'Few parent reviews',d:'Results speak, but the review page stays quiet.'},
-    {i:'pin',t:'"Where is the campus?"',s:'maps',c:'Hard to find the campus',d:'Parents call for directions on the first day.'}],
-  lines:['Every parent asks the same questions.','Demo classes are hard to schedule.','Reputation lives online, and mine is quiet.'],
-  draw:p=>`<rect x="30" y="30" width="150" height="82" rx="4" fill="#fff" stroke="#C9D3DF" stroke-width="3"/><path d="M48 54q10-10 20 0t20 0M48 74h54M48 92h76M136 50l20 20M156 50l-20 20" stroke="${p.c.accent}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="290" y="36" width="92" height="156" rx="4" fill="#C8A77E"/>`+[76,116,156].map(y=>`<rect x="296" y="${y}" width="80" height="4" fill="#A88458"/>`+rows(6,i=>`<rect x="${300+i*12}" y="${y-[30,24,32,26,28,22][i]}" width="9" height="${[30,24,32,26,28,22][i]}" rx="1.5" fill="${['#2E7D4F','#F2B544','#fff','#E5484D','#00805A','#9AA5B4'][(i+y)%6]}"/>`)).join('')+`<rect x="48" y="150" width="96" height="6" rx="3" fill="#A88458"/><rect x="54" y="156" width="5" height="36" fill="#A88458"/><rect x="134" y="156" width="5" height="36" fill="#A88458"/><circle cx="124" cy="143" r="6" fill="#E5484D"/>`+plant(250,192,.8)},
+    {i:'clock',t:'Cars pile up every weekend',s:'booking',c:'Weekend queues',d:'Sunday morning, six cars waiting, and customers drive off to the next wash.'},
+    {i:'phone',t:'"Is my car ready yet?"',s:'whatsapp',c:'"Is my car ready?"',d:'Customers call again and again to check if their car is done.'},
+    {i:'star',t:'Spotless cars, but no reviews',s:'reviews',c:'Few Google reviews',d:'The car shines like new, and the customer drives away without a review.'},
+    {i:'book',t:'"What does a foam wash cost?"',s:'website',c:'Price questions',d:'Foam wash, interior, coating: the rate of each is asked one by one.'},
+    {i:'pin',t:'"Where exactly is your wash centre?"',s:'maps',c:'Hard to find',d:'New customers miss the turn and call from the main road.'},
+    {i:'repeat',t:'Regulars forget to come back',s:'whatsapp',c:'No repeat visits',d:'A monthly wash customer slowly becomes a twice-a-year customer.'},
+    {i:'insta',t:'Before-and-after videos go unseen',s:'instagram',c:'Low Instagram reach',d:'Muddy-to-mirror videos that no one nearby ever sees.'}],
+  lines:['Weekend queues send customers away.','Customers keep calling to ask if the car is ready.','Happy customers rarely leave reviews.']},
 { id:'retail', shop:'kirana', name:'Grocery & Kirana', sample:'Daily Fresh Mart', book:'Book a Pickup Slot',
   c:{wall:'#F4F3EC',wall2:'#E9EFF6',floor:'#DBE2EB',accent:'#E0533D',accent2:'#2F8F6B'},
   o:{skin:'#D9A27E',hair:'#2B2230',top:'#2F8F6B',apron:'#E0533D'},
@@ -918,52 +906,29 @@ const IND = [
     {i:'trend',t:'Offers don\u2019t reach anyone',s:'instagram',c:'Offers go unseen',d:'Weekly offers that only reach people already inside.'}],
   lines:['The same questions, every single day.','Loyal customers, but no reviews.','My offers deserve a bigger audience.'],
   draw:p=>`<rect width="400" height="20" fill="${p.c.accent}"/>`+rows(10,i=>`<rect x="${i*40+20}" width="20" height="20" fill="#fff" opacity=".9"/>`)+`<rect x="18" y="38" width="132" height="154" rx="4" fill="#fff" stroke="#DCE3EC"/>`+[78,118,158].map((y,k)=>`<rect x="22" y="${y}" width="124" height="4" fill="#DCE3EC"/>`+rows(6,i=>k%2?`<circle cx="${34+i*20}" cy="${y-8}" r="7" fill="${['#F2B544','#E0533D','#2F8F6B'][(i+k)%3]}"/>`:`<rect x="${28+i*20}" y="${y-22}" width="13" height="22" rx="2" fill="${['#00805A','#E0533D','#F2B544','#2F8F6B'][(i+k)%4]}"/>`)).join('')+`<rect x="268" y="132" width="114" height="60" rx="6" fill="${p.c.accent2}"/><rect x="264" y="126" width="122" height="8" rx="4" fill="#fff"/><rect x="288" y="104" width="32" height="22" rx="3" fill="#2B3445"/><rect x="292" y="107" width="24" height="12" rx="2" fill="#9FD8CF"/><path d="M334 126l4-14h28l4 14z" fill="${p.c.accent}"/><path d="M342 112q10-14 20 0" stroke="${p.c.accent}" stroke-width="2.5" fill="none"/>`+plant(246,192,.8)},
-{ id:'electronics', shop:'electronics', name:'Electronics & Mobiles', sample:'Digital Planet', book:'Book a Demo',
+{ id:'education', shop:'education', name:'Education', sample:'BrightPath Academy', book:'Book a Demo Class',
+  c:{wall:'#F6F8F1',wall2:'#E8EDDD',floor:'#D8CBB4',accent:'#2E7D4F',accent2:'#F2B544'},
+  o:{skin:'#E1AC86',hair:'#5A4030',top:'#2E7D4F',long:1},
   problems:[
-    {i:'swap',t:'They try it here, then buy online',s:'whatsapp',c:'Showrooming',d:'They test it in your store, then order it online.'},
-    {i:'msgq',t:'Customers never hear about our offers',s:'instagram',c:'Offers go unseen',d:'Festive offers and EMI deals that nobody hears about.'},
-    {i:'phone',t:'"Is this model in stock?" calls',s:'call',c:'Stock calls',d:'Model availability asked again on every call.'},
-    {i:'cal',t:'Installation and repair requests get lost',s:'booking',c:'Lost service requests',d:'Installation and repair requests buried in your phone.'},
-    {i:'star',t:'Big chains look more trusted online',s:'reviews',c:'Chains look more trusted',d:'Shoppers trust the big chain’s ratings over yours.'},
-    {i:'pin',t:'Shoppers nearby walk past to the chain',s:'maps',c:'Hard to find',d:'Shoppers nearby walk past you to the chain store.'}],
-  lines:['They tried it here, then bought online.','Customers never knew our offers.','Repair calls got lost in my phone.']},
-{ id:'studio', shop:'studio', name:'Creative Studio', sample:'Pixel Craft Studio', book:'Book a Session',
+    {i:'msgq',t:'Parents asking for course details',s:'website',c:'Course enquiries',d:'Parents ask for fees and batches one call at a time.'},
+    {i:'cal',t:'Demo classes scheduled by hand',s:'booking',c:'Manual demo classes',d:'Demo classes arranged by hand and easily missed.'},
+    {i:'chat',t:'Enquiries spread over many numbers',s:'whatsapp',c:'Scattered enquiries',d:'Leads spread over many numbers and chats.'},
+    {i:'star',t:'Few reviews from parents',s:'reviews',c:'Few parent reviews',d:'Results speak, but the review page stays quiet.'},
+    {i:'pin',t:'"Where is the campus?"',s:'maps',c:'Hard to find the campus',d:'Parents call for directions on the first day.'}],
+  lines:['Every parent asks the same questions.','Demo classes are hard to schedule.','Reputation lives online, and mine is quiet.'],
+  draw:p=>`<rect x="30" y="30" width="150" height="82" rx="4" fill="#fff" stroke="#C9D3DF" stroke-width="3"/><path d="M48 54q10-10 20 0t20 0M48 74h54M48 92h76M136 50l20 20M156 50l-20 20" stroke="${p.c.accent}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="290" y="36" width="92" height="156" rx="4" fill="#C8A77E"/>`+[76,116,156].map(y=>`<rect x="296" y="${y}" width="80" height="4" fill="#A88458"/>`+rows(6,i=>`<rect x="${300+i*12}" y="${y-[30,24,32,26,28,22][i]}" width="9" height="${[30,24,32,26,28,22][i]}" rx="1.5" fill="${['#2E7D4F','#F2B544','#fff','#E5484D','#00805A','#9AA5B4'][(i+y)%6]}"/>`)).join('')+`<rect x="48" y="150" width="96" height="6" rx="3" fill="#A88458"/><rect x="54" y="156" width="5" height="36" fill="#A88458"/><rect x="134" y="156" width="5" height="36" fill="#A88458"/><circle cx="124" cy="143" r="6" fill="#E5484D"/>`+plant(250,192,.8)},
+{ id:'gym', shop:'gym', name:'Fitness & Gym', sample:'Iron Pulse Fitness', book:'Book a Trial Session',
+  c:{wall:'#F1F4F8',wall2:'#E1E7EF',floor:'#5A6578',floor2:'#4A5466',accent:'#F26B3A',accent2:'#00D68A'},
+  o:{skin:'#B97E5C',hair:'#1A1A1A',top:'#F26B3A'},
   problems:[
-    {i:'insta',t:'My best work is buried in my feed',s:'instagram',c:'Work buried in feed',d:'Your best projects scroll away under last week’s posts.'},
-    {i:'cal',t:'Shoot and session dates clash',s:'booking',c:'Session clashes',d:'Two clients book the same shoot day.'},
-    {i:'star',t:'Happy clients rarely leave reviews',s:'reviews',c:'Few Google reviews',d:'Clients love the work, but rarely leave a review.'},
-    {i:'globe',t:'No portfolio website to share',s:'website',c:'No portfolio site',d:'Clients ask for a link and you send ten screenshots.'},
-    {i:'chat',t:'Quotes and briefs get lost in chats',s:'whatsapp',c:'Briefs lost in chats',d:'Quotes and briefs scattered across conversations.'},
-    {i:'unlink',t:'My links are scattered everywhere',s:'links',c:'Scattered links',d:'Behance, Instagram and YouTube shared one at a time.'}],
-  lines:['My best work is buried in my feed.','Clients keep asking for a portfolio link.','Bookings live in scattered chats.']},
-{ id:'footwear', shop:'footwear', name:'Footwear', sample:'Step Up Footwear', book:'Book a Visit',
-  problems:[
-    {i:'phone',t:'"Do you have this in size 9?" calls',s:'call',c:'Size calls',d:'Every caller asks if their size is in stock.'},
-    {i:'insta',t:'New arrivals go unnoticed',s:'instagram',c:'New arrivals unseen',d:'Fresh styles arrive and nobody outside the store knows.'},
-    {i:'chat',t:'Sending photos of every design one by one',s:'whatsapp',c:'Photos one by one',d:'Each design sent as a separate photo on WhatsApp.'},
-    {i:'star',t:'Few reviews next to big brands',s:'reviews',c:'Few reviews',d:'Comfortable shoes, loyal buyers, and few reviews next to big brands.'},
-    {i:'pin',t:'"Where exactly is your shop?"',s:'maps',c:'Hard to find the shop',d:'Customers call from the market asking for your lane.'},
-    {i:'repeat',t:'Festive buyers never come back',s:'facebook',c:'No repeat customers',d:'Festive buyers come once, then never return.'}],
-  lines:['Every caller asks if their size is in stock.','New arrivals go unnoticed.','Festive buyers never come back.']},
-{ id:'hardware', shop:'hardware', name:'Hardware & Tools', sample:'Sharma Hardware', book:'Request a Quote',
-  problems:[
-    {i:'phone',t:'"Is this part in stock?" calls all day',s:'call',c:'Stock calls all day',d:'The phone rings for one part while the counter waits.'},
-    {i:'chat',t:'Contractors send long lists on WhatsApp',s:'whatsapp',c:'Long WhatsApp lists',d:'Contractors send forty-item lists as scattered messages.'},
-    {i:'cal',t:'Bulk orders and pickups get mixed up',s:'booking',c:'Mixed-up pickups',d:'Bulk orders and pickup times get confused.'},
-    {i:'pin',t:'New contractors can\u2019t find my shop',s:'maps',c:'Hard to find the shop',d:'New contractors buy from the shop they find on Maps.'},
-    {i:'star',t:'Online, I look like any other shop',s:'reviews',c:'Looks like any shop',d:'Online, nothing shows what makes your shop reliable.'},
-    {i:'globe',t:'No list of the brands we stock online',s:'website',c:'Brands not listed',d:'Customers can not see which brands you stock.'}],
-  lines:['The phone rings all day for stock checks.','Big orders arrive as long WhatsApp lists.','New contractors don\u2019t know my shop.']},
-{ id:'sweets', shop:'sweets', name:'Sweet Shop', sample:'Shree Mithai Bhandar', book:'Pre-order Sweets',
-  problems:[
-    {i:'cal',t:'Festival orders pile up at the last minute',s:'booking',c:'Festival order rush',d:'Diwali orders all arrive in the same two days.'},
-    {i:'chat',t:'Gift box orders take endless messages',s:'whatsapp',c:'Gift box chats',d:'Bulk gift orders take endless back-and-forth messages.'},
-    {i:'insta',t:'Festive specials go unseen',s:'instagram',c:'Specials unseen',d:'Festive specials that only regulars ever hear about.'},
-    {i:'star',t:'Loyal customers, very few reviews',s:'reviews',c:'Few Google reviews',d:'Generations of loyal customers, very few reviews.'},
-    {i:'pin',t:'"Which branch is nearest to me?"',s:'maps',c:'Branch confusion',d:'Customers ask which branch is nearest to them.'},
-    {i:'phone',t:'Missed calls on the busiest days',s:'call',c:'Missed calls',d:'On the busiest days, the phone rings out unanswered.'}],
-  lines:['Festival orders all arrive at once.','Gift box orders take endless messages.','My festive specials go unseen.']},
-{ id:'other', shop:'studio', name:'Other', sample:'Your Business', book:'Book Appointment',
+    {i:'cal',t:'Trial sessions booked over calls',s:'booking',c:'Trials by phone',d:'Trial sessions booked on calls, then forgotten.'},
+    {i:'repeat',t:'Members quietly drift away',s:'whatsapp',c:'Members drift away',d:'Members stop coming quietly, and nobody notices.'},
+    {i:'star',t:'Hardly any Google reviews',s:'reviews',c:'Few Google reviews',d:'Real results, but almost no reviews to prove it.'},
+    {i:'clock',t:'"What\u2019s the class schedule?"',s:'website',c:'Schedule questions',d:'Class timings asked again in every chat.'},
+    {i:'insta',t:'Transformations never reach Instagram',s:'instagram',c:'Wins never shared',d:'Member transformations never reach Instagram.'}],
+  lines:['Trial bookings eat up my day.','Members stop coming and I never know why.','My gym needs to be seen online.'],
+  draw:p=>`<rect y="118" width="400" height="10" fill="${p.c.accent}" opacity=".85"/><rect x="160" y="24" width="80" height="88" rx="4" fill="#F7EECA" opacity=".8"/><rect x="22" y="150" width="124" height="6" rx="3" fill="#9AA5B4"/><rect x="28" y="156" width="5" height="36" fill="#9AA5B4"/><rect x="136" y="156" width="5" height="36" fill="#9AA5B4"/>`+[38,64,90,116].map(x=>`<rect x="${x}" y="139" width="6" height="12" rx="2" fill="#2B3445"/><rect x="${x+6}" y="143" width="10" height="4" fill="#9AA5B4"/><rect x="${x+16}" y="139" width="6" height="12" rx="2" fill="#2B3445"/>`).join('')+`<path d="M262 186l92-10" stroke="#2B3445" stroke-width="10" stroke-linecap="round"/><path d="M346 176l14-70" stroke="#2B3445" stroke-width="5" stroke-linecap="round"/><rect x="348" y="94" width="28" height="15" rx="3" fill="#2B3445"/><rect x="352" y="97" width="20" height="9" rx="2" fill="${p.c.accent2}"/><circle cx="244" cy="182" r="9" fill="${p.c.accent}"/><path d="M238 174a6 6 0 0 1 12 0" stroke="${p.c.accent}" stroke-width="3" fill="none"/>`},
+{ id:'other', shop:'other', name:'Other', sample:'Your Business', book:'Book Appointment',
   c:{wall:'#F5F8FC',wall2:'#E5EDF6',floor:'#D6DFEA',accent:'#00805A',accent2:'#00D68A'},
   o:{skin:'#E1AC86',hair:'#2E2A28',top:'#00805A'},
   problems:[
@@ -990,24 +955,21 @@ const owner = p => { const o = p.o;
 <path class="sweat" d="M66 22q5 7 0 10q-5-3 0-10z" fill="#A9C2A6"/></g></g>`; };
 
 const SHOP = {
-  jewellery:{"day":{"b":[17.38,21.97,65.23,11.13],"t":"#6e412a","m":"#673924","e":"#63391a","f":"#f4d78f"},"night":{"b":[17.38,21.97,65.23,11.13],"t":"#6b391e","m":"#542a15","e":"#48270e","f":"#f1cd79"}},
-  salon:{"day":{"b":[15.62,23.14,68.75,7.03],"t":"#743c1c","m":"#5e3219","e":"#552f1b","f":"#f4cb7d"},"night":{"b":[15.82,23.14,68.55,7.03],"t":"#4f260c","m":"#41200b","e":"#341b0b","f":"#edb454"}},
-  cafe:{"day":{"b":[18.16,20.41,63.67,9.18],"t":"#313b22","m":"#333d24","e":"#2c3823","f":"#f7deb1"},"night":{"b":[18.55,20.41,63.67,9.18],"t":"#292811","m":"#2f2d13","e":"#2c2a13","f":"#f2be71"}},
-  restaurant:{"day":{"b":[15.23,23.14,69.92,7.23],"t":"#6e4026","m":"#682b20","e":"#652920","f":"#f0c06d"},"night":{"b":[16.02,24.12,67.97,6.05],"t":"#59261a","m":"#4e2115","e":"#471e14","f":"#e8b15a"}},
-  bakery:{"day":{"b":[20.31,19.82,59.38,10.55],"t":"#a65d18","m":"#9b3a1a","e":"#832e14","f":"#f9dfad"},"night":{"b":[20.31,22.17,59.57,8.2],"t":"#b43911","m":"#7c270b","e":"#662008","f":"#f7c879"}},
-  fashion:{"day":{"b":[16.6,21.78,66.6,10.74],"t":"#813218","m":"#762f18","e":"#5d2613","f":"#f2d791"},"night":{"b":[18.55,22.75,63.09,8.79],"t":"#692b0d","m":"#59250c","e":"#58250c","f":"#f8d881"}},
-  clinic:{"day":{"b":[17.77,23.14,64.26,6.45],"t":"#00564b","m":"#054f44","e":"#004f45","f":"#f8f3e9"},"night":{"b":[17.97,23.14,64.26,6.45],"t":"#1e3a33","m":"#203931","e":"#1f3730","f":"#f8f0dd"}},
-  pharmacy:{"day":{"b":[19.14,22.95,61.72,7.23],"t":"#385146","m":"#2e4c43","e":"#294943","f":"#f6e2c2"},"night":{"b":[17.97,22.75,64.26,7.62],"t":"#383b29","m":"#2e3627","e":"#2c3627","f":"#f6d291"}},
-  realestate:{"day":{"b":[18.16,25.88,63.87,8.2],"t":"#5d321a","m":"#593119","e":"#593119","f":"#f8d085"},"night":{"b":[17.97,25.88,64.06,8.2],"t":"#4b2511","m":"#46230f","e":"#45230f","f":"#f9c973"}},
-  automobile:{"day":{"b":[19.14,23.34,62.5,7.81],"t":"#4b3425","m":"#493222","e":"#4a3222","f":"#f8d484"},"night":{"b":[18.55,22.95,63.67,8.2],"t":"#351f10","m":"#331e0f","e":"#351f10","f":"#f4c058"}},
-  electronics:{"day":{"b":[16.21,23.93,67.77,9.38],"t":"#2c333d","m":"#282f3a","e":"#2d333c","f":"#f8ecd6"},"night":{"b":[16.21,23.93,67.58,9.38],"t":"#4c3c32","m":"#292627","e":"#443730","f":"#f7e0ba"}},
-  kirana:{"day":{"b":[16.99,21.0,66.02,10.74],"t":"#4f2615","m":"#56261a","e":"#522a13","f":"#f3e0a5"},"night":{"b":[17.38,21.0,65.82,10.74],"t":"#4f2308","m":"#481e0c","e":"#481d09","f":"#f1cc76"}},
-  education:{"day":{"b":[15.23,22.95,69.73,7.81],"t":"#26524b","m":"#204b44","e":"#214d46","f":"#f8e6c0"},"night":{"b":[15.23,22.75,69.92,8.01],"t":"#232f25","m":"#252f26","e":"#212f28","f":"#f5c376"}},
-  gym:{"day":{"b":[15.82,23.93,68.16,8.01],"t":"#37332c","m":"#38332c","e":"#39362f","f":"#f2e4d0"},"night":{"b":[16.02,23.73,68.16,8.2],"t":"#322111","m":"#2e1f11","e":"#332314","f":"#f8e0aa"}},
-  studio:{"day":{"b":[15.43,20.21,69.34,8.01],"t":"#5a3622","m":"#52311d","e":"#4f301e","f":"#f9e7bc"},"night":{"b":[15.04,19.82,69.53,8.79],"t":"#4c2711","m":"#4c2710","e":"#422210","f":"#f8e2a0"}},
-  hardware:{"day":{"b":[16.6,23.34,66.99,8.01],"t":"#464c4f","m":"#44494b","e":"#3e4447","f":"#f6e4c1"},"night":{"b":[16.8,23.34,66.99,8.01],"t":"#353533","m":"#2f2e2d","e":"#292a2b","f":"#e9c38b"}},
-  sweets:{"day":{"b":[17.48,17.87,65.04,11.43],"t":"#662a21","m":"#5e271d","e":"#825132","f":"#f2d293"},"night":{"b":[17.48,17.87,65.04,11.43],"t":"#652b1e","m":"#582517","e":"#804a25","f":"#ecbf73"}},
-  footwear:{"day":{"b":[16.11,23.05,67.87,10.64],"t":"#642f0d","m":"#692f0f","e":"#642b0e","f":"#f4c369"},"night":{"b":[16.11,23.05,67.87,10.64],"t":"#5b2705","m":"#572307","e":"#4d1e06","f":"#e2a84d"}},
+  jewellery:{"day":{"b":[25,22,51,13],"t":"#eadbca","m":"#e8d8c6","e":"#d5c7b6","f":"#937453"},"night":{"b":[25,22,51,13],"t":"#caa47d","m":"#c69d73","e":"#b6906a","f":"#fbf0b9"}},
+  salon:{"day":{"b":[71,20.5,26,10.5],"t":"#ac9089","m":"#a68880","e":"#997d76","f":"#f1eadc"},"night":{"b":[71,20.5,26,10.5],"t":"#805e50","m":"#765243","e":"#6d4b3e","f":"#fbfaee"}},
+  cafe:{"day":{"b":[34.5,21.5,34,8.5],"t":"#505b4c","m":"#434f3f","e":"#3e493a","f":"#eeddc3"},"night":{"b":[34.5,21.5,34,8.5],"t":"#444435","m":"#363626","e":"#323223","f":"#cda275"}},
+  restaurant:{"day":{"b":[16,21.5,70,10.5],"t":"#45322b","m":"#37231b","e":"#332019","f":"#ecddc9"},"night":{"b":[16,21.5,70,10.5],"t":"#442c21","m":"#361c10","e":"#321a0f","f":"#e7cfaf"}},
+  bakery:{"day":{"b":[15,22.5,69,10],"t":"#e7d7c3","m":"#e5d4bf","e":"#d3c3b0","f":"#984f3b"},"night":{"b":[15,22.5,69,10],"t":"#efc48d","m":"#eec084","e":"#dbb179","f":"#8d3d1f"}},
+  fashion:{"day":{"b":[49,30,46,9],"t":"#dfd3ca","m":"#ddd0c6","e":"#cbbfb6","f":"#43403e"},"night":{"b":[49,30,46,9],"t":"#bb9b81","m":"#b69378","e":"#a7876e","f":"#614937"}},
+  clinic:{"day":{"b":[35,22,57,11],"t":"#e4e5ec","m":"#e2e3eb","e":"#d0d1d8","f":"#0a6275"},"night":{"b":[35,22,57,11],"t":"#c0c0c6","m":"#bbbbc2","e":"#acacb2","f":"#09414d"}},
+  pharmacy:{"day":{"b":[30,20,64,12],"t":"#317960","m":"#216f54","e":"#1e664d","f":"#f0f1f2"},"night":{"b":[30,20,64,12],"t":"#31573d","m":"#224a2e","e":"#1f442a","f":"#fdfbf6"}},
+  realestate:{"day":{"b":[26,24,66,11],"t":"#676260","m":"#5c5654","e":"#554f4d","f":"#faf8f5"},"night":{"b":[26,24,66,11],"t":"#51463f","m":"#443831","e":"#3f342d","f":"#cfbba6"}},
+  automobile:{"day":{"b":[10,30.5,80,8],"t":"#484c51","m":"#3a3e44","e":"#35393f","f":"#fafafa"},"night":{"b":[10,30.5,80,8],"t":"#44403e","m":"#36322f","e":"#322e2b","f":"#fcfbfa"}},
+  carwash:{"day":{"b":[24.5,32,51,9.5],"t":"#305599","m":"#204891","e":"#1d4285","f":"#e9e9ea"},"night":{"b":[24.5,32,51,9.5],"t":"#25437c","m":"#153572","e":"#133169","f":"#dcd4cf"}},
+  kirana:{"day":{"b":[16,18.5,68,11],"t":"#ebbb47","m":"#e9b639","e":"#d6a734","f":"#2e694d"},"night":{"b":[16,18.5,68,11],"t":"#dfa231","m":"#dd9b21","e":"#cb8f1e","f":"#4c5a2a"}},
+  education:{"day":{"b":[22.5,47.5,61,7],"t":"#406e99","m":"#326391","e":"#2e5b85","f":"#f2f3f5"},"night":{"b":[22.5,47.5,61,7],"t":"#365674","m":"#274969","e":"#244361","f":"#c5c5c3"}},
+  gym:{"day":{"b":[26,22,58,11],"t":"#514e53","m":"#444146","e":"#3f3c40","f":"#f2f0f2"},"night":{"b":[26,22,58,11],"t":"#413c3c","m":"#332d2d","e":"#2f2929","f":"#e9e4e4"}},
+  other:{"day":{"b":[14.5,24.5,71,12],"t":"#ded9d2","m":"#dcd6cf","e":"#cac5be","f":"#4d5759"},"night":{"b":[14.5,24.5,71,12],"t":"#d2bdaa","m":"#cfb8a4","e":"#bea997","f":"#4d453c"}}
 };
 /* shop picture with the business name painted on its signboard (blank on the category cards and until a name is typed). b = sign box in % of the picture (x, y, w, h); t/m/e = plate colours; f = letter colour */
 /* long names wrap onto two lines; the size is in cqw (1% of the picture's width) */
@@ -1104,7 +1066,7 @@ $('#saveBtn').addEventListener('click', () => {
   save(); const b = $('#saveBtn'); b.classList.add('ok'); setTimeout(() => b.classList.remove('ok'), 1600);
   toast(S.scene ? `Saved. Come back any time to continue from step ${S.scene + 1}: ${STEP[S.scene]}.` : 'Saved. Come back any time to continue.');
 });
-function syncTheme() { const d = dark(); $('#theme').setAttribute('aria-pressed', d); $('#theme').setAttribute('aria-label', d ? 'Dark theme on' : 'Dark theme off'); }
+function syncTheme() { const d = dark(), t = $('#theme'); t.setAttribute('aria-checked', d); t.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); t.title = d ? 'Light theme' : 'Dark theme'; }
 $('#theme').addEventListener('click', () => {
   document.documentElement.dataset.theme = dark() ? 'light' : 'dark';
   try { localStorage.setItem('aiqr-theme', document.documentElement.dataset.theme); } catch (e) {}
@@ -1201,17 +1163,49 @@ $('#c3x').addEventListener('click', () => { $('#card3').classList.remove('in'); 
 
 /* ---------- scene 5: hub + phone demo ---------- */
 const HUB = ['reviews', 'booking', 'website', 'whatsapp', 'call', 'maps', 'instagram', 'facebook', 'links'];
-let PV = 'scan', pd = {}, want = null;
+let PV = 'scan', pd = {}, want = null, auto = false;
+/* customer-eye autoplay: a finger taps Instagram, Facebook, Google review and the website on its own */
+function tapAt(sel, fn) {
+  const ph = $('.phone'), el = $('#screen').querySelector(sel); if (!el) { fn && fn(); return; }
+  let f = ph.querySelector('.tapf'); if (!f) { f = document.createElement('i'); f.className = 'tapf'; ph.append(f); }
+  const a = ph.getBoundingClientRect(), r = el.getBoundingClientRect();
+  f.style.left = (r.left - a.left + r.width / 2) + 'px'; f.style.top = (r.top - a.top + r.height / 2) + 'px'; f.classList.add('on');
+  later(() => { f.classList.remove('hit'); void f.offsetWidth; f.classList.add('hit'); later(() => { fn && fn(); }, 220); }, RM ? 50 : 650);
+}
+const hideTap = () => { const f = $('.phone .tapf'); if (f) f.classList.remove('on'); };
+function runDemo() {
+  if (RM) { $('#demoReplay').hidden = true; return; }
+  auto = true; $('#demoReplay').hidden = true;
+  if (innerWidth < 960) $('.phone').scrollIntoView({behavior:'smooth', block:'center'});
+  const set = v => { if (!auto) return; PV = v; renderPhone(); };
+  const steps = [
+    [900, () => tapAt('.tl:nth-child(2)', () => { pd = {}; set('instagram'); })],
+    [1000, () => tapAt('[data-follow]', () => { if (!auto) return; pd.follow = 1; pd.auto = 1; renderPhone(); ptoast(`You started following ${bname()}`, 1); })],
+    [2100, () => tapAt('.sv-h button', () => { pd = {}; set('page'); })],
+    [900, () => tapAt('.tl:nth-child(4)', () => { pd = {}; set('facebook'); })],
+    [1000, () => tapAt('[data-like]', () => { if (!auto) return; pd.like = 1; pd.auto = 1; renderPhone(); ptoast(`You started following ${bname()}`, 1); })],
+    [2100, () => tapAt('.sv-h button', () => { pd = {}; set('page'); })],
+    [900, () => tapAt('.tl:nth-child(6)', () => { pd = {}; set('reviews'); })],
+    [900, () => tapAt('[data-star="5"]', () => { if (!auto) return; pd.star = 5; renderPhone(); })],
+    [1100, () => tapAt('[data-go="reviewed"]', () => set('reviewed'))],
+    [2000, () => tapAt('.ok [data-go="page"]', () => { pd = {}; set('page'); })],
+    [900, () => tapAt('.tl:nth-child(3)', () => set('website'))],
+    [2600, () => { hideTap(); auto = false; $('#demoReplay').hidden = false; }]
+  ];
+  let t = 0; steps.forEach(([d, f]) => { t += d; later(() => { if (auto && S.scene === 4) f(); }, t); });
+}
+const stopDemo = () => { if (auto) { auto = false; hideTap(); $('#demoReplay').hidden = false; } };
 enter[4] = () => {
   $('#hubStand').innerHTML = stand(bname());
   const n = HUB.length;
   const pt = k => { const a = k / n * 2 * Math.PI - Math.PI / 2; return [50 + 40 * Math.cos(a), 50 + 40 * Math.sin(a)]; };
   $('#hubChips').innerHTML = HUB.map((id, k) => { const [x, y] = pt(k); return `<button type="button" class="hc" data-sv="${id}" style="left:${x.toFixed(2)}%;top:${y.toFixed(2)}%;--d:${k * 70}ms" aria-label="Show ${SV[id].l} on the phone"><i>${ic(SV[id].i)}</i><span>${SV[id].s}</span></button>`; }).join('');
-  $('#hubLines').innerHTML = HUB.map((id, k) => { const [x, y] = pt(k); return `<line data-sv="${id}" x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" pathLength="1"/>`; }).join('');
-  PV = 'scan'; pd = {}; renderPhone();
+  const ptr = (k, r) => { const a = k / n * 2 * Math.PI - Math.PI / 2; return [50 + r * Math.cos(a), 50 + r * Math.sin(a)]; };
+  $('#hubLines').innerHTML = `<circle class="hub-ring" cx="50" cy="50" r="40"/>` + HUB.map((id, k) => { const [x1, y1] = ptr(k, 22), [x2, y2] = ptr(k, 34); return `<line data-sv="${id}" x1="${x1.toFixed(2)}" y1="${y1.toFixed(2)}" x2="${x2.toFixed(2)}" y2="${y2.toFixed(2)}" pathLength="1"/>`; }).join('');
+  auto = false; hideTap(); $('#demoReplay').hidden = true; PV = 'scan'; pd = {}; renderPhone();
   later(() => { if (PV === 'scan') { PV = 'scanning'; renderPhone(); } }, 1100);
 };
-$('#hubChips').addEventListener('click', e => { const b = e.target.closest('.hc'); if (b) { pd = {}; want = null; PV = b.dataset.sv; renderPhone(); } });
+$('#hubChips').addEventListener('click', e => { const b = e.target.closest('.hc'); if (b) { stopDemo(); pd = {}; want = null; PV = b.dataset.sv; renderPhone(); } });
 
 const days = () => { const r = [], d = new Date(); for (let k = 0; k < 6; k++) { const x = new Date(d.getFullYear(), d.getMonth(), d.getDate() + k); r.push(k === 0 ? 'Today' : k === 1 ? 'Tomorrow' : x.toLocaleDateString(undefined, {weekday:'short', day:'numeric'})); } return r; };
 const TIMES = ['10:00', '11:30', '13:00', '15:30', '17:00', '18:30'];
@@ -1257,15 +1251,16 @@ function renderPhone() {
   }
   sc.innerHTML = h; sc.scrollTop = 0;
   const fk = PV === 'instagram' ? 'follow' : PV === 'facebook' ? 'like' : '';
-  if (fk && !pd[fk] && !pd.auto) { pd.auto = 1; const v = PV; later(() => { if (PV === v && !pd[fk]) { pd[fk] = 1; renderPhone(); ptoast(`You started following ${bname()}`, 1); } }, 1100); }
+  if (fk && !auto && !pd[fk] && !pd.auto) { pd.auto = 1; const v = PV; later(() => { if (PV === v && !pd[fk]) { pd[fk] = 1; renderPhone(); ptoast(`You started following ${bname()}`, 1); } }, 1100); }
   const lit = PV === 'booked' ? 'booking' : PV === 'reviewed' ? 'reviews' : PV;
   $$('#hubChips .hc').forEach(b => b.classList.toggle('lit', b.dataset.sv === lit));
   $$('#hubLines line').forEach(l => l.classList.toggle('lit', l.dataset.sv === lit));
-  if (PV === 'scanning') later(() => { if (PV === 'scanning') { PV = 'page'; renderPhone(); } }, 1700);
+  if (PV === 'scanning') later(() => { if (PV === 'scanning') { PV = 'page'; pd = {first: !want}; renderPhone(); } }, 1700);
   if (PV === 'page' && want) { const w = want; want = null; later(() => { if (PV === 'page') { PV = w; renderPhone(); } }, 1300); }
+  else if (PV === 'page' && pd.first) { pd.first = 0; runDemo(); }
 }
 function ptoast(t, ok) { $$('#screen .ptoast').forEach(x => x.remove()); const m = document.createElement('div'); m.className = 'ptoast' + (ok ? ' done' : ''); m.setAttribute('role', 'status'); m.innerHTML = (ok ? ic('check') : '') + '<span>' + esc(t) + '</span>'; $('#screen').append(m); setTimeout(() => m.remove(), 2400); }
-$('#screen').addEventListener('click', e => {
+$('#screen').addEventListener('click', e => { if (e.isTrusted) stopDemo();
   const t = e.target.closest('button'); if (!t || t.disabled) return;
   const d = t.dataset;
   if (d.go) { if (d.go === 'page' || d.go === 'scanning') pd = {}; PV = d.go; }
@@ -1277,6 +1272,8 @@ $('#screen').addEventListener('click', e => {
   else if (d.toast) { ptoast(d.toast); return; }
   renderPhone();
 });
+
+$('#demoReplay').addEventListener('click', () => { clearT(); pd = {}; PV = 'page'; renderPhone(); runDemo(); });
 
 /* ---------- scene 6: final CTA ---------- */
 enter[5] = () => {
@@ -1449,10 +1446,13 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 /* owner moods */
 
 /* ---------- theme switch + dark theme (Sage & Oat at night) ---------- */
-#theme{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--deep);background:rgba(0,170,110,.12);box-shadow:inset 0 0 0 1px rgba(0,170,110,.28);font-size:20px;transition:background .3s,color .3s}
+#theme{position:relative;flex:none;width:72px;height:38px;margin:3px 0;padding:0;border-radius:999px;display:block;font-size:17px;color:var(--deep);background:rgba(0,170,110,.12);box-shadow:inset 0 0 0 1px rgba(0,170,110,.28)}
+#theme .tg-i{position:absolute;top:50%;width:30px;height:30px;margin-top:-15px;display:grid;place-items:center;opacity:.8}
+#theme .tg-sun{left:4px}#theme .tg-moon{right:4px}
+#theme .tg-k{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:var(--pri);box-shadow:0 4px 10px -3px rgba(0,0,0,.35);transition:transform .4s var(--ease)}
+[data-theme=dark] #theme .tg-k{transform:translateX(34px)}
+#theme::after{content:'';position:absolute;inset:-4px -2px}
 #theme:hover{background:rgba(0,170,110,.2)}
-#theme .moon,[data-theme=dark] #theme .sun{display:none}
-[data-theme=dark] #theme .moon{display:block}
 [data-theme=dark]{color-scheme:dark;--on-deep:#062A1D;--bg:#0C1311;--bg2:#121B18;--sky:#00FDA1;--deep:#00FDA1;--ink:#F7EECA;--mute:#B8B49E;--line:#263430;--oat:#16211D;--warn:#F2A07B;--warnbg:rgba(242,160,123,.14);
  --sage-grad:radial-gradient(120% 75% at 50% 0%,#14332A 0%,#0E1A16 55%,#0A0F0D 100%);--sh:0 24px 60px -24px rgba(0,0,0,.7),0 6px 16px -8px rgba(0,0,0,.5)}
 [data-theme=dark] #theme{color:#00FDA1;background:rgba(0,253,161,.12);box-shadow:inset 0 0 0 1px rgba(0,253,161,.35),0 0 18px -4px rgba(0,253,161,.45)}
