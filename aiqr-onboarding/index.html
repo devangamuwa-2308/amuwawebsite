@@ -366,6 +366,7 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .exc{border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px var(--line)}
 .exc span{position:relative;display:block;aspect-ratio:1;overflow:hidden}
 .exc b{display:block;padding:8px 10px;font-size:13px}
+.exi{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .pg-b h3{font-size:21px;letter-spacing:-.02em}
 .pg-c{color:var(--mute);font-size:13px;margin:2px 0 14px}
 .acts{display:grid;gap:8px}
@@ -766,6 +767,8 @@ const EXTRA = {
   sweets:['Sweets Menu','book','Kaju katli','Laddoo','Gift boxes','Namkeen'],
   other:['Catalogue','book','Products','Services','Offers','Gallery']
 };
+/* industries whose item photos are in items/<id>/1-4.webp (same order as EXTRA items) */
+const PHOTOS = {};
 const TL = {restaurant:'Menu Card', cafe:'Menu Card', bakery:'Cakes Menu', fashion:'Catalogue', jewellery:'New Collection', salon:'Services', carwash:'Packages', healthcare:'Doctors', pharmacy:'Medicines', realestate:'Brochure', automobile:'Models', gym:'Plans', education:'Courses', retail:'Products', other:'Catalogue'};
 const extra = p => { const e = EXTRA[p.id] || EXTRA.other; return {l:e[0], i:e[1], items:e.slice(2)}; };
 function fixText(sv, p, n) {
@@ -1304,7 +1307,7 @@ function renderPhone() {
       h = `<div class="pg pg2"><div class="pg-hero">${art(p)}<div class="pg-logo">${ini}</div></div><div class="pg-b"><h3>${esc(n)}</h3><p class="pg-c">${esc(p.name)}</p><div class="tiles">${T.map(([id, l], k) => `<button type="button" class="tl${id === 'extra' ? ' tl-ex' : ''}" ${tg(id)} style="--d:${k * 45}ms">${tileIco(id, p, ini)}<b>${esc(l)}</b></button>`).join('')}</div><p class="pwr">Powered by AIQR</p></div></div>`; break; }
     case 'extra': {
       const x = extra(p);
-      h = `<div class="sv">${hdr(x.l)}<div class="sv-b"><div class="exg">${x.items.map(t => `<div class="exc"><span>${art(p)}</span><b>${esc(t)}</b></div>`).join('')}</div><button type="button" class="btn pri full" data-go="whatsapp">${ic('chat')}Ask on WhatsApp</button><p class="pwr">Sample items. The owner adds their own.</p></div></div>`; break; }
+      h = `<div class="sv">${hdr(x.l)}<div class="sv-b"><div class="exg">${x.items.map((t, k) => `<div class="exc"><span>${PHOTOS[p.id] ? `<img class="exi" src="items/${p.id}/${k + 1}.webp" alt="${esc(t)}" loading="lazy">` : art(p)}</span><b>${esc(t)}</b></div>`).join('')}</div><button type="button" class="btn pri full" data-go="whatsapp">${ic('chat')}Ask on WhatsApp</button><p class="pwr">Sample items. The owner adds their own.</p></div></div>`; break; }
     case 'booking': {
       const ds = days();
       h = `<div class="sv">${hdr(p.book)}<div class="sv-b"><span class="lbl">Choose a day</span><div class="chips">${ds.map(d => `<button type="button" data-day="${esc(d)}" class="${pd.day === d ? 'on' : ''}">${esc(d)}</button>`).join('')}</div><span class="lbl">Choose a time</span><div class="chips">${TIMES.map(t => `<button type="button" data-time="${t}" class="${pd.time === t ? 'on' : ''}">${t}</button>`).join('')}</div><button type="button" class="btn pri full" data-go="booked" ${pd.day && pd.time ? '' : 'disabled'}>Request booking</button></div></div>`; break; }
