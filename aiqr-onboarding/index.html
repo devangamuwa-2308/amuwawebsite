@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI QR onboarding</title>
+<title>AIQR onboarding</title>
 <link rel="icon" href="aiqr-logo.webp" type="image/webp">
-<meta name="claude:search" content="A cinematic, mobile-first onboarding journey for AI QR, a one-QR digital presence product for local businesses. Visitors pick their industry, type their business name, watch an illustrated story of their daily problems, then see an acrylic QR stand reveal, an interactive phone demo, a before/after slider and a personalised sign-up call to action. Light, Apple-like premium look with sky-blue accents, like an interactive product film.">
+<meta name="claude:search" content="A cinematic, mobile-first onboarding journey for AIQR, a one-QR digital presence product for local businesses. Visitors pick their industry, type their business name, watch an illustrated story of their daily problems, then see an acrylic QR stand reveal, an interactive phone demo, a before/after slider and a personalised sign-up call to action. Light, Apple-like premium look with sky-blue accents, like an interactive product film.">
 <style>
-/* AI QR light premium system: white / off-white grounds, sky + deep blue accents, navy ink */
+/* AIQR light premium system: white / off-white grounds, sky + deep blue accents, navy ink */
 :root{color-scheme:light;--bg:#F6F4EC;--bg2:#EEF0E6;--sky:#7E9C7C;--deep:#4F6B52;--ink:#26332B;--mute:#56665A;--line:#DCE2D2;--oat:#FAF8F1;--sage-grad:linear-gradient(170deg,#F3F1E8 0%,#E3E7D8 50%,#CBD5C0 100%);--warn:#C2410C;--warnbg:#FFF1EC;--sh:0 24px 60px -24px rgba(48,70,52,.28),0 6px 16px -8px rgba(48,70,52,.12);--ease:cubic-bezier(.22,1,.36,1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text",Inter,system-ui,sans-serif;--disp:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -88,7 +88,7 @@ h1:focus,h2:focus{outline:none}
 </style>
 <script>document.documentElement.dataset.theme = (function () { try { return localStorage.getItem('aiqr-theme'); } catch (e) {} })() || 'dark';</script>
 <header id="top">
-  <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">AI QR</div>
+  <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">AIQR</div>
   <nav id="prog" aria-label="Onboarding progress"></nav>
   <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
   <button id="skip" type="button">Skip</button>
@@ -119,7 +119,6 @@ h1:focus,h2:focus{outline:none}
     <div class="arch rise" id="arch" style="--d:.1s" aria-hidden="true"></div>
     <div class="w0t">
       <h1 id="h0" tabindex="-1" class="rise" style="--d:.3s">Your Business Deserves a Smarter Digital Experience.</h1>
-      <p class="sub rise" style="--d:.45s">Discover how one smart QR connects your shop to reviews, bookings, WhatsApp and more.</p>
       <button class="btn pri rise" id="startBtn" type="button" style="--d:.6s">Let's Get Started <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
       <span class="time rise" style="--d:.7s">Takes about 2 minutes</span>
     </div>
@@ -194,37 +193,46 @@ h1:focus,h2:focus{outline:none}
   </div>
 </section>
 
-<!-- SCENE 04 · PROBLEM STORY -->
+<!-- SCENE 04 · PROBLEM STORY (tap a problem) -->
 <style>
-
-.w3{gap:18px}
-.w3 .head{gap:8px}
-#cap{min-height:1.6em;font-weight:600;color:var(--ink);opacity:0;transform:translateY(8px);transition:.5s var(--ease)}
-#cap.in{opacity:1;transform:none}
-.stg3{position:relative;width:100%;margin:0 auto;padding:10px;border-radius:32px;background:rgba(250,248,241,.75);box-shadow:var(--sh),inset 0 0 0 1px rgba(255,255,255,.6)}
-.art3{position:relative;border-radius:26px;overflow:hidden;aspect-ratio:1/.8;box-shadow:var(--sh)}
-.art3 svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.bubs{position:relative;display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.bb{display:none;align-items:center;gap:12px;padding:11px 14px 11px 11px;border-radius:18px;background:rgba(255,255,255,.88);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),0 16px 34px -18px rgba(48,70,52,.45);font-weight:600;font-size:15px;line-height:1.3}
-.bb.in{display:flex;animation:pop .6s var(--ease) both}
-.bb small{display:block;font-size:12.5px;font-weight:500;color:var(--mute);margin-bottom:2px}
-.bi{width:38px;height:38px;flex:none;border-radius:12px;display:grid;place-items:center;background:var(--warnbg);color:var(--warn);font-size:19px}
-@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.92)}to{opacity:1;transform:none}}
-.bb.old{display:none}
-.rp{align-self:center}
-.btn.sm{min-height:44px;padding:0 18px;font-size:15px}
-@media(min-width:900px){
- .stg3{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:14px;align-items:center;width:min(100%,1040px)}
- .bubs{margin:0}
- .bb.old{display:flex}
-}
+#s3{overflow:hidden;padding:0;color:#F6F1E6}
+.p3bg{position:absolute;inset:0;background:#15120E;overflow:hidden}
+.p3blur{position:absolute;inset:-40px;background-size:cover;background-position:center;filter:blur(28px) brightness(.45) saturate(1.1);transform:scale(1.1)}
+.p3shop{position:absolute;left:50%;top:54%;width:min(100vw,calc(100dvh - 150px),900px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.p3shop .shop,.p3shop .shop.night{background:transparent}
+body.dk-scene #top{background:linear-gradient(rgba(20,17,13,.9) 55%,rgba(20,17,13,0));color:#FBF6EA}
+body.dk-scene #bot{background:linear-gradient(to top,rgba(16,13,10,.92) 62%,rgba(16,13,10,0))}
+body.dk-scene #skip{color:rgba(251,246,234,.75)}
+body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#E4EBDA;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.p3bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(16,13,10,.82) 0%,rgba(16,13,10,.15) 32%,rgba(16,13,10,.1) 62%,rgba(16,13,10,.7) 100%);pointer-events:none}
+.p3h{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 70px);z-index:3;text-align:center;padding:0 18px;display:grid;gap:6px}
+.p3h h2{color:#FBF6EA;font-size:clamp(22px,4.4vw,36px);line-height:1.2;letter-spacing:-.015em}
+.p3h h2 em{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;color:#E2C27E;letter-spacing:0}
+.p3h p{font-size:14px;color:rgba(251,246,234,.78)}
+.chips3{position:absolute;inset:0;z-index:3;pointer-events:none}
+.c3{position:absolute;top:var(--y);pointer-events:auto;display:flex;align-items:center;gap:9px;max-width:min(46vw,260px);min-height:44px;padding:7px 14px 7px 7px;border-radius:999px;background:rgba(28,23,18,.72);backdrop-filter:blur(12px) saturate(1.2);-webkit-backdrop-filter:blur(12px) saturate(1.2);color:#FBF6EA;font-weight:600;font-size:14px;line-height:1.2;text-align:left;box-shadow:inset 0 0 0 1px rgba(226,194,126,.28),0 10px 24px -12px rgba(0,0,0,.7);opacity:0;transform:scale(.85);transition:box-shadow .3s,background .3s}
+.c3.l{left:var(--x)}.c3.r{right:var(--x)}
+#s3.on .c3{animation:pop .55s var(--ease) both;animation-delay:var(--d)}
+.c3 i{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.1);font-size:15px;color:#E2C27E}
+.c3::after{content:"";position:absolute;top:2px;right:6px;width:8px;height:8px;border-radius:50%;background:#E2C27E;box-shadow:0 0 0 3px rgba(226,194,126,.25);animation:blink 2.4s ease-in-out infinite}
+.c3.seen::after{display:none}
+.c3:hover,.c3.on{background:rgba(48,38,27,.85);box-shadow:inset 0 0 0 1.5px #E2C27E,0 0 26px -6px rgba(226,194,126,.55)}
+@keyframes blink{50%{opacity:.35}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}to{opacity:1;transform:none}}
+.card3{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:4;width:min(calc(100% - 32px),460px);padding:16px 48px 16px 18px;border-radius:18px;background:rgba(24,20,15,.9);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:inset 0 0 0 1px rgba(226,194,126,.3),0 24px 50px -20px rgba(0,0,0,.8);transform:translate(-50%,14px);opacity:0;visibility:hidden;transition:opacity .35s var(--ease),transform .45s var(--ease),visibility 0s .45s}
+.card3.in{opacity:1;visibility:visible;transform:translate(-50%,0);transition-delay:0s}
+.card3 h3{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:19px;line-height:1.25;color:#FBF6EA;letter-spacing:0}
+.card3 small{display:block;margin:8px 0 4px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#E2C27E}
+.card3 p{font-size:14.5px;line-height:1.45;color:rgba(251,246,234,.88)}
+.card3 button{position:absolute;top:6px;right:6px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:rgba(251,246,234,.75);font-size:18px}
+.card3 button:hover{color:#fff;background:rgba(255,255,255,.08)}
+@media(max-width:599px){.c3{font-size:13px;max-width:47vw;padding:6px 12px 6px 6px}.c3 i{width:26px;height:26px;font-size:13px}}
 </style>
 <section class="scene" id="s3" aria-labelledby="h3">
-  <div class="wrap w3">
-    <div class="head"><h2 id="h3" tabindex="-1"></h2><p class="sub" id="cap" aria-live="polite"></p></div>
-    <div class="stg3"><div class="art3" id="art3"></div><div class="bubs" id="bubs"></div></div>
-    <button class="btn sec sm rp" id="replay3" type="button"><svg class="ic" aria-hidden="true"><use href="#i-replay"/></svg>Replay</button>
-  </div>
+  <div class="p3bg" aria-hidden="true"><div class="p3blur" id="p3blur"></div><div class="p3shop" id="p3shop"></div></div>
+  <div class="p3h"><h2 id="h3" tabindex="-1">Business is going great… <em>said no stressed business owner ever.</em></h2><p id="p3sub"></p></div>
+  <div class="chips3" id="chips3" role="list"></div>
+  <div class="card3" id="card3" role="status" aria-live="polite"><h3 id="c3t"></h3><small>SOUND FAMILIAR?</small><p id="c3d"></p><button type="button" id="c3x" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 </section>
 
 <!-- shared acrylic stand -->
@@ -242,7 +250,7 @@ h1:focus,h2:focus{outline:none}
 .st-g{position:absolute;inset:-60%;background:linear-gradient(115deg,transparent 43%,rgba(255,255,255,.7) 49%,transparent 55%);animation:glare 6.5s ease-in-out infinite;pointer-events:none}
 .st-base{position:absolute;left:0;right:0;bottom:0;height:3.6em;border-radius:1.2em;background:linear-gradient(180deg,#F7F9FB,#D3DBE5 55%,#AEB9C7);box-shadow:inset 0 .14em 0 #fff,inset 0 -.2em .4em rgba(48,70,52,.12),0 1em 1.8em -.8em rgba(48,70,52,.45)}
 .st-base::before{content:"";position:absolute;left:2.4em;right:2.4em;top:.55em;height:.38em;border-radius:1em;background:linear-gradient(#7F8C9E,#B9C3D0)}
-.st-base::after{content:"AI QR";position:absolute;left:0;right:0;bottom:.7em;text-align:center;font:700 .95em/1 var(--disp);letter-spacing:.02em;color:#8E9AAB}
+.st-base::after{content:"AIQR";position:absolute;left:0;right:0;bottom:.7em;text-align:center;font:700 .95em/1 var(--disp);letter-spacing:.02em;color:#8E9AAB}
 </style>
 
 <!-- shared animated connector lines (hub) -->
@@ -424,13 +432,13 @@ h1:focus,h2:focus{outline:none}
     <div class="ba" id="ba">
       <div class="ba-b" id="baB"></div>
       <div class="ba-a" id="baA"></div>
-      <span class="tag tb">Before AI QR</span><span class="tag ta">After AI QR</span>
-      <input type="range" id="baR" min="0" max="100" value="100" aria-label="Compare before and after AI QR">
+      <span class="tag tb">Before AIQR</span><span class="tag ta">After AIQR</span>
+      <input type="range" id="baR" min="0" max="100" value="100" aria-label="Compare before and after AIQR">
       <div class="bah"><span><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></span></div>
     </div>
     <div class="bal">
-      <ul class="bl"><li><h3>Before AI QR</h3></li></ul>
-      <ul class="al"><li><h3>After AI QR</h3></li></ul>
+      <ul class="bl"><li><h3>Before AIQR</h3></li></ul>
+      <ul class="al"><li><h3>After AIQR</h3></li></ul>
     </div>
   </div>
 </section>
@@ -534,13 +542,13 @@ const IND = [
   c:{wall:'#F6EFF3',wall2:'#EADDE5',floor:'#DCCBD5',accent:'#C98BA8',accent2:'#A9688A'},
   o:{skin:'#E8B896',hair:'#2B2230',top:'#2B3445',apron:'#C98BA8'},
   problems:[
-    {i:'cal',t:'Appointments are getting mixed up',s:'booking'},
-    {i:'clock',t:'Clients keep arriving late',s:'whatsapp'},
-    {i:'star',t:'They visit, but rarely leave reviews',s:'reviews'},
-    {i:'insta',t:'Instagram barely gets seen',s:'instagram'},
-    {i:'repeat',t:'Hard to bring clients back',s:'call'},
-    {i:'globe',t:'No professional website yet',s:'website'},
-    {i:'search',t:'"What are your timings and address?"',s:'maps'}],
+    {i:'cal',t:'Appointments are getting mixed up',s:'booking',c:'Mixed-up bookings',d:'Two clients, one chair, same 4 pm slot. Someone leaves unhappy.'},
+    {i:'clock',t:'Clients keep arriving late',s:'whatsapp',c:'Late arrivals',d:'One late client pushes back the whole afternoon.'},
+    {i:'star',t:'They visit, but rarely leave reviews',s:'reviews',c:'Few Google reviews',d:'They love the new look, take a selfie, and never post a review.'},
+    {i:'insta',t:'Instagram barely gets seen',s:'instagram',c:'Low Instagram reach',d:'Great before-and-after photos, seen by almost no one nearby.'},
+    {i:'repeat',t:'Hard to bring clients back',s:'call',c:'No repeat clients',d:'A client comes once for a festive look, then you never hear back.'},
+    {i:'globe',t:'No professional website yet',s:'website',c:'No website',d:'People search your name and find nothing official.'},
+    {i:'search',t:'"What are your timings and address?"',s:'maps',c:'Same questions daily',d:'Timings, address, prices: answered again on every call.'}],
   lines:['Appointments are becoming difficult to manage.','Customers visit, but rarely leave reviews.','My business needs better online visibility.'],
   draw:p=>{const ch=x=>`<rect x="${x}" y="50" width="74" height="104" rx="37" fill="#fff"/><rect x="${x+6}" y="56" width="62" height="92" rx="31" fill="#E3E9DA"/><path d="M${x+16} 76l18-9M${x+16} 90l30-15" stroke="#fff" stroke-width="5" opacity=".75" stroke-linecap="round"/><rect x="${x+10}" y="128" width="54" height="38" rx="12" fill="${p.c.accent}"/><rect x="${x+5}" y="158" width="64" height="14" rx="7" fill="${p.c.accent2}"/><rect x="${x+34}" y="172" width="6" height="18" fill="#A9B4C2"/><ellipse cx="${x+37}" cy="192" rx="22" ry="4" fill="#A9B4C2"/>`;
     return ch(34)+ch(292)+`<rect x="150" y="70" width="100" height="5" rx="2" fill="#fff"/>`+rows(5,i=>`<rect x="${158+i*18}" y="${52-i%2*6}" width="11" height="${18+i%2*6}" rx="3" fill="${i%2?p.c.accent:'#fff'}"/>`)+plant(130,192,.8)+plant(272,192,.8);}},
@@ -548,12 +556,12 @@ const IND = [
   c:{wall:'#FBF6EE',wall2:'#F0E4D0',floor:'#E4D3B8',accent:'#C9A24A',accent2:'#E9D49A'},
   o:{skin:'#C98E6A',hair:'#1F1A17',top:'#3B2F2A'},
   problems:[
-    {i:'book',t:'"Can you send me your catalogue?"',s:'website'},
-    {i:'chat',t:'Sharing WhatsApp details one by one',s:'whatsapp'},
-    {i:'star',t:'Very few Google reviews',s:'reviews'},
-    {i:'pin',t:'"Where exactly is your showroom?"',s:'maps'},
-    {i:'insta',t:'Limited social media visibility',s:'instagram'},
-    {i:'unlink',t:'My business links are scattered',s:'links'}],
+    {i:'book',t:'"Can you send me your catalogue?"',s:'website',c:'Catalogue requests',d:'Every enquiry starts with photos sent one by one on WhatsApp.'},
+    {i:'chat',t:'Sharing WhatsApp details one by one',s:'whatsapp',c:'Manual WhatsApp',d:'Rates, designs and details typed again for each customer.'},
+    {i:'star',t:'Very few Google reviews',s:'reviews',c:'Few Google reviews',d:'A lifetime purchase, a happy family, and no review to show for it.'},
+    {i:'pin',t:'"Where exactly is your showroom?"',s:'maps',c:'Hard to find the showroom',d:'Customers call from the lane asking which building you are in.'},
+    {i:'insta',t:'Limited social media visibility',s:'instagram',c:'Low social visibility',d:'Bridal collections that never reach the families searching nearby.'},
+    {i:'unlink',t:'My business links are scattered',s:'links',c:'Scattered links',d:'Instagram, maps, WhatsApp, website: all shared separately, if at all.'}],
   lines:['Every customer asks for the catalogue.','Reviews rarely come in after a purchase.','My digital links are scattered everywhere.'],
   draw:p=>{const cs=x=>`<rect x="${x}" y="138" width="120" height="54" rx="4" fill="#fff" stroke="#E8DCC6"/><rect x="${x+4}" y="112" width="112" height="30" rx="3" fill="#EAF4FB" opacity=".85" stroke="#fff"/>`+rows(4,i=>`<circle cx="${x+18+i*28}" cy="130" r="5" fill="none" stroke="${p.c.accent}" stroke-width="2"/><circle cx="${x+18+i*28}" cy="124" r="2" fill="${p.c.accent2}"/>`);
     const bust=x=>`<path d="M${x-15} 110q15-32 30 0z" fill="#3B3F4A"/><rect x="${x-3}" y="86" width="6" height="10" fill="#3B3F4A"/><ellipse cx="${x}" cy="82" rx="7" ry="8" fill="#3B3F4A"/><path d="M${x-9} 92q9 13 18 0" stroke="${p.c.accent}" stroke-width="2" fill="none"/><circle cx="${x}" cy="99" r="2.6" fill="${p.c.accent2}"/>`;
@@ -562,41 +570,41 @@ const IND = [
   c:{wall:'#FFF6EE',wall2:'#F4E2D2',floor:'#D7B596',floor2:'#C9A280',accent:'#D9653B',accent2:'#2F6B4F'},
   o:{skin:'#D9A27E',hair:'#3A2A22',top:'#FFFFFF',apron:'#2F6B4F'},
   problems:[
-    {i:'book',t:'"Can I see the menu?"',s:'website'},
-    {i:'star',t:'Diners love it, but don\u2019t review',s:'reviews'},
-    {i:'pin',t:'Guests searching for the location',s:'maps'},
-    {i:'phone',t:'Booking calls and enquiries pile up',s:'booking'},
-    {i:'insta',t:'Hard to get discovered on social',s:'instagram'}],
+    {i:'book',t:'"Can I see the menu?"',s:'website',c:'Menu requests',d:'Guests ask for the menu before they even sit down.'},
+    {i:'star',t:'Diners love it, but don\u2019t review',s:'reviews',c:'Few Google reviews',d:'Plates come back empty, but the review page stays quiet.'},
+    {i:'pin',t:'Guests searching for the location',s:'maps',c:'Hard to find',d:'Guests circle the block while their table waits.'},
+    {i:'phone',t:'Booking calls and enquiries pile up',s:'booking',c:'Booking calls pile up',d:'The phone rings through the dinner rush with table requests.'},
+    {i:'insta',t:'Hard to get discovered on social',s:'instagram',c:'Low social discovery',d:'New diners nearby choose the place they saw on Instagram.'}],
   lines:['Every table asks for the menu.','Happy diners leave without a review.','Bookings and enquiries come from everywhere.'],
   draw:p=>{const tb=x=>`<rect x="${x-30}" y="150" width="60" height="6" rx="3" fill="#8A5A3B"/><rect x="${x-3}" y="156" width="6" height="34" fill="#8A5A3B"/><ellipse cx="${x}" cy="192" rx="16" ry="3" fill="#8A5A3B" opacity=".6"/><rect x="${x-8}" y="138" width="4" height="12" rx="2" fill="${p.c.accent2}"/><circle cx="${x+10}" cy="146" r="4" fill="#fff"/><path d="M${x-46} 192v-40h14v16M${x+46} 192v-40h-14v16" stroke="${p.c.accent}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     return `<rect x="150" y="18" width="100" height="48" rx="6" fill="#2F3A33"/>`+[28,37,46,55].map((y,i)=>`<rect x="162" y="${y}" width="${[64,44,72,40][i]}" height="3" rx="1.5" fill="#fff" opacity=".75"/>`).join('')+[70,330].map(x=>lamp(x,40,p.c.accent)).join('')+tb(70)+tb(330)+plant(140,192,.75)+plant(262,192,.75);}},
 { id:'cafe', shop:'cafe', name:'Cafe', sample:'Brew & Co', book:'Reserve a Table',
   problems:[
-    {i:'star',t:'Guests love it, but rarely leave reviews',s:'reviews'},
-    {i:'insta',t:'Reel crowds visit once, then vanish',s:'instagram'},
-    {i:'repeat',t:'Delivery apps keep my customers\u2019 numbers',s:'whatsapp'},
-    {i:'cal',t:'Weekend tables fill up with no plan',s:'booking'},
-    {i:'search',t:'"Where exactly is your cafe?"',s:'maps'},
-    {i:'globe',t:'No menu online to share',s:'website'}],
+    {i:'star',t:'Guests love it, but rarely leave reviews',s:'reviews',c:'Few Google reviews',d:'Regulars love the coffee, but the rating still shows 12 reviews.'},
+    {i:'insta',t:'Reel crowds visit once, then vanish',s:'instagram',c:'One-time visitors',d:'A reel brings a crowd on Sunday. By Wednesday, nobody returns.'},
+    {i:'repeat',t:'Delivery apps keep my customers\u2019 numbers',s:'whatsapp',c:'Lost customer numbers',d:'Delivery apps keep the customers. You keep the commission bill.'},
+    {i:'cal',t:'Weekend tables fill up with no plan',s:'booking',c:'Unplanned weekend rush',d:'Saturday: a queue at the door. Tuesday: echoing tables.'},
+    {i:'search',t:'"Where exactly is your cafe?"',s:'maps',c:'Hard to find the cafe',d:'First-time guests walk past the entrance twice.'},
+    {i:'globe',t:'No menu online to share',s:'website',c:'No online menu',d:'People ask what you serve before deciding to drop by.'}],
   lines:['Guests loved us, but never left reviews.','Reel crowds came once, then vanished.','Delivery apps kept my customers\u2019 numbers.']},
 { id:'bakery', shop:'bakery', name:'Bakery & Cakes', sample:'Meetha Bakery', book:'Pre-order a Cake',
   problems:[
-    {i:'chat',t:'Ten messages to settle one cake order',s:'whatsapp'},
-    {i:'clock',t:'Late-night enquiries go unanswered',s:'booking'},
-    {i:'msgq',t:'"Eggless? Price per kg? Delivery?"',s:'website'},
-    {i:'insta',t:'My cake designs stay in my phone gallery',s:'instagram'},
-    {i:'star',t:'Happy customers, very few reviews',s:'reviews'},
-    {i:'pin',t:'"Where do I pick up my order?"',s:'maps'}],
+    {i:'chat',t:'Ten messages to settle one cake order',s:'whatsapp',c:'Long order chats',d:'Flavour, weight, eggless, message on top: ten messages for one cake.'},
+    {i:'clock',t:'Late-night enquiries go unanswered',s:'booking',c:'Late-night enquiries',d:'A birthday order asked at 11 pm goes to whoever replies first.'},
+    {i:'msgq',t:'"Eggless? Price per kg? Delivery?"',s:'website',c:'Same questions daily',d:'Eggless? Price per kg? Delivery area? Answered again and again.'},
+    {i:'insta',t:'My cake designs stay in my phone gallery',s:'instagram',c:'Designs no one sees',d:'Your best cakes live in your phone gallery, not in front of buyers.'},
+    {i:'star',t:'Happy customers, very few reviews',s:'reviews',c:'Few Google reviews',d:'Every slice is loved. Almost none of it is written down.'},
+    {i:'pin',t:'"Where do I pick up my order?"',s:'maps',c:'Pickup confusion',d:'Customers call to ask where to collect their order.'}],
   lines:['Every cake order takes ten messages.','Night-time enquiries go cold by morning.','My best cakes stay hidden in my phone.']},
 { id:'fashion', shop:'fashion', name:'Clothing & Fashion', sample:'Linen & Loom', book:'Book a Styling Visit',
   c:{wall:'#F6F4F8',wall2:'#E9E5EF',floor:'#DDD7E4',accent:'#2E7D7A',accent2:'#E8B4A0'},
   o:{skin:'#EBC2A2',hair:'#4A3426',top:'#2E7D7A',long:1},
   problems:[
-    {i:'insta',t:'"Is the new collection online?"',s:'instagram'},
-    {i:'chat',t:'Sending prices in DMs one by one',s:'whatsapp'},
-    {i:'star',t:'Shoppers rarely leave reviews',s:'reviews'},
-    {i:'pin',t:'New customers can\u2019t find the store',s:'maps'},
-    {i:'globe',t:'No single place to see everything',s:'website'}],
+    {i:'insta',t:'"Is the new collection online?"',s:'instagram',c:'Collection enquiries',d:'Every new arrival means a hundred "is it online?" messages.'},
+    {i:'chat',t:'Sending prices in DMs one by one',s:'whatsapp',c:'Prices in DMs',d:'Each price typed out by hand, one conversation at a time.'},
+    {i:'star',t:'Shoppers rarely leave reviews',s:'reviews',c:'Few reviews',d:'Shoppers love the fit, but the store looks new on Google.'},
+    {i:'pin',t:'New customers can\u2019t find the store',s:'maps',c:'Hard to find the store',d:'New customers give up before they reach your lane.'},
+    {i:'globe',t:'No single place to see everything',s:'website',c:'Scattered presence',d:'Catalogue, Instagram and location live in different places.'}],
   lines:['Customers keep asking what\u2019s new.','Every price goes out in a separate DM.','My store deserves to be discovered.'],
   draw:p=>{const hg=(x,c,h)=>`<path d="M${x} 66v6l-11 7h22z" stroke="#9AA5B4" fill="none" stroke-width="1.5"/><path d="M${x-14} 80h28l4 ${h}h-36z" fill="${c}"/>`;
     return `<rect x="22" y="60" width="134" height="4" rx="2" fill="#9AA5B4"/><rect x="24" y="60" width="4" height="132" fill="#9AA5B4"/><rect x="150" y="60" width="4" height="132" fill="#9AA5B4"/>`+[48,76,104,132].map((x,i)=>hg(x,[p.c.accent,p.c.accent2,'#fff','#2B3445'][i],[62,74,56,68][i])).join('')+`<ellipse cx="318" cy="76" rx="9" ry="10" fill="#E2DCE9"/><path d="M299 96q19-12 38 0l-4 58h-30z" fill="${p.c.accent2}"/><rect x="316" y="154" width="4" height="36" fill="#9AA5B4"/><ellipse cx="318" cy="192" rx="14" ry="3" fill="#9AA5B4"/><rect x="354" y="28" width="46" height="164" fill="${p.c.accent}" opacity=".18"/><path d="M354 28q10 80 0 164" stroke="${p.c.accent}" stroke-opacity=".3" fill="none"/>`+plant(246,192,.8);}},
@@ -604,140 +612,140 @@ const IND = [
   c:{wall:'#F2F8FB',wall2:'#E1EEF5',floor:'#D3E3EB',accent:'#1E9E8F',accent2:'#E5484D'},
   o:{skin:'#D9A27E',hair:'#26211F',top:'#FFFFFF',apron:'#1E9E8F'},
   problems:[
-    {i:'phone',t:'Phone lines busy with appointment calls',s:'booking'},
-    {i:'pin',t:'Patients asking for directions',s:'maps'},
-    {i:'star',t:'Few patient reviews online',s:'reviews'},
-    {i:'clock',t:'"What are the clinic timings?"',s:'website'},
-    {i:'chat',t:'Follow-ups lost in scattered chats',s:'whatsapp'}],
+    {i:'phone',t:'Phone lines busy with appointment calls',s:'booking',c:'Busy phone lines',d:'Reception spends the morning on appointment calls.'},
+    {i:'pin',t:'Patients asking for directions',s:'maps',c:'Directions calls',d:'Patients call from the road asking which floor you are on.'},
+    {i:'star',t:'Few patient reviews online',s:'reviews',c:'Few patient reviews',d:'Good care, but new patients only see a handful of reviews.'},
+    {i:'clock',t:'"What are the clinic timings?"',s:'website',c:'Timing questions',d:'Clinic hours are asked on every call and every chat.'},
+    {i:'chat',t:'Follow-ups lost in scattered chats',s:'whatsapp',c:'Lost follow-ups',d:'Reports and follow-ups scattered across personal chats.'}],
   lines:['The phone never stops for appointments.','Patients struggle to find the clinic.','Trust online is built on reviews I rarely get.'],
   draw:p=>`<rect x="160" y="16" width="80" height="44" rx="8" fill="#fff"/><path d="M200 26v24M188 38h24" stroke="${p.c.accent2}" stroke-width="7" stroke-linecap="round"/><rect x="18" y="128" width="132" height="64" rx="6" fill="#fff"/><rect x="18" y="122" width="132" height="9" rx="4" fill="${p.c.accent}"/><rect x="40" y="100" width="36" height="22" rx="3" fill="#2B3445"/><rect x="40" y="103" width="36" height="16" rx="2" fill="#9FD8CF"/>`+[270,312,354].map(x=>`<rect x="${x-14}" y="150" width="30" height="10" rx="4" fill="${p.c.accent}"/><rect x="${x-14}" y="122" width="9" height="36" rx="4" fill="${p.c.accent}"/><rect x="${x-10}" y="160" width="3" height="32" fill="#9AA5B4"/><rect x="${x+10}" y="160" width="3" height="32" fill="#9AA5B4"/>`).join('')+plant(246,192,.85)},
 { id:'pharmacy', shop:'pharmacy', name:'Pharmacy & Medical', sample:'Apna Medical', book:'Order Medicines',
   problems:[
-    {i:'repeat',t:'Monthly regulars drift to online apps',s:'whatsapp'},
-    {i:'phone',t:'"Is this medicine in stock?" calls all day',s:'call'},
-    {i:'cal',t:'Pickup requests get lost',s:'booking'},
-    {i:'search',t:'New families nearby can\u2019t find me',s:'maps'},
-    {i:'star',t:'Trust takes years, and reviews are few',s:'reviews'},
-    {i:'unlink',t:'No single place for all my details',s:'links'}],
+    {i:'repeat',t:'Monthly regulars drift to online apps',s:'whatsapp',c:'Regulars drift to apps',d:'Monthly refills now arrive by app instead of from your counter.'},
+    {i:'phone',t:'"Is this medicine in stock?" calls all day',s:'call',c:'Stock calls all day',d:'The phone rings for availability while the counter queue waits.'},
+    {i:'cal',t:'Pickup requests get lost',s:'booking',c:'Lost pickup requests',d:'Orders sent by chat get buried before anyone packs them.'},
+    {i:'search',t:'New families nearby can\u2019t find me',s:'maps',c:'Hard to find nearby',d:'New families in the area walk to the chain they found on Maps.'},
+    {i:'star',t:'Trust takes years, and reviews are few',s:'reviews',c:'Few reviews',d:'Years of trust, but only a few reviews online.'},
+    {i:'unlink',t:'No single place for all my details',s:'links',c:'Scattered details',d:'Timings, number and location are never in one place.'}],
   lines:['My regulars are drifting to online apps.','The phone rings all day for stock checks.','New families nearby don\u2019t know my shop.']},
 { id:'hotel', name:'Hotel & Hospitality', sample:'Seabreeze Residency', book:'Enquire for a Stay',
   c:{wall:'#F8F4EE',wall2:'#ECE3D5',floor:'#C9B79C',floor2:'#B8A385',accent:'#1F4E79',accent2:'#C9A24A'},
   o:{skin:'#C98E6A',hair:'#1F1A17',top:'#1F4E79'},
   problems:[
-    {i:'globe',t:'"What\u2019s the Wi-Fi? Breakfast timings?"',s:'website'},
-    {i:'chat',t:'Booking enquiries on too many channels',s:'whatsapp'},
-    {i:'star',t:'Happy guests leave without reviewing',s:'reviews'},
-    {i:'pin',t:'Guests can\u2019t find the entrance',s:'maps'},
-    {i:'insta',t:'Low social presence',s:'instagram'}],
+    {i:'globe',t:'"What\u2019s the Wi-Fi? Breakfast timings?"',s:'website',c:'Same guest questions',d:'Wi-Fi, breakfast, checkout: asked at the desk all day.'},
+    {i:'chat',t:'Booking enquiries on too many channels',s:'whatsapp',c:'Bookings everywhere',d:'Enquiries arrive by call, chat and email, and some slip through.'},
+    {i:'star',t:'Happy guests leave without reviewing',s:'reviews',c:'Few reviews',d:'Guests check out smiling and never write a word.'},
+    {i:'pin',t:'Guests can\u2019t find the entrance',s:'maps',c:'Hard to find',d:'Taxis stop at the wrong gate.'},
+    {i:'insta',t:'Low social presence',s:'instagram',c:'Low social presence',d:'Travellers book the property they saw online first.'}],
   lines:['Guests ask the same questions every day.','Enquiries arrive on every channel.','Great stays rarely turn into reviews.'],
   draw:p=>`<rect x="34" y="40" width="100" height="58" rx="6" fill="#fff"/>`+rows(8,i=>`<circle cx="${50+(i%4)*22}" cy="${56+Math.floor(i/4)*22}" r="2.4" fill="#9AA5B4"/><rect x="${48+(i%4)*22}" y="${59+Math.floor(i/4)*22}" width="4" height="9" rx="1" fill="${p.c.accent2}"/>`)+`<rect x="18" y="126" width="146" height="66" rx="6" fill="${p.c.accent}"/><rect x="14" y="120" width="154" height="10" rx="4" fill="#F3EDE2"/><path d="M122 120a10 10 0 0 1 20 0z" fill="${p.c.accent2}"/><circle cx="132" cy="108" r="2" fill="${p.c.accent2}"/><path d="M252 112v-62a24 24 0 0 1 48 0v62z" fill="#E3E9DA" stroke="#fff" stroke-width="4"/><rect x="306" y="138" width="40" height="52" rx="6" fill="${p.c.accent2}"/><path d="M318 138v-12h16v12" stroke="#7A5A2B" stroke-width="3" fill="none"/><rect x="350" y="152" width="30" height="38" rx="5" fill="${p.c.accent}"/>`+plant(240,192,.8)},
 { id:'realestate', shop:'realestate', name:'Real Estate', sample:'Skyline Realty', book:'Book a Site Visit',
   c:{wall:'#F4F7FA',wall2:'#E5ECF3',floor:'#D4DDE7',accent:'#2E6FB0',accent2:'#F2B544'},
   o:{skin:'#E1AC86',hair:'#2E2A28',top:'#2B3445'},
   problems:[
-    {i:'book',t:'Sending brochures again and again',s:'website'},
-    {i:'cal',t:'Scheduling site visits by phone',s:'booking'},
-    {i:'pin',t:'Buyers can\u2019t locate the site office',s:'maps'},
-    {i:'star',t:'Few reviews from happy clients',s:'reviews'},
-    {i:'chat',t:'Enquiries lost between calls and chats',s:'whatsapp'}],
+    {i:'book',t:'Sending brochures again and again',s:'website',c:'Repeated brochures',d:'The same PDF forwarded fifty times a week.'},
+    {i:'cal',t:'Scheduling site visits by phone',s:'booking',c:'Site visits by phone',d:'Visits fixed on calls, then forgotten or double-booked.'},
+    {i:'pin',t:'Buyers can\u2019t locate the site office',s:'maps',c:'Hard to find the office',d:'Buyers call from the main road for directions.'},
+    {i:'star',t:'Few reviews from happy clients',s:'reviews',c:'Few client reviews',d:'Happy buyers, but nothing online to show new ones.'},
+    {i:'chat',t:'Enquiries lost between calls and chats',s:'whatsapp',c:'Lost enquiries',d:'Leads split between calls and chats, and some never get answered.'}],
   lines:['Every lead wants the brochure again.','Site visits are hard to coordinate.','Trust is everything, and reviews are few.'],
   draw:p=>`<rect x="22" y="32" width="132" height="112" rx="6" fill="#DCEBF7"/>`+[[30,80,22],[56,62,18],[78,92,26],[108,70,20],[130,86,18]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${144-y}" fill="#BCD2E6"/>`).join('')+`<path d="M88 32v112M22 88h132" stroke="#fff" stroke-width="4"/><rect x="22" y="32" width="132" height="112" rx="6" fill="none" stroke="#fff" stroke-width="5"/><rect x="246" y="140" width="136" height="8" rx="3" fill="#fff"/><rect x="254" y="148" width="6" height="44" fill="#C3CEDA"/><rect x="368" y="148" width="6" height="44" fill="#C3CEDA"/><path d="M286 140v-22l22-17 22 17v22z" fill="#fff" stroke="${p.c.accent}" stroke-width="2"/><path d="M282 120l26-21 26 21" stroke="${p.c.accent2}" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="302" y="124" width="12" height="16" fill="${p.c.accent}"/><rect x="342" y="112" width="30" height="20" rx="3" fill="${p.c.accent2}"/><rect x="356" y="132" width="2" height="8" fill="#9AA5B4"/>`+plant(236,192,.8)},
 { id:'automobile', shop:'automobile', name:'Automobile Dealer', sample:'City Motors', book:'Book a Test Drive',
   problems:[
-    {i:'unlink',t:'Walk-ins leave, and their numbers don\u2019t stay',s:'whatsapp'},
-    {i:'cal',t:'Test drives and services booked on paper',s:'booking'},
-    {i:'insta',t:'Buyers discover cars on Reels first',s:'instagram'},
-    {i:'star',t:'Buyers check reviews before they visit',s:'reviews'},
-    {i:'pin',t:'"How do I reach the showroom?"',s:'maps'},
-    {i:'globe',t:'Buyers can\u2019t find our official website',s:'website'}],
+    {i:'unlink',t:'Walk-ins leave, and their numbers don\u2019t stay',s:'whatsapp',c:'Walk-ins leave',d:'A buyer looks at three cars, then leaves without a number.'},
+    {i:'cal',t:'Test drives and services booked on paper',s:'booking',c:'Paper bookings',d:'Test drives and services in a register that no one checks twice.'},
+    {i:'insta',t:'Buyers discover cars on Reels first',s:'instagram',c:'Reels decide first',d:'Buyers shortlist a model on Instagram before they visit.'},
+    {i:'star',t:'Buyers check reviews before they visit',s:'reviews',c:'Reviews before visits',d:'Buyers compare dealer ratings before they come in.'},
+    {i:'pin',t:'"How do I reach the showroom?"',s:'maps',c:'Hard to find the showroom',d:'Families call from the highway asking for the turn.'},
+    {i:'globe',t:'Buyers can\u2019t find our official website',s:'website',c:'Hidden website',d:'Buyers can not tell your official page from the others.'}],
   lines:['Walk-ins left, and I never got their number.','Buyers research online before they visit.','Test drives are still booked on paper.']},
 { id:'gym', shop:'gym', name:'Fitness & Gym', sample:'Iron Pulse Fitness', book:'Book a Trial Session',
   c:{wall:'#F1F4F8',wall2:'#E1E7EF',floor:'#5A6578',floor2:'#4A5466',accent:'#F26B3A',accent2:'#7E9C7C'},
   o:{skin:'#B97E5C',hair:'#1A1A1A',top:'#F26B3A'},
   problems:[
-    {i:'cal',t:'Trial sessions booked over calls',s:'booking'},
-    {i:'repeat',t:'Members quietly drift away',s:'whatsapp'},
-    {i:'star',t:'Hardly any Google reviews',s:'reviews'},
-    {i:'clock',t:'"What\u2019s the class schedule?"',s:'website'},
-    {i:'insta',t:'Transformations never reach Instagram',s:'instagram'}],
+    {i:'cal',t:'Trial sessions booked over calls',s:'booking',c:'Trials by phone',d:'Trial sessions booked on calls, then forgotten.'},
+    {i:'repeat',t:'Members quietly drift away',s:'whatsapp',c:'Members drift away',d:'Members stop coming quietly, and nobody notices.'},
+    {i:'star',t:'Hardly any Google reviews',s:'reviews',c:'Few Google reviews',d:'Real results, but almost no reviews to prove it.'},
+    {i:'clock',t:'"What\u2019s the class schedule?"',s:'website',c:'Schedule questions',d:'Class timings asked again in every chat.'},
+    {i:'insta',t:'Transformations never reach Instagram',s:'instagram',c:'Wins never shared',d:'Member transformations never reach Instagram.'}],
   lines:['Trial bookings eat up my day.','Members stop coming and I never know why.','My gym needs to be seen online.'],
   draw:p=>`<rect y="118" width="400" height="10" fill="${p.c.accent}" opacity=".85"/><rect x="160" y="24" width="80" height="88" rx="4" fill="#E3E9DA" opacity=".8"/><rect x="22" y="150" width="124" height="6" rx="3" fill="#9AA5B4"/><rect x="28" y="156" width="5" height="36" fill="#9AA5B4"/><rect x="136" y="156" width="5" height="36" fill="#9AA5B4"/>`+[38,64,90,116].map(x=>`<rect x="${x}" y="139" width="6" height="12" rx="2" fill="#2B3445"/><rect x="${x+6}" y="143" width="10" height="4" fill="#9AA5B4"/><rect x="${x+16}" y="139" width="6" height="12" rx="2" fill="#2B3445"/>`).join('')+`<path d="M262 186l92-10" stroke="#2B3445" stroke-width="10" stroke-linecap="round"/><path d="M346 176l14-70" stroke="#2B3445" stroke-width="5" stroke-linecap="round"/><rect x="348" y="94" width="28" height="15" rx="3" fill="#2B3445"/><rect x="352" y="97" width="20" height="9" rx="2" fill="${p.c.accent2}"/><circle cx="244" cy="182" r="9" fill="${p.c.accent}"/><path d="M238 174a6 6 0 0 1 12 0" stroke="${p.c.accent}" stroke-width="3" fill="none"/>`},
 { id:'education', shop:'education', name:'Education', sample:'BrightPath Academy', book:'Book a Demo Class',
   c:{wall:'#F6F8F1',wall2:'#E8EDDD',floor:'#D8CBB4',accent:'#2E7D4F',accent2:'#F2B544'},
   o:{skin:'#E1AC86',hair:'#5A4030',top:'#2E7D4F',long:1},
   problems:[
-    {i:'msgq',t:'Parents asking for course details',s:'website'},
-    {i:'cal',t:'Demo classes scheduled by hand',s:'booking'},
-    {i:'chat',t:'Enquiries spread over many numbers',s:'whatsapp'},
-    {i:'star',t:'Few reviews from parents',s:'reviews'},
-    {i:'pin',t:'"Where is the campus?"',s:'maps'}],
+    {i:'msgq',t:'Parents asking for course details',s:'website',c:'Course enquiries',d:'Parents ask for fees and batches one call at a time.'},
+    {i:'cal',t:'Demo classes scheduled by hand',s:'booking',c:'Manual demo classes',d:'Demo classes arranged by hand and easily missed.'},
+    {i:'chat',t:'Enquiries spread over many numbers',s:'whatsapp',c:'Scattered enquiries',d:'Leads spread over many numbers and chats.'},
+    {i:'star',t:'Few reviews from parents',s:'reviews',c:'Few parent reviews',d:'Results speak, but the review page stays quiet.'},
+    {i:'pin',t:'"Where is the campus?"',s:'maps',c:'Hard to find the campus',d:'Parents call for directions on the first day.'}],
   lines:['Every parent asks the same questions.','Demo classes are hard to schedule.','Reputation lives online, and mine is quiet.'],
   draw:p=>`<rect x="30" y="30" width="150" height="82" rx="4" fill="#fff" stroke="#C9D3DF" stroke-width="3"/><path d="M48 54q10-10 20 0t20 0M48 74h54M48 92h76M136 50l20 20M156 50l-20 20" stroke="${p.c.accent}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="290" y="36" width="92" height="156" rx="4" fill="#C8A77E"/>`+[76,116,156].map(y=>`<rect x="296" y="${y}" width="80" height="4" fill="#A88458"/>`+rows(6,i=>`<rect x="${300+i*12}" y="${y-[30,24,32,26,28,22][i]}" width="9" height="${[30,24,32,26,28,22][i]}" rx="1.5" fill="${['#2E7D4F','#F2B544','#fff','#E5484D','#4F6B52','#9AA5B4'][(i+y)%6]}"/>`)).join('')+`<rect x="48" y="150" width="96" height="6" rx="3" fill="#A88458"/><rect x="54" y="156" width="5" height="36" fill="#A88458"/><rect x="134" y="156" width="5" height="36" fill="#A88458"/><circle cx="124" cy="143" r="6" fill="#E5484D"/>`+plant(250,192,.8)},
 { id:'retail', shop:'kirana', name:'Grocery & Kirana', sample:'Daily Fresh Mart', book:'Book a Pickup Slot',
   c:{wall:'#F4F3EC',wall2:'#E9EFF6',floor:'#DBE2EB',accent:'#E0533D',accent2:'#2F8F6B'},
   o:{skin:'#D9A27E',hair:'#2B2230',top:'#2F8F6B',apron:'#E0533D'},
   problems:[
-    {i:'chat',t:'"Is this in stock today?"',s:'whatsapp'},
-    {i:'star',t:'Regulars never leave reviews',s:'reviews'},
-    {i:'pin',t:'New customers can\u2019t find the store',s:'maps'},
-    {i:'globe',t:'No real online presence',s:'website'},
-    {i:'trend',t:'Offers don\u2019t reach anyone',s:'instagram'}],
+    {i:'chat',t:'"Is this in stock today?"',s:'whatsapp',c:'Stock questions',d:'Customers call to ask if an item is in today.'},
+    {i:'star',t:'Regulars never leave reviews',s:'reviews',c:'Few reviews',d:'Regulars for years, and still almost no reviews.'},
+    {i:'pin',t:'New customers can\u2019t find the store',s:'maps',c:'Hard to find the store',d:'New residents shop at the store they find on Maps.'},
+    {i:'globe',t:'No real online presence',s:'website',c:'No online presence',d:'Search for your shop and nothing official shows up.'},
+    {i:'trend',t:'Offers don\u2019t reach anyone',s:'instagram',c:'Offers go unseen',d:'Weekly offers that only reach people already inside.'}],
   lines:['The same questions, every single day.','Loyal customers, but no reviews.','My offers deserve a bigger audience.'],
   draw:p=>`<rect width="400" height="20" fill="${p.c.accent}"/>`+rows(10,i=>`<rect x="${i*40+20}" width="20" height="20" fill="#fff" opacity=".9"/>`)+`<rect x="18" y="38" width="132" height="154" rx="4" fill="#fff" stroke="#DCE3EC"/>`+[78,118,158].map((y,k)=>`<rect x="22" y="${y}" width="124" height="4" fill="#DCE3EC"/>`+rows(6,i=>k%2?`<circle cx="${34+i*20}" cy="${y-8}" r="7" fill="${['#F2B544','#E0533D','#2F8F6B'][(i+k)%3]}"/>`:`<rect x="${28+i*20}" y="${y-22}" width="13" height="22" rx="2" fill="${['#4F6B52','#E0533D','#F2B544','#2F8F6B'][(i+k)%4]}"/>`)).join('')+`<rect x="268" y="132" width="114" height="60" rx="6" fill="${p.c.accent2}"/><rect x="264" y="126" width="122" height="8" rx="4" fill="#fff"/><rect x="288" y="104" width="32" height="22" rx="3" fill="#2B3445"/><rect x="292" y="107" width="24" height="12" rx="2" fill="#9FD8CF"/><path d="M334 126l4-14h28l4 14z" fill="${p.c.accent}"/><path d="M342 112q10-14 20 0" stroke="${p.c.accent}" stroke-width="2.5" fill="none"/>`+plant(246,192,.8)},
 { id:'electronics', shop:'electronics', name:'Electronics & Mobiles', sample:'Digital Planet', book:'Book a Demo',
   problems:[
-    {i:'swap',t:'They try it here, then buy online',s:'whatsapp'},
-    {i:'msgq',t:'Customers never hear about our offers',s:'instagram'},
-    {i:'phone',t:'"Is this model in stock?" calls',s:'call'},
-    {i:'cal',t:'Installation and repair requests get lost',s:'booking'},
-    {i:'star',t:'Big chains look more trusted online',s:'reviews'},
-    {i:'pin',t:'Shoppers nearby walk past to the chain',s:'maps'}],
+    {i:'swap',t:'They try it here, then buy online',s:'whatsapp',c:'Showrooming',d:'They test it in your store, then order it online.'},
+    {i:'msgq',t:'Customers never hear about our offers',s:'instagram',c:'Offers go unseen',d:'Festive offers and EMI deals that nobody hears about.'},
+    {i:'phone',t:'"Is this model in stock?" calls',s:'call',c:'Stock calls',d:'Model availability asked again on every call.'},
+    {i:'cal',t:'Installation and repair requests get lost',s:'booking',c:'Lost service requests',d:'Installation and repair requests buried in your phone.'},
+    {i:'star',t:'Big chains look more trusted online',s:'reviews',c:'Chains look more trusted',d:'Shoppers trust the big chain’s ratings over yours.'},
+    {i:'pin',t:'Shoppers nearby walk past to the chain',s:'maps',c:'Hard to find',d:'Shoppers nearby walk past you to the chain store.'}],
   lines:['They tried it here, then bought online.','Customers never knew our offers.','Repair calls got lost in my phone.']},
 { id:'studio', shop:'studio', name:'Creative Studio', sample:'Pixel Craft Studio', book:'Book a Session',
   problems:[
-    {i:'insta',t:'My best work is buried in my feed',s:'instagram'},
-    {i:'cal',t:'Shoot and session dates clash',s:'booking'},
-    {i:'star',t:'Happy clients rarely leave reviews',s:'reviews'},
-    {i:'globe',t:'No portfolio website to share',s:'website'},
-    {i:'chat',t:'Quotes and briefs get lost in chats',s:'whatsapp'},
-    {i:'unlink',t:'My links are scattered everywhere',s:'links'}],
+    {i:'insta',t:'My best work is buried in my feed',s:'instagram',c:'Work buried in feed',d:'Your best projects scroll away under last week’s posts.'},
+    {i:'cal',t:'Shoot and session dates clash',s:'booking',c:'Session clashes',d:'Two clients book the same shoot day.'},
+    {i:'star',t:'Happy clients rarely leave reviews',s:'reviews',c:'Few Google reviews',d:'Clients love the work, but rarely leave a review.'},
+    {i:'globe',t:'No portfolio website to share',s:'website',c:'No portfolio site',d:'Clients ask for a link and you send ten screenshots.'},
+    {i:'chat',t:'Quotes and briefs get lost in chats',s:'whatsapp',c:'Briefs lost in chats',d:'Quotes and briefs scattered across conversations.'},
+    {i:'unlink',t:'My links are scattered everywhere',s:'links',c:'Scattered links',d:'Behance, Instagram and YouTube shared one at a time.'}],
   lines:['My best work is buried in my feed.','Clients keep asking for a portfolio link.','Bookings live in scattered chats.']},
 { id:'footwear', shop:'footwear', name:'Footwear', sample:'Step Up Footwear', book:'Book a Visit',
   problems:[
-    {i:'phone',t:'"Do you have this in size 9?" calls',s:'call'},
-    {i:'insta',t:'New arrivals go unnoticed',s:'instagram'},
-    {i:'chat',t:'Sending photos of every design one by one',s:'whatsapp'},
-    {i:'star',t:'Few reviews next to big brands',s:'reviews'},
-    {i:'pin',t:'"Where exactly is your shop?"',s:'maps'},
-    {i:'repeat',t:'Festive buyers never come back',s:'facebook'}],
+    {i:'phone',t:'"Do you have this in size 9?" calls',s:'call',c:'Size calls',d:'Every caller asks if their size is in stock.'},
+    {i:'insta',t:'New arrivals go unnoticed',s:'instagram',c:'New arrivals unseen',d:'Fresh styles arrive and nobody outside the store knows.'},
+    {i:'chat',t:'Sending photos of every design one by one',s:'whatsapp',c:'Photos one by one',d:'Each design sent as a separate photo on WhatsApp.'},
+    {i:'star',t:'Few reviews next to big brands',s:'reviews',c:'Few reviews',d:'Comfortable shoes, loyal buyers, and few reviews next to big brands.'},
+    {i:'pin',t:'"Where exactly is your shop?"',s:'maps',c:'Hard to find the shop',d:'Customers call from the market asking for your lane.'},
+    {i:'repeat',t:'Festive buyers never come back',s:'facebook',c:'No repeat customers',d:'Festive buyers come once, then never return.'}],
   lines:['Every caller asks if their size is in stock.','New arrivals go unnoticed.','Festive buyers never come back.']},
 { id:'hardware', shop:'hardware', name:'Hardware & Tools', sample:'Sharma Hardware', book:'Request a Quote',
   problems:[
-    {i:'phone',t:'"Is this part in stock?" calls all day',s:'call'},
-    {i:'chat',t:'Contractors send long lists on WhatsApp',s:'whatsapp'},
-    {i:'cal',t:'Bulk orders and pickups get mixed up',s:'booking'},
-    {i:'pin',t:'New contractors can\u2019t find my shop',s:'maps'},
-    {i:'star',t:'Online, I look like any other shop',s:'reviews'},
-    {i:'globe',t:'No list of the brands we stock online',s:'website'}],
+    {i:'phone',t:'"Is this part in stock?" calls all day',s:'call',c:'Stock calls all day',d:'The phone rings for one part while the counter waits.'},
+    {i:'chat',t:'Contractors send long lists on WhatsApp',s:'whatsapp',c:'Long WhatsApp lists',d:'Contractors send forty-item lists as scattered messages.'},
+    {i:'cal',t:'Bulk orders and pickups get mixed up',s:'booking',c:'Mixed-up pickups',d:'Bulk orders and pickup times get confused.'},
+    {i:'pin',t:'New contractors can\u2019t find my shop',s:'maps',c:'Hard to find the shop',d:'New contractors buy from the shop they find on Maps.'},
+    {i:'star',t:'Online, I look like any other shop',s:'reviews',c:'Looks like any shop',d:'Online, nothing shows what makes your shop reliable.'},
+    {i:'globe',t:'No list of the brands we stock online',s:'website',c:'Brands not listed',d:'Customers can not see which brands you stock.'}],
   lines:['The phone rings all day for stock checks.','Big orders arrive as long WhatsApp lists.','New contractors don\u2019t know my shop.']},
 { id:'sweets', shop:'sweets', name:'Sweet Shop', sample:'Shree Mithai Bhandar', book:'Pre-order Sweets',
   problems:[
-    {i:'cal',t:'Festival orders pile up at the last minute',s:'booking'},
-    {i:'chat',t:'Gift box orders take endless messages',s:'whatsapp'},
-    {i:'insta',t:'Festive specials go unseen',s:'instagram'},
-    {i:'star',t:'Loyal customers, very few reviews',s:'reviews'},
-    {i:'pin',t:'"Which branch is nearest to me?"',s:'maps'},
-    {i:'phone',t:'Missed calls on the busiest days',s:'call'}],
+    {i:'cal',t:'Festival orders pile up at the last minute',s:'booking',c:'Festival order rush',d:'Diwali orders all arrive in the same two days.'},
+    {i:'chat',t:'Gift box orders take endless messages',s:'whatsapp',c:'Gift box chats',d:'Bulk gift orders take endless back-and-forth messages.'},
+    {i:'insta',t:'Festive specials go unseen',s:'instagram',c:'Specials unseen',d:'Festive specials that only regulars ever hear about.'},
+    {i:'star',t:'Loyal customers, very few reviews',s:'reviews',c:'Few Google reviews',d:'Generations of loyal customers, very few reviews.'},
+    {i:'pin',t:'"Which branch is nearest to me?"',s:'maps',c:'Branch confusion',d:'Customers ask which branch is nearest to them.'},
+    {i:'phone',t:'Missed calls on the busiest days',s:'call',c:'Missed calls',d:'On the busiest days, the phone rings out unanswered.'}],
   lines:['Festival orders all arrive at once.','Gift box orders take endless messages.','My festive specials go unseen.']},
 { id:'other', shop:'studio', name:'Other', sample:'Your Business', book:'Book Appointment',
   c:{wall:'#F5F8FC',wall2:'#E5EDF6',floor:'#D6DFEA',accent:'#4F6B52',accent2:'#7E9C7C'},
   o:{skin:'#E1AC86',hair:'#2E2A28',top:'#4F6B52'},
   problems:[
-    {i:'search',t:'Customers can\u2019t find my details',s:'website'},
-    {i:'star',t:'Reviews rarely come in',s:'reviews'},
-    {i:'pin',t:'"How do I reach you?"',s:'maps'},
-    {i:'chat',t:'Enquiries scattered across apps',s:'whatsapp'},
-    {i:'unlink',t:'Too many links, no single home',s:'links'}],
+    {i:'search',t:'Customers can\u2019t find my details',s:'website',c:'Details hard to find',d:'Customers search for your details and give up.'},
+    {i:'star',t:'Reviews rarely come in',s:'reviews',c:'Few reviews',d:'Happy customers, but reviews rarely come in.'},
+    {i:'pin',t:'"How do I reach you?"',s:'maps',c:'Hard to find',d:'People call to ask how to reach you.'},
+    {i:'chat',t:'Enquiries scattered across apps',s:'whatsapp',c:'Scattered enquiries',d:'Messages spread across apps, and some get missed.'},
+    {i:'unlink',t:'Too many links, no single home',s:'links',c:'Too many links',d:'No single home for everything your business offers.'}],
   lines:['Customers can\u2019t find what they need.','Good service, but few reviews.','Everything I offer lives in different places.'],
   draw:p=>`<path d="M14 52h372l-12-24H26z" fill="${p.c.accent}"/>`+rows(12,i=>`<path d="M${14+i*31} 52a15.5 9 0 0 0 31 0z" fill="${i%2?p.c.accent:'#fff'}"/>`)+`<rect x="24" y="66" width="130" height="100" rx="6" fill="#E3E9DA"/><rect x="246" y="66" width="130" height="100" rx="6" fill="#E3E9DA"/><path d="M40 90l26-14M40 110l50-28M262 90l26-14M262 110l50-28" stroke="#fff" stroke-width="5" opacity=".7" stroke-linecap="round"/><rect x="18" y="166" width="142" height="26" rx="4" fill="#fff"/><rect x="240" y="166" width="142" height="26" rx="4" fill="#fff"/>`+plant(40,166,.7)+plant(360,166,.7)}
 ];
@@ -801,7 +809,7 @@ const qr = seed => { if (qrCache[seed]) return qrCache[seed];
   }
   return qrCache[seed] = `<svg class="qr" viewBox="-1 -1 27 27" aria-hidden="true"><rect x="-1" y="-1" width="27" height="27" rx="1.2" fill="#fff"/><path d="${d}" fill="currentColor" fill-rule="evenodd"/><rect x="10.2" y="10.2" width="4.6" height="4.6" rx="1.2" fill="#7E9C7C"/><path d="M11.4 12.5h2.2M12.5 11.4v2.2" stroke="#fff" stroke-width=".7" stroke-linecap="round"/></svg>`; };
 
-const stand = name => `<div class="stand" aria-hidden="true"><div class="st-sh"></div><div class="st-b"><div class="st-p"><div class="st-c"><div class="st-l"><img src="aiqr-logo.webp" alt=""><span>AI QR</span></div>${qr(name)}<div class="st-s">Scan to connect</div><div class="st-n">${esc(name)}</div></div><i class="st-g"></i></div><div class="st-base"></div></div></div>`;
+const stand = name => `<div class="stand" aria-hidden="true"><div class="st-sh"></div><div class="st-b"><div class="st-p"><div class="st-c"><div class="st-l"><img src="aiqr-logo.webp" alt=""><span>AIQR</span></div>${qr(name)}<div class="st-s">Scan to connect</div><div class="st-n">${esc(name)}</div></div><i class="st-g"></i></div><div class="st-base"></div></div></div>`;
 
 /* ---------- state ---------- */
 const S = {scene:0, ind:null, name:''};
@@ -839,6 +847,7 @@ function next() {
 }
 function chrome() {
   const i = S.scene;
+  document.body.classList.toggle('dk-scene', i === 3);
   $('#prog').innerHTML = rows(N, k => `<button type="button" class="${k < i ? 'done' : ''}${k === i ? ' on' : ''}" ${can(k) && k !== i ? '' : 'disabled'} aria-label="Step ${k + 1} of ${N}"${k === i ? ' aria-current="step"' : ''}></button>`);
   $('#bot').classList.toggle('hide', i === 0);
   $('#back').hidden = i === 0;
@@ -916,22 +925,31 @@ $('#nameForm').addEventListener('submit', e => { e.preventDefault(); submitName(
 $('#chg').addEventListener('click', () => go(1));
 
 /* ---------- scene 4: problem story ---------- */
-const POS = [[2,6],[66,4],[0,40],[69,36],[4,74],[66,70],[36,0]];
+/* chips sit in a left and a right column; tapping one opens its card */
 enter[3] = () => {
-  const p = ind();
-  $('#h3').textContent = `A typical day at ${bname()}.`;
-  $('#art3').innerHTML = art(p, {owner:1, night:1}); $('#art3').classList.toggle('has-shop', !!p.shop);
-  $('#bubs').innerHTML = p.problems.map((q, k) => `<div class="bb" style="--x:${POS[k][0]}%;--y:${POS[k][1]}%"><span class="bi">${ic(q.i)}</span><span><small>${META[q.s]}</small>${esc(q.t)}</span></div>`).join('');
-  play3();
+  const p = ind(), n = p.problems.length;
+  $('#p3sub').textContent = `Tap a problem to see how it looks at ${bname()}.`;
+  $('#p3shop').innerHTML = art(p, {night:1});
+  $('#p3blur').style.backgroundImage = p.shop ? `url("shops/night/${p.shop}.webp")` : 'none';
+  const wide = innerWidth >= 900;
+  $('#chips3').innerHTML = p.problems.map((q, k) => {
+    const side = k % 2 ? 'r' : 'l', row = Math.floor(k / 2), rows = Math.ceil(n / 2);
+    const y = wide ? 26 + row * (46 / Math.max(1, rows - 1)) + (k % 2) * 6 : [25, 50, 62, 73][row] + (k % 2) * 4;
+    const x = wide ? 5 + (row % 2) * 7 : 3;
+    return `<button type="button" role="listitem" class="c3 ${side}" data-k="${k}" style="--x:${x}%;--y:${y.toFixed(1)}%;--d:${300 + k * 120}ms"><i>${ic(q.i)}</i>${esc(q.c || q.t)}</button>`;
+  }).join('');
+  $('#card3').classList.remove('in');
 };
-function play3() {
-  clearT();
-  const p = ind(), els = $$('#bubs .bb'), svg = $('#art3 svg'), cap = $('#cap');
-  els.forEach(e => e.classList.remove('in', 'old')); svg?.classList.remove('worried'); cap.classList.remove('in');
-  els.forEach((e, k) => later(() => { e.classList.add('in'); els.forEach((x, j) => x.classList.toggle('old', j < k - 2)); if (k === 1) svg?.classList.add('worried'); }, 700 + k * 950));
-  p.lines.forEach((l, k) => later(() => { cap.classList.remove('in'); later(() => { cap.textContent = l; cap.classList.add('in'); }, 260); }, 400 + k * 2600));
+function showProblem(k) {
+  const q = ind().problems[k];
+  $$('.c3').forEach(c => c.classList.toggle('on', +c.dataset.k === k));
+  $(`.c3[data-k="${k}"]`).classList.add('seen');
+  $('#c3t').textContent = q.t.replace(/^"|"$/g, '');
+  $('#c3d').textContent = q.d || '';
+  $('#card3').classList.add('in');
 }
-$('#replay3').addEventListener('click', play3);
+$('#chips3').addEventListener('click', e => { const c = e.target.closest('.c3'); if (c) showProblem(+c.dataset.k); });
+$('#c3x').addEventListener('click', () => { $('#card3').classList.remove('in'); $$('.c3').forEach(c => c.classList.remove('on')); });
 
 /* ---------- scene 5: hub + phone demo ---------- */
 const HUB = ['reviews', 'booking', 'website', 'whatsapp', 'call', 'maps', 'instagram', 'facebook', 'links'];
@@ -954,9 +972,9 @@ function renderPhone() {
   const slug = n.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, '');
   switch (PV) {
     case 'scan': case 'scanning':
-      h = `<div class="pv-scan${PV === 'scanning' ? ' scanning' : ''}"><div class="cam">${qr(n)}<i class="scanline"></i></div><p>${PV === 'scanning' ? 'Scanning\u2026' : 'Your customer points their camera at the AI QR stand.'}</p><button type="button" class="btn pri" data-go="scanning">${ic('qr')}Scan the QR</button></div>`; break;
+      h = `<div class="pv-scan${PV === 'scanning' ? ' scanning' : ''}"><div class="cam">${qr(n)}<i class="scanline"></i></div><p>${PV === 'scanning' ? 'Scanning\u2026' : 'Your customer points their camera at the AIQR stand.'}</p><button type="button" class="btn pri" data-go="scanning">${ic('qr')}Scan the QR</button></div>`; break;
     case 'page':
-      h = `<div class="pg"><div class="pg-hero">${art(p)}<div class="pg-logo">${ini}</div></div><div class="pg-b"><h3>${esc(n)}</h3><p class="pg-c">${esc(p.name)}</p><div class="acts">${[['booking', p.book], ['reviews', 'Write a Google Review'], ['whatsapp', 'WhatsApp'], ['call', 'Call Now'], ['instagram', 'Instagram'], ['website', 'Website'], ['maps', 'Get Directions']].map(([id, l], k) => `<button type="button" class="act${k === 0 ? ' main' : ''}" data-go="${id}"><i>${ic(SV[id].i)}</i>${esc(l)}${ic('right', 'chev')}</button>`).join('')}</div><div class="soc"><button type="button" data-go="facebook" aria-label="Facebook">${ic('fb')}</button><button type="button" data-go="instagram" aria-label="Instagram">${ic('insta')}</button><button type="button" data-go="links" aria-label="All social links">${ic('link')}</button></div><p class="pwr">Powered by AI QR</p></div></div>`; break;
+      h = `<div class="pg"><div class="pg-hero">${art(p)}<div class="pg-logo">${ini}</div></div><div class="pg-b"><h3>${esc(n)}</h3><p class="pg-c">${esc(p.name)}</p><div class="acts">${[['booking', p.book], ['reviews', 'Write a Google Review'], ['whatsapp', 'WhatsApp'], ['call', 'Call Now'], ['instagram', 'Instagram'], ['website', 'Website'], ['maps', 'Get Directions']].map(([id, l], k) => `<button type="button" class="act${k === 0 ? ' main' : ''}" data-go="${id}"><i>${ic(SV[id].i)}</i>${esc(l)}${ic('right', 'chev')}</button>`).join('')}</div><div class="soc"><button type="button" data-go="facebook" aria-label="Facebook">${ic('fb')}</button><button type="button" data-go="instagram" aria-label="Instagram">${ic('insta')}</button><button type="button" data-go="links" aria-label="All social links">${ic('link')}</button></div><p class="pwr">Powered by AIQR</p></div></div>`; break;
     case 'booking': {
       const ds = days();
       h = `<div class="sv">${hdr(p.book)}<div class="sv-b"><span class="lbl">Choose a day</span><div class="chips">${ds.map(d => `<button type="button" data-day="${esc(d)}" class="${pd.day === d ? 'on' : ''}">${esc(d)}</button>`).join('')}</div><span class="lbl">Choose a time</span><div class="chips">${TIMES.map(t => `<button type="button" data-time="${t}" class="${pd.time === t ? 'on' : ''}">${t}</button>`).join('')}</div><button type="button" class="btn pri full" data-go="booked" ${pd.day && pd.time ? '' : 'disabled'}>Request booking</button></div></div>`; break; }
@@ -1033,7 +1051,7 @@ enter[6] = () => {
   $('#h7').textContent = `${n}, Your Digital Experience Starts Here.`;
   $('#fSv').innerHTML = ['booking', 'reviews', 'whatsapp', 'call', 'maps', 'instagram', 'website'].map(s => `<span>${ic(SV[s].i)}${SV[s].s}</span>`).join('');
   const url = SETUP_URL ? `${SETUP_URL}${SETUP_URL.includes('?') ? '&' : '?'}category=${encodeURIComponent(p.id)}&name=${encodeURIComponent(n)}` : '';
-  $('#ctas').innerHTML = (url ? `<a class="btn pri" id="create" href="${esc(url)}" target="_blank" rel="noopener">` : `<button class="btn pri" id="create" type="button">`) + `Create My AI QR${ic('right')}` + (url ? '</a>' : '</button>') + `<button class="btn sec" id="explore" type="button">Explore Features</button>`;
+  $('#ctas').innerHTML = (url ? `<a class="btn pri" id="create" href="${esc(url)}" target="_blank" rel="noopener">` : `<button class="btn pri" id="create" type="button">`) + `Create My AIQR${ic('right')}` + (url ? '</a>' : '</button>') + `<button class="btn sec" id="explore" type="button">Explore Features</button>`;
 };
 $('#ctas').addEventListener('click', e => {
   if (e.target.closest('#explore')) go(4);
@@ -1042,7 +1060,7 @@ $('#ctas').addEventListener('click', e => {
 let lastFocus = null;
 function openSheet() {
   const p = ind(), n = bname();
-  $('#shT').textContent = `Your AI QR for ${n}`;
+  $('#shT').textContent = `Your AIQR for ${n}`;
   $('#shP').textContent = `${p.name} \u00b7 here\u2019s what your QR page will connect:`;
   $('#shL').innerHTML = ['booking', 'reviews', 'whatsapp', 'call', 'maps', 'instagram', 'facebook', 'website'].map(s => `<li>${ic(SV[s].i)}${s === 'booking' ? esc(p.book) : SV[s].l}</li>`).join('');
   lastFocus = document.activeElement; $('#sheet').classList.add('in'); $('#shDone').focus();
@@ -1051,7 +1069,7 @@ function closeSheet() { $('#sheet').classList.remove('in'); lastFocus && lastFoc
 $('#shDone').addEventListener('click', closeSheet);
 $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
 $('#shCopy').addEventListener('click', async () => {
-  const p = ind(); const txt = `AI QR setup\nBusiness: ${bname()}\nCategory: ${p.name}\nServices: ${[p.book, 'Google Reviews', 'WhatsApp', 'Call', 'Google Maps', 'Instagram', 'Facebook', 'Website'].join(', ')}`;
+  const p = ind(); const txt = `AIQR setup\nBusiness: ${bname()}\nCategory: ${p.name}\nServices: ${[p.book, 'Google Reviews', 'WhatsApp', 'Call', 'Google Maps', 'Instagram', 'Facebook', 'Website'].join(', ')}`;
   try { await navigator.clipboard.writeText(txt); toast('Details copied'); } catch (err) { toast('Copy isn\u2019t available here'); }
 });
 
