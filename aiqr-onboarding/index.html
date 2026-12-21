@@ -92,37 +92,32 @@ h1:focus,h2:focus{outline:none}
 
 <main id="stage">
 
-<!-- SCENE 01 · WELCOME -->
+<!-- SCENE 01 · WELCOME (design 2 · Sage & Oat) -->
 <style>
-#s0{padding-bottom:calc(env(safe-area-inset-bottom) + 28px);background:radial-gradient(120% 70% at 50% 25%,#fff 0,#F3F8FD 60%,#EAF2FA 100%)}
-#parts{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.w0{flex-direction:column;align-items:center;text-align:center;gap:clamp(20px,4vh,40px);position:relative}
-.w0t{display:grid;gap:18px;justify-items:center;max-width:620px}
-.w0 h1{font-size:clamp(34px,7.4vw,52px)}
-.h3d{position:relative;width:min(60vw,36vh,330px);aspect-ratio:1;perspective:1100px;display:grid;place-items:center}
-.h3d::before{content:"";position:absolute;inset:-22%;background:radial-gradient(closest-side,rgba(56,167,245,.3),transparent);filter:blur(8px);animation:pulse 5s ease-in-out infinite}
-.h3d::after{content:"";position:absolute;left:14%;right:14%;bottom:-12%;height:12%;border-radius:50%;background:radial-gradient(closest-side,rgba(23,43,77,.22),transparent);animation:shadow 8s ease-in-out infinite}
-.tile{position:relative;width:76%;aspect-ratio:1;transform-style:preserve-3d;animation:float 8s ease-in-out infinite}
-.tl{position:absolute;inset:0;border-radius:20%;background:linear-gradient(145deg,#CFE5F7,#A9CBE6);transform:translateZ(calc(var(--z) * 1px))}
-.tl.f{background:linear-gradient(150deg,#fff 0,#F1F8FE 55%,#E2F0FB 100%);box-shadow:inset 0 0 0 1.5px #fff,inset 0 -14px 30px rgba(56,167,245,.16);display:grid;place-items:center;padding:15%;overflow:hidden}
-.tl.f .qr{width:100%;color:var(--ink)}
-.tl.f::after{content:"";position:absolute;inset:-40%;background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.85) 50%,transparent 58%);animation:glare 7s ease-in-out infinite}
-@keyframes float{0%,100%{transform:translateY(0) rotateX(14deg) rotateY(-28deg)}50%{transform:translateY(-16px) rotateX(6deg) rotateY(28deg)}}
-@keyframes shadow{0%,100%{transform:scaleX(1);opacity:1}50%{transform:scaleX(.86);opacity:.7}}
-@keyframes pulse{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.06)}}
-@keyframes glare{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
+#s0{--sage:#4F6B52;padding-bottom:calc(env(safe-area-inset-bottom) + 28px);background:linear-gradient(170deg,#F3F1E8 0%,#E3E7D8 50%,#CBD5C0 100%)}
+.w0{flex-direction:column;align-items:center;text-align:center;gap:clamp(24px,4vh,40px)}
+.w0t{display:grid;gap:16px;justify-items:center;max-width:560px}
+.w0 h1{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(30px,6.6vw,48px);line-height:1.15;letter-spacing:-.01em;color:#26332B}
+.w0 .sub{color:#56665A}
+.arch{position:relative;width:min(70vw,38vh,300px);aspect-ratio:270/340;border-radius:999px 999px 28px 28px;overflow:hidden;border:6px solid #FAF8F1;background:#FAF8F1;box-shadow:0 30px 50px -24px rgba(48,70,52,.5)}
+.arch img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;transform:scale(1.22);opacity:0;transition:opacity 1.2s var(--ease)}
+.arch img.on{opacity:1}
+#startBtn{background:linear-gradient(135deg,#6F8A6E,var(--sage));color:#F7F8F1;box-shadow:0 14px 28px -12px rgba(79,107,82,.6),inset 0 1px 0 rgba(255,255,255,.25);min-width:min(100%,320px)}
+#startBtn:hover{filter:brightness(1.06)}
+.w0 .time{font-size:14px;color:#56665A}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+@keyframes glare{0%{transform:translateX(-55%)}55%,100%{transform:translateX(55%)}}
 #s0.on .rise{animation:rise .9s var(--ease) both;animation-delay:var(--d,0s)}
-@media(min-width:900px){.w0{flex-direction:row-reverse;justify-content:space-between;text-align:left}.w0t{justify-items:start}.h3d{width:min(38vw,440px)}}
+@media(min-width:900px){.w0{flex-direction:row-reverse;justify-content:space-between;text-align:left}.w0t{justify-items:start}.arch{width:min(34vw,400px)}}
 </style>
 <section class="scene" id="s0" aria-labelledby="h0">
-  <canvas id="parts" aria-hidden="true"></canvas>
   <div class="wrap w0">
-    <div class="h3d rise" style="--d:.1s" aria-hidden="true"><div class="tile" id="tile"></div></div>
+    <div class="arch rise" id="arch" style="--d:.1s" aria-hidden="true"></div>
     <div class="w0t">
-      <h1 id="h0" tabindex="-1" class="rise" style="--d:.35s">Your Business Deserves a Smarter Digital Experience.</h1>
-      <p class="sub rise" style="--d:.55s">Discover how one smart QR can connect your business to the digital world.</p>
-      <button class="btn pri rise" id="startBtn" type="button" style="--d:.8s">Let's Get Started <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <h1 id="h0" tabindex="-1" class="rise" style="--d:.3s">Your Business Deserves a Smarter Digital Experience.</h1>
+      <p class="sub rise" style="--d:.45s">Discover how one smart QR connects your shop to reviews, bookings, WhatsApp and more.</p>
+      <button class="btn pri rise" id="startBtn" type="button" style="--d:.6s">Let's Get Started <svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
+      <span class="time rise" style="--d:.7s">Takes about 2 minutes</span>
     </div>
   </div>
 </section>
@@ -862,22 +857,12 @@ addEventListener('keydown', e => {
 });
 
 /* ---------- scene 1: welcome ---------- */
-$('#tile').innerHTML = rows(9, k => `<div class="tl${k === 8 ? ' f' : ''}" style="--z:${k * 2}">${k === 8 ? qr('AI QR welcome') : ''}</div>`);
-const cv = $('#parts'), cx = cv.getContext('2d'); let pr = 0, P = [];
-function sizeCv() { const d = Math.min(2, devicePixelRatio || 1); cv.width = innerWidth * d; cv.height = innerHeight * d; }
-addEventListener('resize', sizeCv); sizeCv();
-function startParts() {
-  if (RM || pr) return;
-  if (!P.length) P = Array.from({length:48}, () => ({a:Math.random() * 6.283, r:.55 + Math.random() * .75, s:(.0015 + Math.random() * .003) * (Math.random() < .5 ? -1 : 1), z:Math.random(), sz:.8 + Math.random() * 2.4}));
-  const h3 = $('.h3d');
-  const f = () => { const b = h3.getBoundingClientRect(), d = cv.width / innerWidth, X = (b.left + b.width / 2) * d, Y = (b.top + b.height / 2) * d, R = b.width * .72 * d;
-    cx.clearRect(0, 0, cv.width, cv.height); cx.fillStyle = '#38A7F5';
-    for (const q of P) { q.a += q.s; const x = X + Math.cos(q.a) * R * q.r, y = Y + Math.sin(q.a) * R * q.r * .45 - q.z * 18 * d;
-      cx.globalAlpha = .18 + .55 * q.z * (.6 + .4 * Math.sin(q.a * 3)); cx.beginPath(); cx.arc(x, y, q.sz * d, 0, 6.283); cx.fill(); }
-    pr = requestAnimationFrame(f); };
-  pr = requestAnimationFrame(f);
-}
-function stopParts() { cancelAnimationFrame(pr); pr = 0; }
+/* the arch window slowly cross-fades through a few storefronts (static with reduced motion) */
+const ARCH = ['cafe', 'jewellery', 'salon', 'bakery', 'automobile'];
+$('#arch').innerHTML = ARCH.map((k, i) => `<img src="shops/day/${k}.webp" alt=""${i ? ' loading="lazy"' : ''} class="${i ? '' : 'on'}" decoding="async">`).join('');
+let pr = 0, ak = 0;
+function startParts() { if (RM || pr) return; pr = setInterval(() => { const im = $$('#arch img'); im[ak].classList.remove('on'); ak = (ak + 1) % im.length; im[ak].classList.add('on'); }, 3200); }
+function stopParts() { clearInterval(pr); pr = 0; }
 enter[0] = startParts;
 
 /* ---------- scene 2: choose business ---------- */
