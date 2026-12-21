@@ -853,19 +853,7 @@ $('#back').addEventListener('click', () => go(S.scene - 1));
 $('#skip').addEventListener('click', () => go(S.scene === 0 ? 1 : N - 1));
 $('#startBtn').addEventListener('click', () => go(1));
 
-/* wheel / swipe at the edge of a scene moves to the next or previous scene */
-let lock = 0;
-const blocked = t => t.closest && t.closest('.screen,.ba,input,#sheet');
-function edgeNav(dir) {
-  const sc = scenes[S.scene]; if (Date.now() < lock || $('#sheet').classList.contains('in')) return;
-  const atB = sc.scrollTop + sc.clientHeight >= sc.scrollHeight - 2, atT = sc.scrollTop <= 0;
-  if (dir > 0 && atB && S.scene < N - 1) { lock = Date.now() + 1200; next(); }
-  else if (dir < 0 && atT && S.scene > 0) { lock = Date.now() + 1200; go(S.scene - 1); }
-}
-addEventListener('wheel', e => { if (!blocked(e.target) && Math.abs(e.deltaY) > 24) edgeNav(Math.sign(e.deltaY)); }, {passive:true});
-let ty = null;
-addEventListener('touchstart', e => { ty = blocked(e.target) ? null : e.touches[0].clientY; }, {passive:true});
-addEventListener('touchend', e => { if (ty === null) return; const dy = ty - e.changedTouches[0].clientY; if (Math.abs(dy) > 70) edgeNav(Math.sign(dy)); ty = null; }, {passive:true});
+/* scenes change only with the Back / Next buttons, progress bar and arrow keys (no wheel or swipe paging) */
 addEventListener('keydown', e => {
   if ($('#sheet').classList.contains('in')) { if (e.key === 'Escape') closeSheet(); return; }
   if (e.target.matches('input,textarea')) return;
