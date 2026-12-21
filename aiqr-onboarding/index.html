@@ -71,11 +71,13 @@ h1:focus,h2:focus{outline:none}
 #prog button.done::before{background:var(--sky)}
 #prog button.on::before{background:var(--deep)}
 #prog button:disabled{cursor:default}
-#saveBtn{flex:none;display:inline-flex;align-items:center;gap:6px;min-width:44px;min-height:44px;padding:0 14px;border-radius:999px;font-weight:700;font-size:14.5px;color:var(--deep);background:rgba(0,170,110,.12);box-shadow:inset 0 0 0 1px rgba(0,170,110,.28)}
+#saveBtn br.mb{display:none}
+@media(max-width:430px){#saveBtn br.mb{display:inline}}
+#saveBtn{flex:0 1 auto;margin:0 auto;display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:46px;padding:4px 16px;border-radius:999px;font-weight:700;font-size:14.5px;line-height:1.15;text-align:center;color:var(--deep);background:rgba(0,170,110,.12);box-shadow:inset 0 0 0 1px rgba(0,170,110,.28)}
 #saveBtn.ok{background:var(--pri);color:var(--on-pri)}
 [data-theme=dark] #saveBtn,body.dk-scene #saveBtn{color:#00FDA1;background:rgba(0,253,161,.1);box-shadow:inset 0 0 0 1px rgba(0,253,161,.35)}
 [data-theme=dark] #saveBtn.ok,body.dk-scene #saveBtn.ok{background:#00FDA1;color:#062A1D}
-@media(max-width:430px){#saveBtn{padding:0;justify-content:center}#saveBtn span{display:none}#top{gap:10px}}
+@media(max-width:430px){#saveBtn{font-size:13px;padding:4px 12px}#bot .btn.btn{min-width:0;padding:0 18px}#saveBtn{flex:none}#saveBtn span{white-space:nowrap;text-align:left}#top{gap:10px}}
 #skip{min-height:44px;padding:0 12px;color:var(--mute);font-weight:600;font-size:15px;border-radius:12px;white-space:nowrap}
 #skip:hover{color:var(--deep)}
 #bot{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 14px) max(16px,env(safe-area-inset-left));background:linear-gradient(to top,rgba(214,222,203,.96) 62%,rgba(214,222,203,0));transition:transform .5s var(--ease)}
@@ -97,7 +99,6 @@ h1:focus,h2:focus{outline:none}
 <header id="top">
   <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">AIQR</div>
   <nav id="prog" aria-label="Onboarding progress"></nav>
-  <button id="saveBtn" type="button" aria-label="Save my progress" title="Save my progress"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg><span>Save</span></button>
   <button id="theme" type="button" aria-label="Dark theme" aria-pressed="false"><svg class="ic sun" aria-hidden="true"><use href="#i-sun"/></svg><svg class="ic moon" aria-hidden="true"><use href="#i-moon"/></svg></button>
   <button id="skip" type="button">Skip</button>
 </header>
@@ -449,10 +450,10 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .w7s .stand{--s:4.545cqw;position:absolute;left:0;top:0}
 .w7t{display:grid;gap:14px;justify-items:center;max-width:680px}
 .chip{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;background:#fff;color:var(--deep);font-weight:600;font-size:14px;box-shadow:0 6px 16px -10px rgba(10,40,30,.4)}
-.ctas{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:min(100%,420px);margin-top:6px}
-.ctas #create{grid-column:1/-1}
+.ctas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(100%,560px);margin-top:6px}
+.ctas .btn{padding:4px 12px;min-height:52px;white-space:normal;line-height:1.15;text-align:center}
+@media(max-width:520px){.ctas{gap:8px}.ctas .btn{font-size:14px;padding:4px 8px;gap:5px}.ctas .btn .ic{display:none}}
 @media(max-width:600px) and (max-height:900px){#s5 .svl{display:none}}
-.ctas .btn{padding:0 16px}
 .svl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .svl span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--mute);padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.7)}
 .svl .ic{color:var(--deep)}
@@ -477,6 +478,7 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 
 <footer id="bot" class="hide">
   <button class="btn sec" id="back" type="button"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Back</button>
+  <button id="saveBtn" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg><span>Save &amp;<br class="mb"> resume later</span></button>
   <button class="btn pri" id="next" type="button">Next<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button>
 </footer>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -539,7 +541,111 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .pk-sum .tot{padding-top:10px;border-top:1px solid var(--line);font-size:17px}
 .pk-sum .tot b{color:var(--deep)}
 .pk-note{color:var(--mute);font-size:14px}
+.pk-ml{font-weight:700;font-size:15px}
+.pk-m{display:grid;gap:8px}
+.pm{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 14px;border-radius:16px;background:var(--bg2);box-shadow:inset 0 0 0 1.5px var(--line);cursor:pointer;transition:box-shadow .2s,background .2s}
+.pm input{position:absolute;opacity:0;pointer-events:none}
+.pm:has(input:checked){box-shadow:inset 0 0 0 2px var(--sky);background:rgba(0,253,161,.1)}
+.pm:has(input:focus-visible){outline:3px solid var(--sky);outline-offset:2px}
+.pm-i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--oat);color:var(--deep);font-size:20px}
+.pm b{display:block;font-size:15.5px}
+.pm small{display:block;color:var(--mute);font-size:13px}
 </style>
+<style>
+#fm{position:fixed;inset:0;z-index:56;overflow-y:auto;background:var(--sage-grad);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s}
+#fm.in{opacity:1;visibility:visible;transition-delay:0s}
+.fm-in{width:min(560px,100%);margin:0 auto;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 40px);display:grid;gap:18px}
+.fm-top{display:flex;align-items:center;gap:12px}
+.fm-top .brand{flex:1}
+#fmX{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:20px;background:var(--oat);box-shadow:inset 0 0 0 1px var(--line)}
+.fm-dots{display:flex;gap:6px}
+.fm-dots i{flex:1;height:5px;border-radius:5px;background:var(--line);transition:background .3s}
+.fm-dots i.on{background:var(--sky)}
+.fm-step{display:none;gap:16px}
+.fm-step.on{display:grid;animation:rise .5s var(--ease) both}
+.fm-step h2{font-size:clamp(26px,6.4vw,34px)}
+.fm-step .sub{font-size:16px}
+.fm-k{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:var(--deep)}
+.ff{display:grid;gap:7px}
+.ff>span{font-weight:600;font-size:15px}
+.ff small{color:var(--mute);font-size:13.5px}
+.fi{font-family:inherit;width:100%;min-height:54px;border-radius:14px;border:1.5px solid var(--line);background:var(--oat);color:var(--ink);padding:0 16px;font-size:16px;transition:border-color .2s,box-shadow .2s}
+textarea.fi{min-height:92px;padding:14px 16px;resize:vertical}
+.fi:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 4px rgba(0,253,161,.18)}
+.fi[aria-invalid=true]{border-color:var(--warn)}
+.ferr{color:var(--warn);font-size:13.5px;min-height:0}
+.ff-ph{display:flex;align-items:stretch}
+.ff-ph b{display:grid;place-items:center;padding:0 14px;border-radius:14px 0 0 14px;border:1.5px solid var(--line);border-right:0;background:var(--bg2);font-weight:600}
+.ff-ph .fi{border-radius:0 14px 14px 0}
+.ff2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lk{display:flex;align-items:center;gap:10px}
+.lk>i{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--oat);box-shadow:inset 0 0 0 1px var(--line)}
+.lk>i svg{width:26px;height:26px}
+.lk .fi{flex:1}
+.lk .rm{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--mute)}
+#fmAdd{justify-self:start;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border-radius:12px;font-weight:700;color:var(--deep);background:rgba(0,253,161,.12)}
+.up{display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 14px;border-radius:16px;border:2px dashed var(--line);background:var(--oat);cursor:pointer}
+.up:focus-within{border-color:var(--sky)}
+.up input{position:absolute;opacity:0;width:1px;height:1px}
+.up-i{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(0,253,161,.14);color:var(--deep);font-size:22px;overflow:hidden}
+.up-i img{width:100%;height:100%;object-fit:cover}
+.up b{display:block;font-size:15.5px}
+.up small{display:block;color:var(--mute);font-size:13.5px}
+.fm-nav{display:flex;gap:10px;margin-top:4px}
+.fm-nav .btn{flex:1}
+.fm-done{text-align:center;justify-items:center;padding-top:6vh}
+.fm-ok{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:var(--on-pri);font-size:40px;box-shadow:0 0 0 10px rgba(0,253,161,.15),0 20px 40px -14px rgba(0,253,161,.6)}
+@media(max-width:420px){.ff2{grid-template-columns:1fr}}
+</style>
+<div id="fm" role="dialog" aria-modal="true" aria-labelledby="fmT1">
+  <form class="fm-in" id="fmF" novalidate>
+    <div class="fm-top"><div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">Create My AIQR</div><button type="button" id="fmX" aria-label="Close form"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+    <div class="fm-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <section class="fm-step" data-st="0">
+      <span class="fm-k">STEP 1 OF 3</span>
+      <h2 id="fmT1" tabindex="-1">Let's set up your AIQR</h2>
+      <p class="sub" id="fmS1"></p>
+      <label class="ff"><span>Your name</span><input class="fi" name="owner" autocomplete="name" placeholder="e.g. Rahul Sharma"><em class="ferr"></em></label>
+      <label class="ff"><span>WhatsApp number</span><div class="ff-ph"><b>+91</b><input class="fi" name="whatsapp" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10-digit number"></div><em class="ferr"></em></label>
+      <label class="ff"><span>Email ID</span><input class="fi" name="email" type="email" autocomplete="email" placeholder="you@example.com"><em class="ferr"></em></label>
+      <div class="fm-nav"><button type="button" class="btn pri" data-fm="next">Next<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    </section>
+    <section class="fm-step" data-st="1">
+      <span class="fm-k">STEP 2 OF 3</span>
+      <h2 tabindex="-1">Aap ke customer aap ko kaise dhundhenge?</h2>
+      <p class="sub">Your address goes on your AIQR page, so customers can find you on Google Maps.</p>
+      <label class="ff"><span>Shop address</span><textarea class="fi" name="address" autocomplete="street-address" placeholder="Shop number, building, street, landmark"></textarea><em class="ferr"></em></label>
+      <div class="ff2">
+        <label class="ff"><span>City</span><input class="fi" name="city" autocomplete="address-level2" placeholder="e.g. Pune"><em class="ferr"></em></label>
+        <label class="ff"><span>State</span><input class="fi" name="state" list="fmStates" autocomplete="address-level1" placeholder="e.g. Maharashtra"><em class="ferr"></em></label>
+      </div>
+      <div class="fm-nav"><button type="button" class="btn sec" data-fm="back"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Back</button><button type="button" class="btn pri" data-fm="next">Next<svg class="ic" aria-hidden="true"><use href="#i-right"/></svg></button></div>
+    </section>
+    <section class="fm-step" data-st="2">
+      <span class="fm-k">STEP 3 OF 3</span>
+      <h2 tabindex="-1">Your logo and links</h2>
+      <p class="sub">Everything you add here appears on your AIQR page.</p>
+      <label class="up"><input type="file" name="logo" accept="image/*"><span class="up-i" id="fmLogoI"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></span><span><b>Business logo</b><small id="fmLogoN">Tap to upload (JPG or PNG)</small></span></label>
+      <div class="ff"><span>Your links</span>
+        <div class="lk"><i>${LOGO.website}</i><input class="fi" name="website" type="url" inputmode="url" placeholder="Website link"></div>
+        <div class="lk"><i>${LOGO.instagram}</i><input class="fi" name="instagram" inputmode="url" placeholder="Instagram link or @handle"></div>
+        <div class="lk"><i>${LOGO.facebook}</i><input class="fi" name="facebook" inputmode="url" placeholder="Facebook page link"></div>
+        <div id="fmMore"></div>
+        <button type="button" id="fmAdd"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add another link</button>
+        <small>Add any other link if you have, such as YouTube, Google review link or a booking page.</small>
+      </div>
+      <label class="up"><input type="file" name="catalogue" accept="image/*,application/pdf" multiple><span class="up-i"><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg></span><span><b id="fmCatT">Menu card or catalogue</b><small id="fmCatN">Upload photos or a PDF</small></span></label>
+      <div class="fm-nav"><button type="button" class="btn sec" data-fm="back"><svg class="ic" aria-hidden="true"><use href="#i-left"/></svg>Back</button><button type="submit" class="btn pri">Submit<svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></button></div>
+    </section>
+    <section class="fm-step fm-done" data-st="3">
+      <div class="fm-ok"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></div>
+      <h2 tabindex="-1" id="fmDoneT">Your information is stored with us.</h2>
+      <p class="sub" id="fmDoneP"></p>
+      <div class="fm-nav"><button type="button" class="btn sec" data-fm="pk">See packages</button><button type="button" class="btn pri" data-fm="close">Done</button></div>
+    </section>
+    <datalist id="fmStates"></datalist>
+  </form>
+</div>
 <div id="pk" role="dialog" aria-modal="true" aria-labelledby="pkT">
   <div class="pk-in">
     <div class="pk-h"><div><h2 id="pkT">AIQR Packages</h2><p id="pkS"></p></div><button type="button" id="pkX" aria-label="Close packages"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
@@ -973,6 +1079,7 @@ function chrome() {
   $('#back').hidden = i === 0;
   $('#next').hidden = i === N - 1;
   $('#next').disabled = i === 1 && !S.ind;
+  $('#saveBtn').hidden = i < 2;
   const sk = $('#skip');
   sk.hidden = !(i === 0 || (i >= 3 && i <= 5));
   sk.textContent = i === 0 ? 'Skip intro' : 'Skip to end';
@@ -1010,6 +1117,7 @@ syncTheme();
 addEventListener('keydown', e => {
   if ($('#sheet').classList.contains('in')) { if (e.key === 'Escape') closeSheet(); return; }
   if ($('#pk').classList.contains('in')) { if (e.key === 'Escape') closePk(); return; }
+  if ($('#fm').classList.contains('in')) { if (e.key === 'Escape') closeFm(); return; }
   if (e.target.matches('input,textarea')) return;
   if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); next(); }
   if ((e.key === 'ArrowLeft' || e.key === 'PageUp') && S.scene > 0) { e.preventDefault(); go(S.scene - 1); }
@@ -1182,10 +1290,106 @@ enter[5] = () => {
 };
 $('#ctas').addEventListener('click', e => {
   if (e.target.closest('#pkgs')) openPk();
-  else if (e.target.closest('button#create')) openSheet();
+  else if (e.target.closest('button#create')) openFm();
   else if (e.target.closest('button#callus')) toast('Our phone number will be added here soon');
 });
+/* ---------- Create My AIQR: onboarding form (stored in this browser until a backend is connected) ---------- */
+const STATES = ['Andhra Pradesh','Arunachal Pradesh','Assam','Bihar','Chhattisgarh','Goa','Gujarat','Haryana','Himachal Pradesh','Jharkhand','Karnataka','Kerala','Madhya Pradesh','Maharashtra','Manipur','Meghalaya','Mizoram','Nagaland','Odisha','Punjab','Rajasthan','Sikkim','Tamil Nadu','Telangana','Tripura','Uttar Pradesh','Uttarakhand','West Bengal','Andaman and Nicobar Islands','Chandigarh','Dadra and Nagar Haveli and Daman and Diu','Delhi','Jammu and Kashmir','Ladakh','Lakshadweep','Puducherry'];
+const fmF = $('#fmF');
+fmF.innerHTML = fmF.innerHTML.replace('${LOGO.website}', LOGO.website).replace('${LOGO.instagram}', LOGO.instagram).replace('${LOGO.facebook}', LOGO.facebook);
+$('#fmStates').innerHTML = STATES.map(x => `<option value="${x}">`).join('');
+let fmAt = 0, fmFocus = null, fmFiles = {};
+const FK = 'aiqr-form';
+const fmGet = () => { try { return JSON.parse(localStorage.getItem(FK)) || {}; } catch (e) { return {}; } };
+function fmData() {
+  const f = fmF.elements, d = {business:bname(), category:ind().name, step:fmAt};
+  ['owner', 'whatsapp', 'email', 'address', 'city', 'state', 'website', 'instagram', 'facebook'].forEach(k => d[k] = f[k].value.trim());
+  d.links = $$('#fmMore .fi').map(x => x.value.trim()).filter(Boolean);
+  d.logo = fmFiles.logo || ''; d.catalogue = fmFiles.catalogue || [];
+  return d;
+}
+const fmSave = () => { try { localStorage.setItem(FK, JSON.stringify(Object.assign(fmGet(), fmData()))); } catch (e) {} };
+function addLink(v = '') {
+  const r = document.createElement('div'); r.className = 'lk';
+  r.innerHTML = `<i>${ic('link')}</i><input class="fi" inputmode="url" placeholder="Paste any other link"><button type="button" class="rm" aria-label="Remove link">${ic('x')}</button>`;
+  r.querySelector('input').value = v; $('#fmMore').append(r); return r;
+}
+function fmShow(k) {
+  fmAt = k;
+  $$('.fm-step').forEach(x => x.classList.toggle('on', +x.dataset.st === k));
+  $$('.fm-dots i').forEach((x, j) => x.classList.toggle('on', j <= k));
+  $('.fm-dots').style.visibility = k > 2 ? 'hidden' : '';
+  $('#fm').scrollTop = 0;
+  setTimeout(() => $(`.fm-step[data-st="${k}"] h2`)?.focus({preventScroll:true}), 60);
+  if (k < 3) fmSave();
+}
+function openFm() {
+  const d = fmGet(), f = fmF.elements, x = extra(ind());
+  $('#fmS1').textContent = `For ${bname()} \u00b7 ${ind().name}. It takes about a minute.`;
+  $('#fmCatT').textContent = `Add your ${x.l === 'Menu' || /Menu/.test(x.l) ? 'menu card' : x.l === 'New Collection' || x.l === 'New Arrivals' ? 'new collection' : 'catalogue'}`;
+  ['owner', 'whatsapp', 'email', 'address', 'city', 'state', 'website', 'instagram', 'facebook'].forEach(k => { if (d[k] && !f[k].value) f[k].value = d[k]; });
+  if (!$('#fmMore').children.length && Array.isArray(d.links)) d.links.forEach(v => addLink(v));
+  if (d.logo && !fmFiles.logo) { fmFiles.logo = d.logo; $('#fmLogoN').textContent = d.logo; }
+  fmFocus = document.activeElement; $('#fm').classList.add('in');
+  fmShow(d.done ? 0 : Math.min(2, d.step | 0));
+}
+function closeFm() { $('#fm').classList.remove('in'); fmSave(); fmFocus && fmFocus.focus(); }
+function fmErr(el, msg) { const w = el.closest('.ff'); const e = w && w.querySelector('.ferr'); if (e) e.textContent = msg || ''; el.toggleAttribute('aria-invalid', !!msg); if (msg) el.setAttribute('aria-invalid', 'true'); return !msg; }
+function fmCheck(k) {
+  const f = fmF.elements; let ok = true, first = null;
+  const t = (el, msg) => { if (!fmErr(el, msg)) { ok = false; first = first || el; } };
+  if (k === 0) {
+    t(f.owner, f.owner.value.trim().length < 2 ? 'Enter your name.' : '');
+    const w = f.whatsapp.value.replace(/\D/g, ''); f.whatsapp.value = w;
+    t(f.whatsapp, /^[6-9]\d{9}$/.test(w) ? '' : 'Enter a 10-digit WhatsApp number.');
+    t(f.email, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.value.trim()) ? '' : 'Enter a valid email ID.');
+  } else if (k === 1) {
+    t(f.address, f.address.value.trim().length < 5 ? 'Enter your shop address.' : '');
+    t(f.city, f.city.value.trim().length < 2 ? 'Enter your city.' : '');
+    t(f.state, f.state.value.trim().length < 2 ? 'Enter your state.' : '');
+  }
+  if (first) first.focus();
+  return ok;
+}
+fmF.addEventListener('click', e => {
+  const b = e.target.closest('[data-fm]'), rm = e.target.closest('.rm');
+  if (rm) { rm.closest('.lk').remove(); fmSave(); return; }
+  if (e.target.closest('#fmAdd')) { addLink().querySelector('input').focus(); return; }
+  if (!b) return;
+  const a = b.dataset.fm;
+  if (a === 'next') { if (fmCheck(fmAt)) fmShow(fmAt + 1); }
+  else if (a === 'back') fmShow(fmAt - 1);
+  else if (a === 'close') closeFm();
+  else if (a === 'pk') { closeFm(); openPk(); }
+});
+$('#fmX').addEventListener('click', closeFm);
+fmF.addEventListener('input', e => { if (e.target.matches('.fi')) { if (e.target.hasAttribute('aria-invalid')) fmErr(e.target, ''); fmSave(); } });
+fmF.addEventListener('change', e => {
+  const el = e.target; if (el.type !== 'file') return;
+  const fs = [...el.files];
+  if (el.name === 'logo' && fs[0]) {
+    fmFiles.logo = fs[0].name; $('#fmLogoN').textContent = fs[0].name;
+    const r = new FileReader(); r.onload = () => { $('#fmLogoI').innerHTML = `<img src="${r.result}" alt="">`; }; r.readAsDataURL(fs[0]);
+  }
+  if (el.name === 'catalogue') { fmFiles.catalogue = fs.map(x => x.name); $('#fmCatN').textContent = fs.length ? `${fs.length} file${fs.length > 1 ? 's' : ''} added` : 'Upload photos or a PDF'; }
+  fmSave();
+});
+fmF.addEventListener('submit', e => {
+  e.preventDefault();
+  if (!fmCheck(0)) { fmShow(0); return; }
+  if (!fmCheck(1)) { fmShow(1); return; }
+  const d = Object.assign(fmData(), {done:1, submittedAt:new Date().toISOString(), plan:S.plan || ''});
+  try { localStorage.setItem(FK, JSON.stringify(d)); } catch (err) {}
+  $('#fmDoneP').textContent = `Thank you, ${d.owner.split(' ')[0]}. Our team will reach you on WhatsApp at +91 ${d.whatsapp} to set up ${d.business}\u2019s AIQR.`;
+  fmShow(3);
+});
+
 /* ---------- packages ---------- */
+const PAYM = [
+  ['upi', 'UPI', '<svg viewBox="0 0 24 24" class="ic"><path d="M7 3l6 9-6 9M12 3l6 9-6 9"/></svg>', 'GPay, PhonePe, Paytm or any UPI app'],
+  ['card', 'Debit / credit card', '<svg viewBox="0 0 24 24" class="ic"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>', 'Visa, Mastercard, RuPay'],
+  ['netbanking', 'Net banking', '<svg viewBox="0 0 24 24" class="ic"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg>', 'All major Indian banks']
+];
 const inr = v => '\u20b9' + v.toLocaleString('en-IN');
 let pkFocus = null;
 function openPk() {
@@ -1197,9 +1401,9 @@ function openPk() {
 }
 function closePk() { $('#pk').classList.remove('in'); pkFocus && pkFocus.focus(); }
 function choosePlan(id) {
-  const q = PLANS.find(x => x.id === id), p = ind(), n = bname();
+  const q = PLANS.find(x => x.id === id), p = ind(), n = bname(); S.plan = q.id;
   const url = PAY_URL ? `${PAY_URL}${PAY_URL.includes('?') ? '&' : '?'}plan=${q.id}&amount=${q.pr}&category=${encodeURIComponent(p.id)}&name=${encodeURIComponent(n)}` : '';
-  $('#pkPay').innerHTML = `<button type="button" class="pk-back" id="pkBack">${ic('left')}All packages</button><h3>${q.n} plan</h3><div class="pk-sum"><div><span>Business</span><b>${esc(n)}</b></div><div><span>Category</span><b>${esc(p.name)}</b></div><div><span>Plan</span><b>AIQR ${q.n}</b></div><div class="tot"><span>Total per year</span><b>${inr(q.pr)}</b></div></div><p class="pk-note">Up to 15 days free trial included.</p>` + (url ? `<a class="btn pri full" href="${esc(url)}" target="_blank" rel="noopener">Pay ${inr(q.pr)}${ic('right')}</a>` : `<button type="button" class="btn pri full" id="pkGo">Pay ${inr(q.pr)}${ic('right')}</button>`);
+  $('#pkPay').innerHTML = `<button type="button" class="pk-back" id="pkBack">${ic('left')}All packages</button><h3>${q.n} plan</h3><div class="pk-sum"><div><span>Business</span><b>${esc(n)}</b></div><div><span>Category</span><b>${esc(p.name)}</b></div><div><span>Plan</span><b>AIQR ${q.n}</b></div><div class="tot"><span>Total per year</span><b>${inr(q.pr)}</b></div></div><p class="pk-note">Up to 15 days free trial included.</p><p class="pk-ml">Choose how to pay</p><div class="pk-m" role="radiogroup" aria-label="Payment method">${PAYM.map((m, k) => `<label class="pm"><input type="radio" name="pm" value="${m[0]}" ${k ? '' : 'checked'}><span class="pm-i">${m[2]}</span><span><b>${m[1]}</b><small>${m[3]}</small></span></label>`).join('')}</div>` + `<button type="button" class="btn pri full" id="pkGo" data-url="${esc(url)}">Pay ${inr(q.pr)}${ic('right')}</button>`;
   $('#pkG').hidden = true; $('#pkPay').classList.add('in'); $('#pk').scrollTop = 0; $('#pkBack').focus();
 }
 $('#pk').addEventListener('click', e => {
@@ -1207,7 +1411,7 @@ $('#pk').addEventListener('click', e => {
   if (t.id === 'pk' || t.closest('#pkX')) closePk();
   else if (t.closest('[data-plan]')) choosePlan(t.closest('[data-plan]').dataset.plan);
   else if (t.closest('#pkBack')) { $('#pkPay').classList.remove('in'); $('#pkG').hidden = false; }
-  else if (t.closest('#pkGo')) toast('Online payment will be connected here soon');
+  else if (t.closest('#pkGo')) { const u = t.closest('#pkGo').dataset.url, m = ($('#pk input[name=pm]:checked') || {}).value || 'upi'; if (u) window.open(`${u}&method=${m}`, '_blank', 'noopener'); else toast('Online payment will be connected here soon'); }
 });
 let lastFocus = null;
 function openSheet() {
