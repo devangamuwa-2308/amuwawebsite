@@ -130,12 +130,12 @@ h1:focus,h2:focus{outline:none}
 #s1{background:var(--bg2)}
 .cats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%}
 .cat{position:relative;display:flex;flex-direction:column;text-align:left;background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 1px 0 rgba(23,43,77,.04),0 10px 30px -18px rgba(23,43,77,.35);transition:transform .35s var(--ease),box-shadow .35s}
-.cat-art{display:block;aspect-ratio:400/250;overflow:hidden}
+.cat-art{position:relative;display:block;aspect-ratio:6/5;overflow:hidden}
 .cat-art svg{width:100%;height:100%;display:block;transition:transform .6s var(--ease)}
 .cat-n{padding:11px 14px 13px;font-weight:600;font-size:15px;line-height:1.25}
 .cat-ck{position:absolute;top:10px;right:10px;width:28px;height:28px;border-radius:50%;background:var(--deep);color:#fff;display:grid;place-items:center;font-size:16px;transform:scale(0);transition:transform .35s var(--ease)}
 .cat:hover{transform:translateY(-3px);box-shadow:var(--sh)}
-.cat:hover .cat-art svg{transform:scale(1.05)}
+.cat:hover .cat-art svg,.cat:hover .cat-art .shop-in{scale:1.05}
 .cat.sel{box-shadow:0 0 0 2.5px var(--sky),var(--sh)}
 .cat.sel .cat-ck{transform:scale(1)}
 #s1.on .cat{animation:rise .7s var(--ease) both;animation-delay:var(--d)}
@@ -170,6 +170,7 @@ h1:focus,h2:focus{outline:none}
 .pv-sign small{display:block;color:var(--mute);font-size:13px}
 .pv-chips{position:absolute;left:0;right:0;bottom:5%;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px}
 .pv-chips span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.85);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:13px;font-weight:600;color:var(--deep);box-shadow:0 6px 16px -10px rgba(23,43,77,.4)}
+.pv.has-shop .pv-sign{display:none}
 #s2.on .pv{animation:rise .9s var(--ease) both .15s}
 @media(min-width:900px){.w2{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:56px;align-items:center}}
 </style>
@@ -567,7 +568,7 @@ const rows = (n, f) => Array.from({length:n}, (_, i) => f(i)).join('');
    Add an industry by adding one object here: palette, owner look, problems (icon, text, the service that solves it),
    story lines and a draw() function for its environment. Nothing else in the app needs to change. */
 const IND = [
-{ id:'salon', name:'Salon & Beauty', sample:'Royal Hair Studio', book:'Book Appointment',
+{ id:'salon', shop:'salon', name:'Salon & Beauty', sample:'Royal Hair Studio', book:'Book Appointment',
   c:{wall:'#F6EFF3',wall2:'#EADDE5',floor:'#DCCBD5',accent:'#C98BA8',accent2:'#A9688A'},
   o:{skin:'#E8B896',hair:'#2B2230',top:'#2B3445',apron:'#C98BA8'},
   problems:[
@@ -581,7 +582,7 @@ const IND = [
   lines:['Appointments are becoming difficult to manage.','Customers visit, but rarely leave reviews.','My business needs better online visibility.'],
   draw:p=>{const ch=x=>`<rect x="${x}" y="50" width="74" height="104" rx="37" fill="#fff"/><rect x="${x+6}" y="56" width="62" height="92" rx="31" fill="#DCEAF5"/><path d="M${x+16} 76l18-9M${x+16} 90l30-15" stroke="#fff" stroke-width="5" opacity=".75" stroke-linecap="round"/><rect x="${x+10}" y="128" width="54" height="38" rx="12" fill="${p.c.accent}"/><rect x="${x+5}" y="158" width="64" height="14" rx="7" fill="${p.c.accent2}"/><rect x="${x+34}" y="172" width="6" height="18" fill="#A9B4C2"/><ellipse cx="${x+37}" cy="192" rx="22" ry="4" fill="#A9B4C2"/>`;
     return ch(34)+ch(292)+`<rect x="150" y="70" width="100" height="5" rx="2" fill="#fff"/>`+rows(5,i=>`<rect x="${158+i*18}" y="${52-i%2*6}" width="11" height="${18+i%2*6}" rx="3" fill="${i%2?p.c.accent:'#fff'}"/>`)+plant(130,192,.8)+plant(272,192,.8);}},
-{ id:'jewellery', name:'Jewellery', sample:'Aurum Fine Jewels', book:'Book a Visit',
+{ id:'jewellery', shop:'jewellery', name:'Jewellery', sample:'Aurum Fine Jewels', book:'Book a Visit',
   c:{wall:'#FBF6EE',wall2:'#F0E4D0',floor:'#E4D3B8',accent:'#C9A24A',accent2:'#E9D49A'},
   o:{skin:'#C98E6A',hair:'#1F1A17',top:'#3B2F2A'},
   problems:[
@@ -595,7 +596,7 @@ const IND = [
   draw:p=>{const cs=x=>`<rect x="${x}" y="138" width="120" height="54" rx="4" fill="#fff" stroke="#E8DCC6"/><rect x="${x+4}" y="112" width="112" height="30" rx="3" fill="#EAF4FB" opacity=".85" stroke="#fff"/>`+rows(4,i=>`<circle cx="${x+18+i*28}" cy="130" r="5" fill="none" stroke="${p.c.accent}" stroke-width="2"/><circle cx="${x+18+i*28}" cy="124" r="2" fill="${p.c.accent2}"/>`);
     const bust=x=>`<path d="M${x-15} 110q15-32 30 0z" fill="#3B3F4A"/><rect x="${x-3}" y="86" width="6" height="10" fill="#3B3F4A"/><ellipse cx="${x}" cy="82" rx="7" ry="8" fill="#3B3F4A"/><path d="M${x-9} 92q9 13 18 0" stroke="${p.c.accent}" stroke-width="2" fill="none"/><circle cx="${x}" cy="99" r="2.6" fill="${p.c.accent2}"/>`;
     return `<rect width="400" height="30" fill="${p.c.accent}" opacity=".14"/>`+[60,140,260,340].map(x=>lamp(x,12,p.c.accent)).join('')+bust(78)+bust(322)+cs(18)+cs(262)+spark(82,122,.8)+spark(300,118,.9)+spark(356,126,.7);}},
-{ id:'restaurant', name:'Restaurant & Cafe', sample:'The Olive Table', book:'Reserve a Table',
+{ id:'restaurant', shop:'restaurant', name:'Restaurant', sample:'The Olive Table', book:'Reserve a Table',
   c:{wall:'#FFF6EE',wall2:'#F4E2D2',floor:'#D7B596',floor2:'#C9A280',accent:'#D9653B',accent2:'#2F6B4F'},
   o:{skin:'#D9A27E',hair:'#3A2A22',top:'#FFFFFF',apron:'#2F6B4F'},
   problems:[
@@ -607,7 +608,25 @@ const IND = [
   lines:['Every table asks for the menu.','Happy diners leave without a review.','Bookings and enquiries come from everywhere.'],
   draw:p=>{const tb=x=>`<rect x="${x-30}" y="150" width="60" height="6" rx="3" fill="#8A5A3B"/><rect x="${x-3}" y="156" width="6" height="34" fill="#8A5A3B"/><ellipse cx="${x}" cy="192" rx="16" ry="3" fill="#8A5A3B" opacity=".6"/><rect x="${x-8}" y="138" width="4" height="12" rx="2" fill="${p.c.accent2}"/><circle cx="${x+10}" cy="146" r="4" fill="#fff"/><path d="M${x-46} 192v-40h14v16M${x+46} 192v-40h-14v16" stroke="${p.c.accent}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     return `<rect x="150" y="18" width="100" height="48" rx="6" fill="#2F3A33"/>`+[28,37,46,55].map((y,i)=>`<rect x="162" y="${y}" width="${[64,44,72,40][i]}" height="3" rx="1.5" fill="#fff" opacity=".75"/>`).join('')+[70,330].map(x=>lamp(x,40,p.c.accent)).join('')+tb(70)+tb(330)+plant(140,192,.75)+plant(262,192,.75);}},
-{ id:'fashion', name:'Clothing & Fashion', sample:'Linen & Loom', book:'Book a Styling Visit',
+{ id:'cafe', shop:'cafe', name:'Cafe', sample:'Brew & Co', book:'Reserve a Table',
+  problems:[
+    {i:'star',t:'Guests love it, but rarely leave reviews',s:'reviews'},
+    {i:'insta',t:'Reel crowds visit once, then vanish',s:'instagram'},
+    {i:'repeat',t:'Delivery apps keep my customers\u2019 numbers',s:'whatsapp'},
+    {i:'cal',t:'Weekend tables fill up with no plan',s:'booking'},
+    {i:'search',t:'"Where exactly is your cafe?"',s:'maps'},
+    {i:'globe',t:'No menu online to share',s:'website'}],
+  lines:['Guests loved us, but never left reviews.','Reel crowds came once, then vanished.','Delivery apps kept my customers\u2019 numbers.']},
+{ id:'bakery', shop:'bakery', name:'Bakery & Cakes', sample:'Meetha Bakery', book:'Pre-order a Cake',
+  problems:[
+    {i:'chat',t:'Ten messages to settle one cake order',s:'whatsapp'},
+    {i:'clock',t:'Late-night enquiries go unanswered',s:'booking'},
+    {i:'msgq',t:'"Eggless? Price per kg? Delivery?"',s:'website'},
+    {i:'insta',t:'My cake designs stay in my phone gallery',s:'instagram'},
+    {i:'star',t:'Happy customers, very few reviews',s:'reviews'},
+    {i:'pin',t:'"Where do I pick up my order?"',s:'maps'}],
+  lines:['Every cake order takes ten messages.','Night-time enquiries go cold by morning.','My best cakes stay hidden in my phone.']},
+{ id:'fashion', shop:'fashion', name:'Clothing & Fashion', sample:'Linen & Loom', book:'Book a Styling Visit',
   c:{wall:'#F6F4F8',wall2:'#E9E5EF',floor:'#DDD7E4',accent:'#2E7D7A',accent2:'#E8B4A0'},
   o:{skin:'#EBC2A2',hair:'#4A3426',top:'#2E7D7A',long:1},
   problems:[
@@ -619,7 +638,7 @@ const IND = [
   lines:['Customers keep asking what\u2019s new.','Every price goes out in a separate DM.','My store deserves to be discovered.'],
   draw:p=>{const hg=(x,c,h)=>`<path d="M${x} 66v6l-11 7h22z" stroke="#9AA5B4" fill="none" stroke-width="1.5"/><path d="M${x-14} 80h28l4 ${h}h-36z" fill="${c}"/>`;
     return `<rect x="22" y="60" width="134" height="4" rx="2" fill="#9AA5B4"/><rect x="24" y="60" width="4" height="132" fill="#9AA5B4"/><rect x="150" y="60" width="4" height="132" fill="#9AA5B4"/>`+[48,76,104,132].map((x,i)=>hg(x,[p.c.accent,p.c.accent2,'#fff','#2B3445'][i],[62,74,56,68][i])).join('')+`<ellipse cx="318" cy="76" rx="9" ry="10" fill="#E2DCE9"/><path d="M299 96q19-12 38 0l-4 58h-30z" fill="${p.c.accent2}"/><rect x="316" y="154" width="4" height="36" fill="#9AA5B4"/><ellipse cx="318" cy="192" rx="14" ry="3" fill="#9AA5B4"/><rect x="354" y="28" width="46" height="164" fill="${p.c.accent}" opacity=".18"/><path d="M354 28q10 80 0 164" stroke="${p.c.accent}" stroke-opacity=".3" fill="none"/>`+plant(246,192,.8);}},
-{ id:'healthcare', name:'Healthcare & Clinic', sample:'CarePoint Clinic', book:'Book a Consultation',
+{ id:'healthcare', shop:'clinic', name:'Healthcare & Clinic', sample:'CarePoint Clinic', book:'Book a Consultation',
   c:{wall:'#F2F8FB',wall2:'#E1EEF5',floor:'#D3E3EB',accent:'#1E9E8F',accent2:'#E5484D'},
   o:{skin:'#D9A27E',hair:'#26211F',top:'#FFFFFF',apron:'#1E9E8F'},
   problems:[
@@ -630,6 +649,15 @@ const IND = [
     {i:'chat',t:'Follow-ups lost in scattered chats',s:'whatsapp'}],
   lines:['The phone never stops for appointments.','Patients struggle to find the clinic.','Trust online is built on reviews I rarely get.'],
   draw:p=>`<rect x="160" y="16" width="80" height="44" rx="8" fill="#fff"/><path d="M200 26v24M188 38h24" stroke="${p.c.accent2}" stroke-width="7" stroke-linecap="round"/><rect x="18" y="128" width="132" height="64" rx="6" fill="#fff"/><rect x="18" y="122" width="132" height="9" rx="4" fill="${p.c.accent}"/><rect x="40" y="100" width="36" height="22" rx="3" fill="#2B3445"/><rect x="40" y="103" width="36" height="16" rx="2" fill="#9FD8CF"/>`+[270,312,354].map(x=>`<rect x="${x-14}" y="150" width="30" height="10" rx="4" fill="${p.c.accent}"/><rect x="${x-14}" y="122" width="9" height="36" rx="4" fill="${p.c.accent}"/><rect x="${x-10}" y="160" width="3" height="32" fill="#9AA5B4"/><rect x="${x+10}" y="160" width="3" height="32" fill="#9AA5B4"/>`).join('')+plant(246,192,.85)},
+{ id:'pharmacy', shop:'pharmacy', name:'Pharmacy & Medical', sample:'Apna Medical', book:'Order Medicines',
+  problems:[
+    {i:'repeat',t:'Monthly regulars drift to online apps',s:'whatsapp'},
+    {i:'phone',t:'"Is this medicine in stock?" calls all day',s:'call'},
+    {i:'cal',t:'Pickup requests get lost',s:'booking'},
+    {i:'search',t:'New families nearby can\u2019t find me',s:'maps'},
+    {i:'star',t:'Trust takes years, and reviews are few',s:'reviews'},
+    {i:'unlink',t:'No single place for all my details',s:'links'}],
+  lines:['My regulars are drifting to online apps.','The phone rings all day for stock checks.','New families nearby don\u2019t know my shop.']},
 { id:'hotel', name:'Hotel & Hospitality', sample:'Seabreeze Residency', book:'Enquire for a Stay',
   c:{wall:'#F8F4EE',wall2:'#ECE3D5',floor:'#C9B79C',floor2:'#B8A385',accent:'#1F4E79',accent2:'#C9A24A'},
   o:{skin:'#C98E6A',hair:'#1F1A17',top:'#1F4E79'},
@@ -641,7 +669,7 @@ const IND = [
     {i:'insta',t:'Low social presence',s:'instagram'}],
   lines:['Guests ask the same questions every day.','Enquiries arrive on every channel.','Great stays rarely turn into reviews.'],
   draw:p=>`<rect x="34" y="40" width="100" height="58" rx="6" fill="#fff"/>`+rows(8,i=>`<circle cx="${50+(i%4)*22}" cy="${56+Math.floor(i/4)*22}" r="2.4" fill="#9AA5B4"/><rect x="${48+(i%4)*22}" y="${59+Math.floor(i/4)*22}" width="4" height="9" rx="1" fill="${p.c.accent2}"/>`)+`<rect x="18" y="126" width="146" height="66" rx="6" fill="${p.c.accent}"/><rect x="14" y="120" width="154" height="10" rx="4" fill="#F3EDE2"/><path d="M122 120a10 10 0 0 1 20 0z" fill="${p.c.accent2}"/><circle cx="132" cy="108" r="2" fill="${p.c.accent2}"/><path d="M252 112v-62a24 24 0 0 1 48 0v62z" fill="#DCEAF5" stroke="#fff" stroke-width="4"/><rect x="306" y="138" width="40" height="52" rx="6" fill="${p.c.accent2}"/><path d="M318 138v-12h16v12" stroke="#7A5A2B" stroke-width="3" fill="none"/><rect x="350" y="152" width="30" height="38" rx="5" fill="${p.c.accent}"/>`+plant(240,192,.8)},
-{ id:'realestate', name:'Real Estate', sample:'Skyline Realty', book:'Book a Site Visit',
+{ id:'realestate', shop:'realestate', name:'Real Estate', sample:'Skyline Realty', book:'Book a Site Visit',
   c:{wall:'#F4F7FA',wall2:'#E5ECF3',floor:'#D4DDE7',accent:'#2E6FB0',accent2:'#F2B544'},
   o:{skin:'#E1AC86',hair:'#2E2A28',top:'#2B3445'},
   problems:[
@@ -652,7 +680,16 @@ const IND = [
     {i:'chat',t:'Enquiries lost between calls and chats',s:'whatsapp'}],
   lines:['Every lead wants the brochure again.','Site visits are hard to coordinate.','Trust is everything, and reviews are few.'],
   draw:p=>`<rect x="22" y="32" width="132" height="112" rx="6" fill="#DCEBF7"/>`+[[30,80,22],[56,62,18],[78,92,26],[108,70,20],[130,86,18]].map(([x,y,w])=>`<rect x="${x}" y="${y}" width="${w}" height="${144-y}" fill="#BCD2E6"/>`).join('')+`<path d="M88 32v112M22 88h132" stroke="#fff" stroke-width="4"/><rect x="22" y="32" width="132" height="112" rx="6" fill="none" stroke="#fff" stroke-width="5"/><rect x="246" y="140" width="136" height="8" rx="3" fill="#fff"/><rect x="254" y="148" width="6" height="44" fill="#C3CEDA"/><rect x="368" y="148" width="6" height="44" fill="#C3CEDA"/><path d="M286 140v-22l22-17 22 17v22z" fill="#fff" stroke="${p.c.accent}" stroke-width="2"/><path d="M282 120l26-21 26 21" stroke="${p.c.accent2}" stroke-width="4" fill="none" stroke-linejoin="round" stroke-linecap="round"/><rect x="302" y="124" width="12" height="16" fill="${p.c.accent}"/><rect x="342" y="112" width="30" height="20" rx="3" fill="${p.c.accent2}"/><rect x="356" y="132" width="2" height="8" fill="#9AA5B4"/>`+plant(236,192,.8)},
-{ id:'gym', name:'Fitness & Gym', sample:'Iron Pulse Fitness', book:'Book a Trial Session',
+{ id:'automobile', shop:'automobile', name:'Automobile Dealer', sample:'City Motors', book:'Book a Test Drive',
+  problems:[
+    {i:'unlink',t:'Walk-ins leave, and their numbers don\u2019t stay',s:'whatsapp'},
+    {i:'cal',t:'Test drives and services booked on paper',s:'booking'},
+    {i:'insta',t:'Buyers discover cars on Reels first',s:'instagram'},
+    {i:'star',t:'Buyers check reviews before they visit',s:'reviews'},
+    {i:'pin',t:'"How do I reach the showroom?"',s:'maps'},
+    {i:'globe',t:'Buyers can\u2019t find our official website',s:'website'}],
+  lines:['Walk-ins left, and I never got their number.','Buyers research online before they visit.','Test drives are still booked on paper.']},
+{ id:'gym', shop:'gym', name:'Fitness & Gym', sample:'Iron Pulse Fitness', book:'Book a Trial Session',
   c:{wall:'#F1F4F8',wall2:'#E1E7EF',floor:'#5A6578',floor2:'#4A5466',accent:'#F26B3A',accent2:'#38A7F5'},
   o:{skin:'#B97E5C',hair:'#1A1A1A',top:'#F26B3A'},
   problems:[
@@ -663,7 +700,7 @@ const IND = [
     {i:'insta',t:'Transformations never reach Instagram',s:'instagram'}],
   lines:['Trial bookings eat up my day.','Members stop coming and I never know why.','My gym needs to be seen online.'],
   draw:p=>`<rect y="118" width="400" height="10" fill="${p.c.accent}" opacity=".85"/><rect x="160" y="24" width="80" height="88" rx="4" fill="#DCEAF5" opacity=".8"/><rect x="22" y="150" width="124" height="6" rx="3" fill="#9AA5B4"/><rect x="28" y="156" width="5" height="36" fill="#9AA5B4"/><rect x="136" y="156" width="5" height="36" fill="#9AA5B4"/>`+[38,64,90,116].map(x=>`<rect x="${x}" y="139" width="6" height="12" rx="2" fill="#2B3445"/><rect x="${x+6}" y="143" width="10" height="4" fill="#9AA5B4"/><rect x="${x+16}" y="139" width="6" height="12" rx="2" fill="#2B3445"/>`).join('')+`<path d="M262 186l92-10" stroke="#2B3445" stroke-width="10" stroke-linecap="round"/><path d="M346 176l14-70" stroke="#2B3445" stroke-width="5" stroke-linecap="round"/><rect x="348" y="94" width="28" height="15" rx="3" fill="#2B3445"/><rect x="352" y="97" width="20" height="9" rx="2" fill="${p.c.accent2}"/><circle cx="244" cy="182" r="9" fill="${p.c.accent}"/><path d="M238 174a6 6 0 0 1 12 0" stroke="${p.c.accent}" stroke-width="3" fill="none"/>`},
-{ id:'education', name:'Education', sample:'BrightPath Academy', book:'Book a Demo Class',
+{ id:'education', shop:'education', name:'Education', sample:'BrightPath Academy', book:'Book a Demo Class',
   c:{wall:'#F6F8F1',wall2:'#E8EDDD',floor:'#D8CBB4',accent:'#2E7D4F',accent2:'#F2B544'},
   o:{skin:'#E1AC86',hair:'#5A4030',top:'#2E7D4F',long:1},
   problems:[
@@ -674,7 +711,7 @@ const IND = [
     {i:'pin',t:'"Where is the campus?"',s:'maps'}],
   lines:['Every parent asks the same questions.','Demo classes are hard to schedule.','Reputation lives online, and mine is quiet.'],
   draw:p=>`<rect x="30" y="30" width="150" height="82" rx="4" fill="#fff" stroke="#C9D3DF" stroke-width="3"/><path d="M48 54q10-10 20 0t20 0M48 74h54M48 92h76M136 50l20 20M156 50l-20 20" stroke="${p.c.accent}" stroke-width="2.5" fill="none" stroke-linecap="round"/><rect x="290" y="36" width="92" height="156" rx="4" fill="#C8A77E"/>`+[76,116,156].map(y=>`<rect x="296" y="${y}" width="80" height="4" fill="#A88458"/>`+rows(6,i=>`<rect x="${300+i*12}" y="${y-[30,24,32,26,28,22][i]}" width="9" height="${[30,24,32,26,28,22][i]}" rx="1.5" fill="${['#2E7D4F','#F2B544','#fff','#E5484D','#1769AA','#9AA5B4'][(i+y)%6]}"/>`)).join('')+`<rect x="48" y="150" width="96" height="6" rx="3" fill="#A88458"/><rect x="54" y="156" width="5" height="36" fill="#A88458"/><rect x="134" y="156" width="5" height="36" fill="#A88458"/><circle cx="124" cy="143" r="6" fill="#E5484D"/>`+plant(250,192,.8)},
-{ id:'retail', name:'Retail', sample:'Daily Fresh Mart', book:'Book a Pickup Slot',
+{ id:'retail', shop:'kirana', name:'Retail', sample:'Daily Fresh Mart', book:'Book a Pickup Slot',
   c:{wall:'#F7F9FC',wall2:'#E9EFF6',floor:'#DBE2EB',accent:'#E0533D',accent2:'#2F8F6B'},
   o:{skin:'#D9A27E',hair:'#2B2230',top:'#2F8F6B',apron:'#E0533D'},
   problems:[
@@ -685,7 +722,16 @@ const IND = [
     {i:'trend',t:'Offers don\u2019t reach anyone',s:'instagram'}],
   lines:['The same questions, every single day.','Loyal customers, but no reviews.','My offers deserve a bigger audience.'],
   draw:p=>`<rect width="400" height="20" fill="${p.c.accent}"/>`+rows(10,i=>`<rect x="${i*40+20}" width="20" height="20" fill="#fff" opacity=".9"/>`)+`<rect x="18" y="38" width="132" height="154" rx="4" fill="#fff" stroke="#DCE3EC"/>`+[78,118,158].map((y,k)=>`<rect x="22" y="${y}" width="124" height="4" fill="#DCE3EC"/>`+rows(6,i=>k%2?`<circle cx="${34+i*20}" cy="${y-8}" r="7" fill="${['#F2B544','#E0533D','#2F8F6B'][(i+k)%3]}"/>`:`<rect x="${28+i*20}" y="${y-22}" width="13" height="22" rx="2" fill="${['#1769AA','#E0533D','#F2B544','#2F8F6B'][(i+k)%4]}"/>`)).join('')+`<rect x="268" y="132" width="114" height="60" rx="6" fill="${p.c.accent2}"/><rect x="264" y="126" width="122" height="8" rx="4" fill="#fff"/><rect x="288" y="104" width="32" height="22" rx="3" fill="#2B3445"/><rect x="292" y="107" width="24" height="12" rx="2" fill="#9FD8CF"/><path d="M334 126l4-14h28l4 14z" fill="${p.c.accent}"/><path d="M342 112q10-14 20 0" stroke="${p.c.accent}" stroke-width="2.5" fill="none"/>`+plant(246,192,.8)},
-{ id:'other', name:'Other', sample:'Your Business', book:'Book Appointment',
+{ id:'electronics', shop:'electronics', name:'Electronics & Mobiles', sample:'Digital Planet', book:'Book a Demo',
+  problems:[
+    {i:'swap',t:'They try it here, then buy online',s:'whatsapp'},
+    {i:'msgq',t:'Customers never hear about our offers',s:'instagram'},
+    {i:'phone',t:'"Is this model in stock?" calls',s:'call'},
+    {i:'cal',t:'Installation and repair requests get lost',s:'booking'},
+    {i:'star',t:'Big chains look more trusted online',s:'reviews'},
+    {i:'pin',t:'Shoppers nearby walk past to the chain',s:'maps'}],
+  lines:['They tried it here, then bought online.','Customers never knew our offers.','Repair calls got lost in my phone.']},
+{ id:'other', shop:'studio', name:'Other', sample:'Your Business', book:'Book Appointment',
   c:{wall:'#F5F8FC',wall2:'#E5EDF6',floor:'#D6DFEA',accent:'#1769AA',accent2:'#38A7F5'},
   o:{skin:'#E1AC86',hair:'#2E2A28',top:'#1769AA'},
   problems:[
@@ -711,8 +757,33 @@ const owner = p => { const o = p.o;
 <path class="m-ok" d="M37 48q7 6 14 0" stroke="#2B3445" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="m-sad" d="M37 52q7-5 14 0" stroke="#2B3445" stroke-width="2.4" fill="none" stroke-linecap="round"/>
 <path class="sweat" d="M66 22q5 7 0 10q-5-3 0-10z" fill="#8CCBF7"/></g></g>`; };
 
+const SHOP = {
+  jewellery:{"day":{"b":[14.17,14.57,70.87,11.02],"t":"#634530","m":"#5d432d","e":"#7d613b","f":"#dcc698"},"night":{"b":[25.98,15.75,48.82,10.24],"t":"#593a26","m":"#583a26","e":"#583a25","f":"#d6b978"}},
+  salon:{"day":{"b":[10.59,8.66,78.04,14.57],"t":"#7e5e3d","m":"#5c4433","e":"#736352","f":"#d6cec3"},"night":{"b":[10.59,8.66,78.04,14.57],"t":"#7e674b","m":"#594a3d","e":"#423627","f":"#dfd9d1"}},
+  cafe:{"day":{"b":[17.12,10.24,65.76,11.42],"t":"#29342f","m":"#2a352f","e":"#222d28","f":"#cccbc4"},"night":{"b":[17.12,10.24,65.76,11.42],"t":"#3b443b","m":"#3d483e","e":"#2c3830","f":"#d3cec0"}},
+  restaurant:{"day":{"b":[14.45,10.24,71.09,12.6],"t":"#483425","m":"#3e2d21","e":"#3a291c","f":"#cec7bf"},"night":{"b":[14.45,10.24,71.09,12.6],"t":"#5a4330","m":"#4f3b2c","e":"#554332","f":"#d4caba"}},
+  bakery:{"day":{"b":[16.34,9.45,67.32,11.42],"t":"#8e4c35","m":"#964736","e":"#8b442f","f":"#ebddd4"},"night":{"b":[16.34,9.45,67.32,11.42],"t":"#764430","m":"#774333","e":"#7a4e3b","f":"#e1d3c4"}},
+  fashion:{"day":{"b":[14.17,9.8,71.26,13.33],"t":"#894e38","m":"#753d30","e":"#72442b","f":"#ded1c9"},"night":{"b":[14.17,9.8,71.26,13.33],"t":"#815240","m":"#6d453b","e":"#74523c","f":"#dacdc0"}},
+  clinic:{"day":{"b":[15.29,12.55,69.02,9.41],"t":"#f5efe2","m":"#f0e7d6","e":"#ece2ce","f":"#5b5146"},"night":{"b":[15.29,12.55,69.02,9.41],"t":"#486f60","m":"#44695b","e":"#355a4e","f":"#dadacb"}},
+  pharmacy:{"day":{"b":[19.07,13.33,62.26,10.2],"t":"#25724e","m":"#266a49","e":"#1a583b","f":"#d7ddd1"},"night":{"b":[19.07,13.33,62.26,10.2],"t":"#3d7355","m":"#386c52","e":"#205641","f":"#dcdbca"}},
+  realestate:{"day":{"b":[15.62,11.37,68.36,12.94],"t":"#4b382b","m":"#503827","e":"#563e23","f":"#d7cfc6"},"night":{"b":[15.62,11.37,68.36,12.94],"t":"#403123","m":"#3c2c20","e":"#52412c","f":"#cac1b3"}},
+  automobile:{"day":{"b":[14.4,10.98,71.21,14.51],"t":"#5f4f43","m":"#433429","e":"#32251d","f":"#d9d3cb"},"night":{"b":[14.4,10.98,71.21,14.51],"t":"#453a2b","m":"#332820","e":"#221a14","f":"#cec6b9"}},
+  electronics:{"day":{"b":[15.35,8.73,68.9,13.89],"t":"#364e55","m":"#2c3d46","e":"#202c34","f":"#d1d1cc"},"night":{"b":[15.35,8.73,68.9,13.89],"t":"#385251","m":"#2b373d","e":"#1f2c2d","f":"#ccc7bc"}},
+  kirana:{"day":{"b":[12.55,11.51,74.12,9.92],"t":"#e0ccb4","m":"#e1d0b1","e":"#d8c5a0","f":"#58493c"},"night":{"b":[12.55,11.51,74.12,9.92],"t":"#604932","m":"#594533","e":"#433324","f":"#d8cfbf"}},
+  education:{"day":{"b":[14.4,12.7,71.6,11.9],"t":"#79463f","m":"#8d4534","e":"#8b4a31","f":"#e5d5cc"},"night":{"b":[14.4,12.7,71.6,11.9],"t":"#8a5f4c","m":"#884f3d","e":"#7e4934","f":"#e3d4c5"}},
+  gym:{"day":{"b":[12.89,10.32,74.22,11.51],"t":"#40352f","m":"#3c312b","e":"#332823","f":"#d7d2cb"},"night":{"b":[12.89,10.32,74.22,11.51],"t":"#40362d","m":"#3e3631","e":"#2a2420","f":"#d6d1ca"}},
+  studio:{"day":{"b":[14.79,11.11,70.82,12.7],"t":"#a45747","m":"#974c3e","e":"#803a2f","f":"#ede1d9"},"night":{"b":[14.79,11.11,70.82,12.7],"t":"#683d32","m":"#61392e","e":"#3f2017","f":"#ddd1c3"}},
+};
+/* shop picture with the business name painted on its signboard. b = sign box in % of the picture (x, y, w, h); t/m/e = plate colours; f = letter colour */
+/* long names wrap onto two lines; the size is in cqw (1% of the picture's width) */
+const signFs = (n, w, h) => { const two = n.length > 16, per = two ? Math.ceil(n.length / 2) + 1 : n.length; return Math.min(h * (two ? .36 : .5), w / (Math.max(per, 5) * .56)).toFixed(2); };
+const shopArt = (p, opt) => { const v = opt.night ? 'night' : 'day', s = SHOP[p.shop][v], [x, y, w, h] = s.b, n = bname();
+  const sign = opt.sign === false ? '' : `<span class="sg" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background:linear-gradient(${s.t},${s.m} 50%,${s.e});color:${s.f}"><b class="sg-t" data-w="${w}" data-h="${h}" style="font-size:${signFs(n, w, h)}cqw">${esc(n)}</b></span>`;
+  return `<div class="shop ${v}" role="img" aria-label="${esc(opt.sign === false ? p.name : n + ', ' + p.name)}"><div class="shop-in"><img src="shops/${v}/${p.shop}.webp" alt="" decoding="async" draggable="false">${sign}</div></div>`; };
+const refreshSigns = root => { const n = bname(); root.querySelectorAll('.sg-t').forEach(b => { b.textContent = n; b.style.fontSize = signFs(n, +b.dataset.w, +b.dataset.h) + 'cqw'; }); if (root.querySelector('.shop')) root.querySelector('.shop').setAttribute('aria-label', n + ', ' + ind().name); };
+
 let uid = 0;
-const art = (p, opt = {}) => { const u = 'g' + (++uid);
+const art = (p, opt = {}) => { if (p.shop) return shopArt(p, opt); const u = 'g' + (++uid);
   return `<svg viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" class="art ${opt.mood||''}" role="img" aria-label="${esc(p.name)} illustration"><defs><linearGradient id="w${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.c.wall}"/><stop offset="1" stop-color="${p.c.wall2}"/></linearGradient><linearGradient id="f${u}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p.c.floor}"/><stop offset="1" stop-color="${p.c.floor2||p.c.floor}"/></linearGradient><radialGradient id="l${u}" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="400" height="260" fill="url(#w${u})"/><rect y="192" width="400" height="68" fill="url(#f${u})"/><rect y="190" width="400" height="3" fill="#fff" opacity=".55"/>${p.draw(p)}${opt.owner?owner(p):''}<rect width="400" height="260" fill="url(#l${u})"/></svg>`; };
 
 /* decorative QR pattern (illustrative, seeded by business name) */
@@ -822,7 +893,7 @@ enter[0] = startParts;
 
 /* ---------- scene 2: choose business ---------- */
 function renderCats() {
-  $('#cats').innerHTML = IND.map((p, k) => `<button type="button" class="cat${S.ind === p.id ? ' sel' : ''}" role="radio" aria-checked="${S.ind === p.id}" data-id="${p.id}" style="--d:${k * 45}ms"><span class="cat-art">${art(p)}</span><span class="cat-n">${esc(p.name)}</span><span class="cat-ck">${ic('check')}</span></button>`).join('');
+  $('#cats').innerHTML = IND.map((p, k) => `<button type="button" class="cat${S.ind === p.id ? ' sel' : ''}" role="radio" aria-checked="${S.ind === p.id}" data-id="${p.id}" style="--d:${k * 45}ms"><span class="cat-art">${art(p, {sign:false})}</span><span class="cat-n">${esc(p.name)}</span><span class="cat-ck">${ic('check')}</span></button>`).join('');
 }
 renderCats();
 $('#cats').addEventListener('click', e => {
@@ -841,9 +912,9 @@ function renderPV() {
   const p = ind();
   if (pvFor !== p.id) {
     $('#pv').innerHTML = `<div class="pv-art">${art(p, {owner:1})}</div><div class="pv-sign"><span class="pv-mono" id="pvMono"></span><span><b id="pvName"></b><small>${esc(p.name)}</small></span></div><div class="pv-chips">${uniqSv(p).slice(0, 4).map(s => `<span>${ic(SV[s].i)}${SV[s].s}</span>`).join('')}</div>`;
-    pvFor = p.id;
+    pvFor = p.id; $('#pv').classList.toggle('has-shop', !!p.shop);
   }
-  $('#pvName').textContent = bname();
+  $('#pvName').textContent = bname(); refreshSigns($('#pv'));
   $('#pvMono').textContent = initials(bname());
 }
 enter[2] = () => { const p = ind(); $('#catName').textContent = p.name; inp.placeholder = 'e.g. ' + p.sample; if (inp.value !== S.name) inp.value = S.name; renderPV(); };
@@ -860,15 +931,15 @@ const POS = [[2,6],[66,4],[0,40],[69,36],[4,74],[66,70],[36,0]];
 enter[3] = () => {
   const p = ind();
   $('#h3').textContent = `A typical day at ${bname()}.`;
-  $('#art3').innerHTML = art(p, {owner:1});
+  $('#art3').innerHTML = art(p, {owner:1, night:1}); $('#art3').classList.toggle('has-shop', !!p.shop);
   $('#bubs').innerHTML = p.problems.map((q, k) => `<div class="bb" style="--x:${POS[k][0]}%;--y:${POS[k][1]}%"><span class="bi">${ic(q.i)}</span><span><small>${META[q.s]}</small>${esc(q.t)}</span></div>`).join('');
   play3();
 };
 function play3() {
   clearT();
   const p = ind(), els = $$('#bubs .bb'), svg = $('#art3 svg'), cap = $('#cap');
-  els.forEach(e => e.classList.remove('in', 'old')); svg.classList.remove('worried'); cap.classList.remove('in');
-  els.forEach((e, k) => later(() => { e.classList.add('in'); els.forEach((x, j) => x.classList.toggle('old', j < k - 2)); if (k === 1) svg.classList.add('worried'); }, 700 + k * 950));
+  els.forEach(e => e.classList.remove('in', 'old')); svg?.classList.remove('worried'); cap.classList.remove('in');
+  els.forEach((e, k) => later(() => { e.classList.add('in'); els.forEach((x, j) => x.classList.toggle('old', j < k - 2)); if (k === 1) svg?.classList.add('worried'); }, 700 + k * 950));
   p.lines.forEach((l, k) => later(() => { cap.classList.remove('in'); later(() => { cap.textContent = l; cap.classList.add('in'); }, 260); }, 400 + k * 2600));
 }
 $('#replay3').addEventListener('click', play3);
@@ -1025,6 +1096,16 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 </script>
 <style>
 /* owner moods */
+/* shop pictures (industries with a shop photo) */
+.shop{position:absolute;inset:0;overflow:hidden;container-type:size;background:#EFE9E1}
+.shop.night{background:#1E1813}
+.shop-in{position:absolute;left:calc((100cqw - max(100cqw,100cqh)) / 2);top:calc((100cqh - max(100cqw,100cqh)) * var(--oy,.22));width:max(100cqw,100cqh);aspect-ratio:1;container-type:inline-size;transition:scale .6s var(--ease)}
+.shop-in img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
+.sg{position:absolute;display:flex;align-items:center;justify-content:center;overflow:hidden;border-radius:.3cqw;padding:0 1cqw}
+.sg-t{font-family:Georgia,'Times New Roman',serif;font-weight:700;line-height:1.08;text-align:center;text-wrap:balance;overflow-wrap:anywhere;letter-spacing:.01em;text-shadow:0 .2cqw .4cqw rgba(0,0,0,.28)}
+.art3.has-shop{aspect-ratio:5/4}
+.pg-hero .shop,.web-hero .shop{--oy:0}
+@media(min-width:768px){.art3.has-shop{aspect-ratio:5/4}.stg3:has(.has-shop){width:min(100%,calc((100dvh - 300px) * 1.25))}}
 .art .bl,.art .br{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--ease)}
 .art .m-sad,.art .sweat{opacity:0;transition:opacity .4s}
 .art .m-ok{transition:opacity .4s}
