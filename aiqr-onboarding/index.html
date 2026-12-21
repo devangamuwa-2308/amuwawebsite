@@ -774,13 +774,13 @@ const SHOP = {
   gym:{"day":{"b":[12.89,10.32,74.22,11.51],"t":"#40352f","m":"#3c312b","e":"#332823","f":"#d7d2cb"},"night":{"b":[12.89,10.32,74.22,11.51],"t":"#40362d","m":"#3e3631","e":"#2a2420","f":"#d6d1ca"}},
   studio:{"day":{"b":[14.79,11.11,70.82,12.7],"t":"#a45747","m":"#974c3e","e":"#803a2f","f":"#ede1d9"},"night":{"b":[14.79,11.11,70.82,12.7],"t":"#683d32","m":"#61392e","e":"#3f2017","f":"#ddd1c3"}},
 };
-/* shop picture with the business name painted on its signboard. b = sign box in % of the picture (x, y, w, h); t/m/e = plate colours; f = letter colour */
+/* shop picture with the business name painted on its signboard (blank on the category cards and until a name is typed). b = sign box in % of the picture (x, y, w, h); t/m/e = plate colours; f = letter colour */
 /* long names wrap onto two lines; the size is in cqw (1% of the picture's width) */
 const signFs = (n, w, h) => { const two = n.length > 16, per = two ? Math.ceil(n.length / 2) + 1 : n.length; return Math.min(h * (two ? .36 : .5), w / (Math.max(per, 5) * .56)).toFixed(2); };
-const shopArt = (p, opt) => { const v = opt.night ? 'night' : 'day', s = SHOP[p.shop][v], [x, y, w, h] = s.b, n = bname();
-  const sign = opt.sign === false ? '' : `<span class="sg" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background:linear-gradient(${s.t},${s.m} 50%,${s.e});color:${s.f}"><b class="sg-t" data-w="${w}" data-h="${h}" style="font-size:${signFs(n, w, h)}cqw">${esc(n)}</b></span>`;
-  return `<div class="shop ${v}" role="img" aria-label="${esc(opt.sign === false ? p.name : n + ', ' + p.name)}"><div class="shop-in"><img src="shops/${v}/${p.shop}.webp" alt="" decoding="async" draggable="false">${sign}</div></div>`; };
-const refreshSigns = root => { const n = bname(); root.querySelectorAll('.sg-t').forEach(b => { b.textContent = n; b.style.fontSize = signFs(n, +b.dataset.w, +b.dataset.h) + 'cqw'; }); if (root.querySelector('.shop')) root.querySelector('.shop').setAttribute('aria-label', n + ', ' + ind().name); };
+const shopArt = (p, opt) => { const v = opt.night ? 'night' : 'day', s = SHOP[p.shop][v], [x, y, w, h] = s.b, n = opt.blank ? '' : S.name.trim();
+  const sign = `<span class="sg" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%;background:linear-gradient(${s.t},${s.m} 50%,${s.e});color:${s.f}"><b class="sg-t" data-w="${w}" data-h="${h}" style="font-size:${signFs(n, w, h)}cqw">${esc(n)}</b></span>`;
+  return `<div class="shop ${v}" role="img" aria-label="${esc(n ? n + ', ' + p.name : p.name)}"><div class="shop-in"><img src="shops/${v}/${p.shop}.webp" alt="" decoding="async" draggable="false">${sign}</div></div>`; };
+const refreshSigns = root => { const n = S.name.trim(); root.querySelectorAll('.sg-t').forEach(b => { b.textContent = n; b.style.fontSize = signFs(n, +b.dataset.w, +b.dataset.h) + 'cqw'; }); if (root.querySelector('.shop')) root.querySelector('.shop').setAttribute('aria-label', n ? n + ', ' + ind().name : ind().name); };
 
 let uid = 0;
 const art = (p, opt = {}) => { if (p.shop) return shopArt(p, opt); const u = 'g' + (++uid);
@@ -893,7 +893,7 @@ enter[0] = startParts;
 
 /* ---------- scene 2: choose business ---------- */
 function renderCats() {
-  $('#cats').innerHTML = IND.map((p, k) => `<button type="button" class="cat${S.ind === p.id ? ' sel' : ''}" role="radio" aria-checked="${S.ind === p.id}" data-id="${p.id}" style="--d:${k * 45}ms"><span class="cat-art">${art(p, {sign:false})}</span><span class="cat-n">${esc(p.name)}</span><span class="cat-ck">${ic('check')}</span></button>`).join('');
+  $('#cats').innerHTML = IND.map((p, k) => `<button type="button" class="cat${S.ind === p.id ? ' sel' : ''}" role="radio" aria-checked="${S.ind === p.id}" data-id="${p.id}" style="--d:${k * 45}ms"><span class="cat-art">${art(p, {blank:1})}</span><span class="cat-n">${esc(p.name)}</span><span class="cat-ck">${ic('check')}</span></button>`).join('');
 }
 renderCats();
 $('#cats').addEventListener('click', e => {
