@@ -404,7 +404,8 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#E4EBDA;box-shadow
 .web-body{padding:12px;display:grid;gap:8px}
 .web-body span{display:block;height:8px;border-radius:4px;background:var(--line)}
 .lnk{display:grid;gap:8px}
-.ptoast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;font-size:12.5px;font-weight:500;padding:9px 14px;border-radius:12px;white-space:nowrap;animation:pop .4s var(--ease) both;z-index:5}
+.ptoast.done .ic{flex:none;width:20px;height:20px;padding:3px;border-radius:50%;background:#34C759;color:#fff}
+.ptoast{position:absolute;left:14px;right:14px;top:58px;margin:0 auto;width:fit-content;box-shadow:0 14px 30px -12px rgba(0,0,0,.5);display:flex;align-items:center;gap:8px;text-align:left;background:var(--ink);color:#fff;font-size:13px;font-weight:600;padding:10px 14px;border-radius:14px;animation:pop .4s var(--ease) both;z-index:5}
 </style>
 <section class="scene" id="s4" aria-labelledby="h5">
   <div class="wrap w5">
@@ -423,55 +424,7 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#E4EBDA;box-shadow
   </div>
 </section>
 
-<!-- SCENE 06 · BEFORE VS AFTER -->
-<style>
-.w6{gap:20px}
-.ba{--p:100%;position:relative;width:100%;max-width:1000px;margin:0 auto;aspect-ratio:4/5;border-radius:28px;overflow:hidden;box-shadow:var(--sh);user-select:none;-webkit-user-select:none;touch-action:pan-y}
-.ba-b,.ba-a{position:absolute;inset:0}
-.ba-b{background:repeating-linear-gradient(135deg,#EEF0F3 0 14px,#E9ECF0 14px 28px)}
-.ba-a{background:radial-gradient(70% 70% at 50% 50%,#fff,#EEF1E6);clip-path:inset(0 0 0 var(--p))}
-.ba-b svg.tang{position:absolute;inset:0;width:100%;height:100%}
-.mess{position:absolute;left:var(--x);top:var(--y);transform:rotate(var(--r));display:flex;align-items:center;gap:8px;max-width:46%;padding:9px 12px;border-radius:14px;background:#fff;color:#4A5568;font-size:13px;font-weight:600;line-height:1.25;box-shadow:0 10px 22px -14px rgba(48,70,52,.5);filter:grayscale(1)}
-.mess .ic{font-size:17px;color:#8C99AA}
-.ba-a .stand{--s:1.05cqw;position:absolute;left:50%;top:50%;margin:-16em 0 0 -11em}
-.ba-a{container-type:inline-size}
-.ba-a svg{position:absolute;inset:0;width:100%;height:100%}
-.ao{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(40px,10cqw,58px);aspect-ratio:1;border-radius:30%;display:grid;place-items:center;background:#fff;color:var(--deep);font-size:clamp(18px,4.2cqw,24px);box-shadow:inset 0 0 0 1px rgba(111,138,110,.25),0 10px 22px -12px rgba(79,107,82,.55)}
-.tag{position:absolute;top:14px;padding:7px 12px;border-radius:999px;font-size:13px;font-weight:700;background:rgba(255,255,255,.9);box-shadow:0 6px 14px -8px rgba(48,70,52,.4);z-index:3}
-.tag.tb{left:14px;color:#4A5568}
-.tag.ta{right:14px;color:var(--deep)}
-.bah{position:absolute;top:0;bottom:0;left:var(--p);width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 12px rgba(48,70,52,.3);z-index:4;pointer-events:none}
-.bah span{position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:#fff;color:var(--deep);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 20px -6px rgba(48,70,52,.45)}
-#baR{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;z-index:5}
-#baR:focus-visible+.bah span{outline:3px solid var(--sky);outline-offset:3px}
-.bal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1000px;width:100%;margin:0 auto}
-.bal ul{list-style:none;margin:0;padding:16px;border-radius:20px;display:grid;gap:10px;font-size:14.5px;font-weight:500;align-content:start}
-.bal li{display:flex;gap:8px;align-items:flex-start;line-height:1.35}
-.bal li .ic{margin-top:2px;font-size:16px}
-.bl{background:#F1F3F6;color:#4A5568}
-.al{background:#EEF1E6;color:var(--ink)}
-.al .ic{color:var(--deep)}
-.bal h3{font-size:15px;letter-spacing:0;margin-bottom:2px}
-@media(min-width:700px){.ba{aspect-ratio:16/9;width:min(100%,calc((100dvh - 400px) * 1.78));min-width:min(100%,560px)}.bal{max-width:min(1000px,max(560px,calc((100dvh - 400px) * 1.78)))}.mess{max-width:30%;font-size:14px}.bal{gap:20px}.bal ul{padding:20px 22px;font-size:16px}}
-</style>
-<section class="scene" id="s5" aria-labelledby="h6">
-  <div class="wrap w6">
-    <div class="head"><h2 id="h6" tabindex="-1">Everything Your Business Needs. Connected in One Place.</h2><p class="sub">Drag the handle to compare.</p></div>
-    <div class="ba" id="ba">
-      <div class="ba-b" id="baB"></div>
-      <div class="ba-a" id="baA"></div>
-      <span class="tag tb">Before AIQR</span><span class="tag ta">After AIQR</span>
-      <input type="range" id="baR" min="0" max="100" value="100" aria-label="Compare before and after AIQR">
-      <div class="bah"><span><svg class="ic" aria-hidden="true"><use href="#i-swap"/></svg></span></div>
-    </div>
-    <div class="bal">
-      <ul class="bl"><li><h3>Before AIQR</h3></li></ul>
-      <ul class="al"><li><h3>After AIQR</h3></li></ul>
-    </div>
-  </div>
-</section>
-
-<!-- SCENE 07 · FINAL CTA -->
+<!-- SCENE 06 · FINAL CTA -->
 <style>
 
 .w7{align-items:center;text-align:center;gap:22px}
@@ -484,12 +437,12 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#E4EBDA;box-shadow
 .svl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
 .svl span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--mute);padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.7)}
 .svl .ic{color:var(--deep)}
-#s6.on .w7s{animation:rise 1s var(--ease) both}
-#s6.on .w7t>*{animation:rise .9s var(--ease) both}
-#s6.on .w7t>:nth-child(2){animation-delay:.12s}#s6.on .w7t>:nth-child(3){animation-delay:.24s}#s6.on .w7t>:nth-child(4){animation-delay:.36s}#s6.on .w7t>:nth-child(5){animation-delay:.48s}
+#s5.on .w7s{animation:rise 1s var(--ease) both}
+#s5.on .w7t>*{animation:rise .9s var(--ease) both}
+#s5.on .w7t>:nth-child(2){animation-delay:.12s}#s5.on .w7t>:nth-child(3){animation-delay:.24s}#s5.on .w7t>:nth-child(4){animation-delay:.36s}#s5.on .w7t>:nth-child(5){animation-delay:.48s}
 @media(min-width:900px){.w7{flex-direction:row;text-align:left;justify-content:center;gap:72px}.w7t{justify-items:start}.ctas,.svl{justify-content:flex-start}.w7s{width:min(26vw,46vh,300px)}}
 </style>
-<section class="scene" id="s6" aria-labelledby="h7">
+<section class="scene" id="s5" aria-labelledby="h7">
   <div class="wrap w7">
     <div class="w7s" id="w7s" aria-hidden="true"></div>
     <div class="w7t">
@@ -888,13 +841,13 @@ const qr = seed => { if (qrCache[seed]) return qrCache[seed];
     if ((x < 8 && y < 8) || (x > 16 && y < 8) || (x < 8 && y > 16) || (x > 9 && x < 15 && y > 9 && y < 15)) continue;
     if (rnd() < .5) d += `M${x} ${y}h1v1h-1z`;
   }
-  return qrCache[seed] = `<svg class="qr" viewBox="-1 -1 27 27" aria-hidden="true"><rect x="-1" y="-1" width="27" height="27" rx="1.2" fill="#fff"/><path d="${d}" fill="currentColor" fill-rule="evenodd"/><rect x="10.2" y="10.2" width="4.6" height="4.6" rx="1.2" fill="#7E9C7C"/><path d="M11.4 12.5h2.2M12.5 11.4v2.2" stroke="#fff" stroke-width=".7" stroke-linecap="round"/></svg>`; };
+  return qrCache[seed] = `<svg class="qr" viewBox="-1 -1 27 27" aria-hidden="true"><rect x="-1" y="-1" width="27" height="27" rx="1.2" fill="#fff"/><path d="${d}" fill="currentColor" fill-rule="evenodd"/><rect x="9.6" y="9.6" width="5.8" height="5.8" rx="1.2" fill="#fff"/><image href="amuwa-logo.webp" x="9.9" y="9.9" width="5.2" height="5.2"/></svg>`; };
 
 const stand = name => `<div class="stand" aria-hidden="true"><div class="st-sh"></div><div class="st-b"><div class="st-p"><div class="st-c"><div class="st-l"><img src="aiqr-logo.webp" alt=""><span>AIQR</span></div>${qr(name)}<div class="st-s">Scan to connect</div><div class="st-n">${esc(name)}</div></div><i class="st-g"></i></div><div class="st-base"></div></div></div>`;
 
 /* ---------- state ---------- */
 const S = {scene:0, ind:null, name:''};
-const N = 7;
+const N = 6;
 const ind = () => IND.find(i => i.id === S.ind) || IND[IND.length - 1];
 const bname = () => S.name.trim() || ind().sample;
 const valid = n => { n = (n || '').trim(); return n.length >= 2 && n.length <= 40 && /[\p{L}\p{N}]/u.test(n); };
@@ -914,7 +867,7 @@ const enter = {};
 function go(i, opt = {}) {
   i = Math.max(0, Math.min(N - 1, i | 0));
   if (!can(i)) { if (!S.ind) { i = 1; if (S.scene !== 1) toast('Choose your business type first'); } else { i = 2; if (S.scene !== 2) toast('Add your business name first'); } }
-  clearT(); stopParts(); cancelAnimationFrame(raf6);
+  clearT(); stopParts();
   S.scene = i;
   scenes.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k < i); s.inert = k !== i; if (k === i) s.scrollTop = 0; });
   enter[i] && enter[i]();
@@ -1099,6 +1052,7 @@ function renderPhone() {
   if (PV === 'scanning') later(() => { if (PV === 'scanning') { PV = 'page'; renderPhone(); } }, 1700);
   if (PV === 'page' && want) { const w = want; want = null; later(() => { if (PV === 'page') { PV = w; renderPhone(); } }, 1300); }
 }
+function ptoast(t, ok) { $$('#screen .ptoast').forEach(x => x.remove()); const m = document.createElement('div'); m.className = 'ptoast' + (ok ? ' done' : ''); m.setAttribute('role', 'status'); m.innerHTML = (ok ? ic('check') : '') + '<span>' + esc(t) + '</span>'; $('#screen').append(m); setTimeout(() => m.remove(), 2400); }
 $('#screen').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t || t.disabled) return;
   const d = t.dataset;
@@ -1107,38 +1061,13 @@ $('#screen').addEventListener('click', e => {
   else if (d.time) pd.time = d.time;
   else if (d.star) pd.star = +d.star;
   else if ('send' in d) { if (pd.sent) return; pd.sent = 1; }
-  else if ('follow' in d) pd.follow = !pd.follow;
-  else if ('like' in d) pd.like = !pd.like;
-  else if (d.toast) { const m = document.createElement('div'); m.className = 'ptoast'; m.textContent = d.toast; $('#screen').append(m); setTimeout(() => m.remove(), 1800); return; }
+  else if ('follow' in d || 'like' in d) { const k = 'follow' in d ? 'follow' : 'like'; pd[k] = !pd[k]; renderPhone(); if (pd[k]) ptoast(`You started following ${bname()}`, 1); return; }
+  else if (d.toast) { ptoast(d.toast); return; }
   renderPhone();
 });
 
-/* ---------- scene 6: before / after ---------- */
-const MESS = [
-  {t:'"Send me your location?"', i:'pin', x:6, y:16, r:-6},
-  {t:'"What\u2019s your Instagram?"', i:'insta', x:52, y:12, r:4},
-  {t:'Link not working', i:'unlink', x:28, y:38, r:-3},
-  {t:'"Is there a website?"', i:'globe', x:4, y:62, r:3},
-  {t:'"Please call me back"', i:'phone', x:54, y:58, r:-4},
-  {t:'Forgot to leave a review', i:'star', x:30, y:82, r:5}];
-$('#baB').innerHTML = `<svg class="tang" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M5 20C40 0 60 60 95 30M10 80C30 40 70 90 90 60M20 10C10 50 80 40 60 95M90 10C60 40 20 30 40 70" stroke="#B7C0CC" stroke-width=".5" fill="none" stroke-dasharray="1.5 1.5"/></svg>` + MESS.map(m => `<div class="mess" style="--x:${m.x}%;--y:${m.y}%;--r:${m.r}deg">${ic(m.i)}${m.t}</div>`).join('');
-const AO = ['reviews', 'booking', 'whatsapp', 'call', 'maps', 'instagram', 'facebook', 'website'];
-const aoPt = k => { const a = k / AO.length * 2 * Math.PI - Math.PI / 2; return [50 + 30 * Math.cos(a), 50 + 38 * Math.sin(a)]; };
-const BUL = {b:['Disconnected links', 'Manual communication', 'Difficult customer interactions', 'Limited online presence'], a:['One connected QR experience', 'Centralized business information', 'Convenient customer access', 'Easier discovery of services and links']};
-$('.bl').innerHTML += BUL.b.map(t => `<li>${ic('x')}${t}</li>`).join('');
-$('.al').innerHTML += BUL.a.map(t => `<li>${ic('check')}${t}</li>`).join('');
-const ba = $('#ba'), baR = $('#baR'); let raf6 = 0;
-const setBA = v => { ba.style.setProperty('--p', v + '%'); baR.value = v; };
+/* ---------- scene 6: final CTA ---------- */
 enter[5] = () => {
-  $('#baA').innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${AO.map((id, k) => { const [x, y] = aoPt(k); return `<line x1="50" y1="50" x2="${x.toFixed(2)}" y2="${y.toFixed(2)}" stroke="#7E9C7C" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".55"/>`; }).join('')}</svg>${stand(bname())}` + AO.map((id, k) => { const [x, y] = aoPt(k); return `<span class="ao" style="--x:${x.toFixed(2)}%;--y:${y.toFixed(2)}%">${ic(SV[id].i)}</span>`; }).join('');
-  setBA(100);
-  if (RM) { setBA(50); return; }
-  later(() => { const t0 = performance.now(), D = 1800; const f = t => { const k = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - k, 3); setBA(+(100 - 50 * e).toFixed(1)); if (k < 1 && S.scene === 6) raf6 = requestAnimationFrame(f); }; raf6 = requestAnimationFrame(f); }, 650);
-};
-baR.addEventListener('input', () => { cancelAnimationFrame(raf6); clearT(); setBA(+baR.value); });
-
-/* ---------- scene 7: final CTA ---------- */
-enter[6] = () => {
   const p = ind(), n = bname();
   $('#w7s').innerHTML = stand(n);
   $('#fCat').innerHTML = `${ic('check')}${esc(p.name)}`;
@@ -1205,8 +1134,6 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 [data-theme=dark] .w0 h1{color:#F6EFDF}
 [data-theme=dark] .arch{border-color:var(--oat);background:var(--oat)}
 .st-c,[data-theme=dark] .st-c .qr{color:#26332B}
-[data-theme=dark] .bl{background:rgba(255,255,255,.06);color:#C9C6BC}
-[data-theme=dark] .al{background:rgba(157,187,153,.14);color:var(--ink)}
 /* shop pictures (industries with a shop photo) */
 .shop{position:absolute;inset:0;overflow:hidden;container-type:size;background:#EFE9E1}
 .shop.night{background:#1E1813}
