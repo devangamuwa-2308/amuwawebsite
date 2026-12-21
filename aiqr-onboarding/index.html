@@ -58,6 +58,10 @@ h1:focus,h2:focus{outline:none}
 <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
 <symbol id="i-swap" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></symbol>
 <symbol id="i-msgq" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M9.5 8.5a2.5 2.5 0 0 1 4.8 1c0 1.6-2.3 2-2.3 2M12 14h.01"/></symbol>
+<symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><path d="M6 5h.01M12 5h.01M18 5h.01M6 11h.01M12 11h.01M18 11h.01M6 17h.01M12 17h.01M18 17h.01" stroke-width="3.4"/></symbol>
+<symbol id="i-vol" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
 </svg>
 
 <style>
@@ -81,6 +85,13 @@ h1:focus,h2:focus{outline:none}
 @media(max-width:430px){#saveBtn{font-size:13px;padding:4px 12px}#bot .btn.btn{min-width:0;padding:0 18px}#saveBtn{flex:none}#saveBtn span{white-space:nowrap;text-align:left}#top{gap:10px}}
 #skip{min-height:44px;padding:0 12px;color:var(--mute);font-weight:600;font-size:15px;border-radius:12px;white-space:nowrap}
 #skip:hover{color:var(--deep)}
+#home{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;font-weight:600;font-size:14px;color:var(--deep);box-shadow:inset 0 0 0 1px currentColor;white-space:nowrap;transition:background .2s}
+#home:hover{background:rgba(0,170,110,.12)}
+#home[hidden]{display:none}
+#home::after{content:"";position:absolute;inset:-2px}
+#home{position:relative}
+[data-theme=dark] #home,body.dk-scene #home{color:#00FDA1}
+@media(max-width:600px){#home{width:44px;height:44px;padding:0;justify-content:center;font-size:18px}#home span{display:none}body.hm .brand .bw{display:none}}
 #bot{position:fixed;inset:auto 0 0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px max(16px,env(safe-area-inset-right)) calc(env(safe-area-inset-bottom) + 14px) max(16px,env(safe-area-inset-left));background:linear-gradient(to top,rgba(214,222,203,.96) 62%,rgba(214,222,203,0));transition:transform .5s var(--ease)}
 #bot.hide{transform:translateY(130%)}
 #bot .btn{min-width:120px}
@@ -98,7 +109,8 @@ h1:focus,h2:focus{outline:none}
 </style>
 <script>document.documentElement.dataset.theme = (function () { try { return localStorage.getItem('aiqr-theme'); } catch (e) {} })() || 'dark';</script>
 <header id="top">
-  <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34">AIQR</div>
+  <div class="brand"><img class="logo" src="aiqr-logo.webp" alt="" width="34" height="34"><span class="bw">AIQR</span></div>
+  <button id="home" type="button" hidden aria-label="Back to start" title="Back to start"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Back to start</span></button>
   <nav id="prog" aria-label="Onboarding progress"></nav>
   <button id="theme" type="button" role="switch" aria-checked="false" aria-label="Switch to dark theme"><span class="tg-i tg-sun"><svg class="ic" aria-hidden="true"><use href="#i-sun"/></svg></span><span class="tg-i tg-moon"><svg class="ic" aria-hidden="true"><use href="#i-moon"/></svg></span><span class="tg-k"></span></button>
   <button id="skip" type="button">Skip</button>
@@ -383,14 +395,18 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .stars button.on{color:#F5B301}
 .stars button.on .ic{fill:currentColor}
 .stars button:active{transform:scale(1.2)}
-.wa{flex:1;display:flex;flex-direction:column;background:#EFE9E1}
+.wa{height:100%;display:flex;flex-direction:column;background:#EFE9E1}
+.wa-h span.wa-nm{display:flex;flex-direction:column;gap:2px}.wa-h small{font-weight:400;font-size:12px;opacity:.85}
+.wa-day{align-self:center;background:#fff;border-radius:8px;padding:4px 10px;font-size:11.5px;color:#4E5E56;margin-bottom:4px}
+.wa .msg,.wa .msg.me{animation:pop .45s var(--ease) both;animation-delay:var(--d,0s)}
 .wa-h{display:flex;align-items:center;gap:10px;padding:50px 10px 10px;background:#0B6B57;color:#fff;font-weight:600;font-size:14.5px}
 .wa-h button{width:44px;height:44px;display:grid;place-items:center;font-size:20px;color:#fff}
 .wa-av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#fff;color:#0B6B57;font:700 13px/1 var(--disp)}
-.wa-m{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;justify-content:flex-end}
+.wa-m{position:relative;flex:1;min-height:0;overflow-y:auto;scrollbar-width:none;padding:12px 12px;display:flex;flex-direction:column;gap:7px;justify-content:flex-start}.wa-m::-webkit-scrollbar{display:none}.wa .msg{font-size:13.5px;flex:none}
 .msg{max-width:82%;padding:8px 11px;border-radius:12px;font-size:14px;line-height:1.35;background:#fff;align-self:flex-start;box-shadow:0 1px 1px rgba(0,0,0,.06)}
 .msg.me{align-self:flex-end;background:#D9FDD3;animation:pop .4s var(--ease) both}
 .msg small{display:block;text-align:right;font-size:11px;color:#4E5E56}
+.msg.att{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-weight:600}.msg.att small{width:100%;font-weight:400}.msg.att .ic{flex:none;width:30px;height:30px;padding:6px;border-radius:8px;background:rgba(11,107,87,.12);color:#0B6B57}
 .dots{display:inline-flex;gap:3px}
 .dots i{width:6px;height:6px;border-radius:50%;background:#8C99AA;animation:dot 1s infinite}
 .dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
@@ -398,8 +414,19 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .wa-in{display:flex;gap:8px;padding:8px 10px 14px}
 .wa-in span{flex:1;background:#fff;border-radius:22px;padding:11px 14px;font-size:13.5px;color:var(--ink)}
 .wa-in button{width:44px;height:44px;border-radius:50%;background:#0B6B57;color:#fff;display:grid;place-items:center;font-size:18px}
-.call{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:84px 20px 34px;background:linear-gradient(#1B2B44,#0E1726);color:#fff;text-align:center}
+.call{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:84px 20px 40px;background:radial-gradient(120% 70% at 50% 0%,#0F5A43,#0A2A20 55%,#06140F);color:#fff;text-align:center}
+.call-st{display:inline-flex;align-items:center;gap:7px;margin-top:8px;font-size:15px;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8)}
+.call-st i{width:8px;height:8px;border-radius:50%;background:#00FDA1;box-shadow:0 0 0 0 rgba(0,253,161,.6);animation:cDot 1.4s infinite}
+.call.ring .call-st i{background:#F5B301}
+@keyframes cDot{70%{box-shadow:0 0 0 8px rgba(0,253,161,0)}100%{box-shadow:0 0 0 0 rgba(0,253,161,0)}}
+.call-tag{display:inline-block;margin-top:14px;padding:5px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:12px;color:rgba(255,255,255,.75)}
+.call-k{display:grid;grid-template-columns:repeat(3,64px);gap:18px 26px;justify-content:center;margin-bottom:28px}
+.call-k button{display:grid;justify-items:center;gap:6px;font-size:11.5px;color:rgba(255,255,255,.8)}
+.call-k button i{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.12);font-size:22px;transition:background .2s}
+.call-k button.on i{background:#fff;color:#0A2A20}
+.call-b{display:flex;flex-direction:column;align-items:center}
 .call-av{position:relative;width:96px;height:96px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,var(--sky),var(--deep));font:700 32px/1 var(--disp);margin:0 auto 18px}
+.call:not(.ring) .call-av::before,.call:not(.ring) .call-av::after{animation-duration:3s;border-color:rgba(0,253,161,.3)}
 .call-av::before,.call-av::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid rgba(0,170,110,.5);animation:ring 2s ease-out infinite}
 .call-av::after{animation-delay:1s}
 @keyframes ring{from{transform:scale(.85);opacity:1}to{transform:scale(1.5);opacity:0}}
@@ -712,6 +739,7 @@ const SV = {
 const META = {reviews:'Google Reviews',booking:'Calendar',website:'Customer asks',whatsapp:'Messages',call:'Missed calls',maps:'Customer asks',instagram:'Instagram',facebook:'Facebook',links:'Owner thinks'};
 
 /* industry button on the AIQR page (a custom link the owner adds) */
+const CHAT = {"jewellery": [[0, "Hi! What’s today’s 22K gold rate?"], [1, "Good morning! Sending today’s 22K and 24K rate card now."], [1, "⎘Today’s gold rate card"], [0, "Thanks. Do you have light bridal sets?"], [1, "Yes, our new bridal collection just arrived. Visit us this Sunday?"], [0, "Sunday 11 am works."]], "salon": [[0, "Hi, any slot for a haircut and hair spa today?"], [1, "Hi! We have 4:30 pm or 6 pm today."], [0, "4:30 please."], [1, "Booked for 4:30. You’ll get a reminder an hour before."], [0, "Great, thanks!"]], "cafe": [[0, "Hi, can I book a table for 4 tonight?"], [1, "Hi! Sure, what time would you like?"], [0, "Around 8 pm."], [1, "Table for 4 at 8 pm is booked. Window side okay?"], [0, "Perfect, thank you!"], [1, "See you tonight. Do try our new cold brew!"]], "restaurant": [[0, "Hi, table for 6 this Saturday at 8:30 pm?"], [1, "Hello! Yes, we have a family table at 8:30."], [0, "Great. Is the weekend buffet on?"], [1, "Yes, the buffet runs 7 to 11 pm. Your table for 6 is booked."], [0, "Thank you!"]], "bakery": [[0, "Hi, I need a 1 kg chocolate cake for Friday."], [1, "Sure! Any message on the cake?"], [0, "Happy Birthday Riya."], [1, "Noted. What time will you pick it up?"], [0, "6 pm."], [1, "Confirmed: Friday 6 pm, ready at the counter."]], "fashion": [[0, "Hi, saw your new collection post. Is the green kurta there in M?"], [1, "Hi! Yes, the festive collection just arrived. It’s available in S, M and L."], [1, "⎘New collection photos"], [0, "Lovely! Can you keep one in M?"], [1, "Kept aside for you until Sunday."]], "healthcare": [[0, "Hello, I’d like an appointment with the doctor tomorrow."], [1, "Hello! Morning slots are 10:30 and 11:15."], [0, "10:30 please."], [1, "Booked for tomorrow at 10:30. Please bring your old reports."], [0, "Okay, thank you."]], "pharmacy": [[0, "Hi, sending my prescription. Are these available?"], [0, "⎘Prescription.jpg"], [1, "Got it. All three medicines are available."], [0, "Please keep them ready, I’ll pick up at 7."], [1, "Ready at the counter by 7 pm. We’ll remind you next month for the refill."]], "realestate": [[0, "Hi, I saw the 2 BHK listing. Is it still available?"], [1, "Hi! Yes, it is. Would you like a site visit?"], [0, "Yes, Saturday morning?"], [1, "Saturday 11 am is booked. Sharing the location pin now."], [1, "⎘Site location"], [0, "Thanks!"]], "automobile": [[0, "Hi, my car is due for service. Any slot this week?"], [1, "Hi! Thursday 10 am or Friday 9 am."], [0, "Thursday 10 am."], [1, "Booked. We’ll send a reminder the day before."], [0, "Also, when is the new model coming?"], [1, "Test drives start next week. You’ll hear first!"]], "carwash": [[0, "Hi, how much for a foam wash with interior cleaning?"], [1, "Hi! All our packages are on the Wash Packages page. Want a slot today?"], [0, "Yes, around 5 pm."], [1, "5 pm is booked. It takes about 45 minutes."], [0, "Great."]], "retail": [[0, "Hi, my list: atta 5 kg, rice 2 kg, toor dal 1 kg."], [1, "Got it! Everything is in stock."], [0, "I’ll pick up in 30 minutes."], [1, "Packed and ready. You also earn loyalty points today."]], "education": [[0, "Hello, when does the new Class 11 science batch start?"], [1, "Hello! The new batch starts on 5 January, morning and evening."], [0, "Can we come for a demo class?"], [1, "Sure. Your demo class is booked for Saturday 10 am."], [0, "Thank you!"]], "gym": [[0, "Hi, do you have a free trial session?"], [1, "Hi! Yes, one free trial. When would you like to come?"], [0, "Tomorrow 7 am."], [1, "Booked for 7 am. Bring a towel and a water bottle."], [0, "See you!"]], "other": [[0, "Hi, what are your timings today?"], [1, "Hi! We’re open 10 am to 8 pm today."], [0, "Great, I’ll visit this evening."], [1, "See you! Show this chat at the counter for a welcome coupon."]]};
 const EXTRA = {
   salon:['Services & Prices','book','Hair spa','Bridal makeup','Keratin','Nail art'],
   jewellery:['New Collection','star','Bridal sets','Daily wear','Temple gold','Diamond rings'],
@@ -1078,13 +1106,15 @@ function chrome() {
   $('#next').hidden = i === N - 1;
   $('#next').disabled = i === 1 && !S.ind;
   $('#saveBtn').hidden = i < 2;
+  $('#home').hidden = i < 2; document.body.classList.toggle('hm', i >= 2);
   const sk = $('#skip');
-  sk.hidden = !(i === 0 || (i >= 3 && i <= 5));
+  sk.hidden = !(i === 0 || (i >= 3 && i < N - 1));
   sk.textContent = i === 0 ? 'Skip intro' : 'Skip to end';
 }
 $('#prog').addEventListener('click', e => { const b = e.target.closest('button'); if (b && !b.disabled) go([...b.parentNode.children].indexOf(b)); });
 $('#next').addEventListener('click', next);
 $('#back').addEventListener('click', () => go(S.scene - 1));
+$('#home').addEventListener('click', () => go(0));
 $('#skip').addEventListener('click', () => go(S.scene === 0 ? 1 : N - 1));
 $('#startBtn').addEventListener('click', () => go(1));
 const STEP = ['Welcome', 'Choose your business', 'Your business name', 'Your problems', 'The AIQR demo', 'Packages'];
@@ -1103,12 +1133,21 @@ $('#saveBtn').addEventListener('click', () => {
   toast(S.scene ? `Saved. Come back any time to continue from step ${S.scene + 1}: ${STEP[S.scene]}.` : 'Saved. Come back any time to continue.');
 });
 function syncTheme() { const d = dark(), t = $('#theme'); t.setAttribute('aria-checked', d); t.setAttribute('aria-label', d ? 'Switch to light theme' : 'Switch to dark theme'); t.title = d ? 'Light theme' : 'Dark theme'; }
-$('#theme').addEventListener('click', () => {
+$('#theme').addEventListener('click', e => {
+  const tb = $('#theme'), toD = !dark();
+  tb.classList.remove('to-d', 'to-l'); void tb.offsetWidth; tb.classList.add(toD ? 'to-d' : 'to-l');
+  if (!RM && document.startViewTransition) {
+    const r = tb.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, R = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+    const vt = document.startViewTransition(() => flipTheme());
+    vt.ready.then(() => document.documentElement.animate({clipPath:[`circle(0px at ${x}px ${y}px)`, `circle(${R}px at ${x}px ${y}px)`]}, {duration:650, easing:'cubic-bezier(.2,.8,.2,1)', pseudoElement:'::view-transition-new(root)'})).catch(() => {});
+  } else flipTheme();
+});
+function flipTheme() {
   document.documentElement.dataset.theme = dark() ? 'light' : 'dark';
   try { localStorage.setItem('aiqr-theme', document.documentElement.dataset.theme); } catch (e) {}
   syncTheme(); stopParts(); renderArch(); renderCats(); pvFor = null;
   if (S.scene >= 2) go(S.scene, {focus:false}); else if (S.scene === 0) startParts();
-});
+}
 syncTheme();
 
 /* scenes change only with the Back / Next buttons, progress bar and arrow keys (no wheel or swipe paging) */
@@ -1268,10 +1307,13 @@ function renderPhone() {
       h = `<div class="sv">${hdr('Google Review')}<div class="ok"><h3>How was your visit?</h3><p>Tap a star to rate ${esc(n)}</p><div class="stars">${rows(5, k => `<button type="button" data-star="${k + 1}" class="${(pd.star || 0) > k ? 'on' : ''}" aria-label="${k + 1} star${k ? 's' : ''}">${ic('star')}</button>`)}</div>${pd.star ? `<button type="button" class="btn pri" data-go="reviewed">Continue to Google</button>` : ''}</div></div>`; break;
     case 'reviewed':
       h = `<div class="sv">${hdr('Google Review')}<div class="ok"><div class="ok-ic">${ic('star')}</div><h3>Thank you!</h3><p>Your customer lands straight on ${esc(n)}\u2019s Google review form, no searching.</p><button type="button" class="btn sec" data-go="page">Done</button></div></div>`; break;
-    case 'whatsapp':
-      h = `<div class="wa"><div class="wa-h"><button type="button" data-go="page" aria-label="Back to business page">${ic('left')}</button><span class="wa-av">${ini}</span>${esc(n)}</div><div class="wa-m">${pd.sent ? `<div class="msg me">Hi ${esc(n)}, I\u2019d like to know more.<small>now \u2713\u2713</small></div><div class="msg"><span class="dots"><i></i><i></i><i></i></span></div>` : `<div class="msg">Chat opens directly with ${esc(n)}, message ready to send.</div>`}</div><div class="wa-in"><span>${pd.sent ? 'Message' : `Hi ${esc(n)}, I\u2019d like to know more.`}</span><button type="button" data-send aria-label="Send message">${ic('send')}</button></div></div>`; break;
+    case 'whatsapp': {
+      const cv = CHAT[p.id] || CHAT.other; let tm = 0, k = 0;
+      const ms = cv.map(([w, t], j) => { tm += j ? (w ? 1.6 : 1.1) : .4; const att = t[0] === '\u2398';
+        return `<div class="msg${w ? '' : ' me'}${att ? ' att' : ''}" style="--d:${tm}s">${att ? ic(t.includes('location') ? 'pin' : t.includes('photo') ? 'insta' : 'book') : ''}${esc(att ? t.slice(1) : t)}<small>10:${String(2 + j).padStart(2, '0')} am${w ? '' : ' \u2713\u2713'}</small></div>`; }).join('');
+      h = `<div class="wa"><div class="wa-h"><button type="button" data-go="page" aria-label="Back to business page">${ic('left')}</button><span class="wa-av">${ini}</span><span class="wa-nm">${esc(n)}<small>online</small></span></div><div class="wa-m"><span class="wa-day">Today</span>${ms}</div><div class="wa-in"><span>Message</span><button type="button" data-toast="Messages go straight to ${esc(n)}\u2019s WhatsApp" aria-label="Send message">${ic('send')}</button></div></div>`; break; }
     case 'call':
-      h = `<div class="call"><div><div class="call-av">${ini}</div><h3>${esc(n)}</h3><p>Calling\u2026 one tap from the QR page</p></div><button type="button" class="end" data-go="page" aria-label="End call">${ic('phone')}</button></div>`; break;
+      h = `<div class="call ring"><div><div class="call-av">${ini}</div><h3>${esc(n)}</h3><span class="call-st"><i></i><span id="callT">Calling\u2026</span></span><br><span class="call-tag">One tap from the AIQR page</span></div><div class="call-b"><div class="call-k"><button type="button" data-tg><i>${ic('mic')}</i>Mute</button><button type="button" data-tg><i>${ic('grid')}</i>Keypad</button><button type="button" data-tg><i>${ic('vol')}</i>Speaker</button></div><button type="button" class="end" data-go="page" aria-label="End call">${ic('phone')}</button></div></div>`; break;
     case 'maps':
       h = `<div class="sv">${hdr('Directions')}<div class="map"><svg viewBox="0 0 300 300" preserveAspectRatio="xMidYMid slice"><rect width="300" height="300" fill="#EAF0E6"/><path d="M0 90h300M0 200h300M80 0v300M210 0v300" stroke="#fff" stroke-width="14"/><path d="M0 150q150-40 300 10" stroke="#FFE7A3" stroke-width="10" fill="none"/><rect x="100" y="110" width="90" height="70" rx="8" fill="#D8E7CF"/><circle cx="240" cy="50" r="22" fill="#CFE3F5"/><path d="M60 280C80 220 120 200 150 180s20-40 24-66" stroke="#00805A" stroke-width="5" fill="none" stroke-dasharray="2 9" stroke-linecap="round"/><circle cx="60" cy="280" r="8" fill="#00805A" stroke="#fff" stroke-width="3"/></svg><span class="mpin">${ic('pin')}</span></div><div class="mcard"><b>${esc(n)}</b><span class="lbl">Opens turn-by-turn in Google Maps</span><button type="button" class="btn pri full" data-toast="Opening Google Maps">${ic('pin')}Start directions</button></div></div>`; break;
     case 'instagram':
@@ -1284,6 +1326,8 @@ function renderPhone() {
       h = `<div class="sv">${hdr('All links')}<div class="sv-b lnk">${['instagram', 'facebook', 'website', 'whatsapp', 'maps', 'reviews'].map(id => `<button type="button" class="act" data-go="${id}"><i>${ic(SV[id].i)}</i>${SV[id].l}${ic('right', 'chev')}</button>`).join('')}</div></div>`; break;
   }
   sc.innerHTML = h; sc.scrollTop = 0;
+  if (PV === 'whatsapp') { const wm = sc.querySelector('.wa-m'); wm.addEventListener('animationstart', e => { if (e.target.classList.contains('msg')) wm.scrollTo({top:wm.scrollHeight, behavior:'smooth'}); }); }
+  if (PV === 'call') { const c0 = sc.querySelector('.call'); later(() => { if (!c0.isConnected) return; c0.classList.remove('ring'); const t0 = Date.now(), el = $('#callT'), tick = () => { if (!el.isConnected) return clearInterval(iv); const x = Math.floor((Date.now() - t0) / 1000); el.textContent = `Ongoing call \u00b7 ${String(x / 60 | 0).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; }, iv = setInterval(tick, 1000); tick(); }, 1800); }
   const fk = PV === 'instagram' ? 'follow' : PV === 'facebook' ? 'like' : '';
   if (fk && !auto && !pd[fk] && !pd.auto) { pd.auto = 1; const v = PV; later(() => { if (PV === v && !pd[fk]) { pd[fk] = 1; renderPhone(); ptoast(`You started following ${bname()}`, 1); } }, 1100); }
   const lit = PV === 'booked' ? 'booking' : PV === 'reviewed' ? 'reviews' : PV;
@@ -1301,7 +1345,7 @@ $('#screen').addEventListener('click', e => { if (e.isTrusted) stopDemo();
   else if (d.day) pd.day = d.day;
   else if (d.time) pd.time = d.time;
   else if (d.star) pd.star = +d.star;
-  else if ('send' in d) { if (pd.sent) return; pd.sent = 1; }
+  else if ('tg' in d) { t.classList.toggle('on'); return; }
   else if ('follow' in d || 'like' in d) { const k = 'follow' in d ? 'follow' : 'like'; pd[k] = !pd[k]; renderPhone(); if (pd[k]) ptoast(`You started following ${bname()}`, 1); return; }
   else if (d.toast) { ptoast(d.toast); return; }
   renderPhone();
@@ -1485,6 +1529,18 @@ window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude
 #theme .tg-sun{left:4px}#theme .tg-moon{right:4px}
 #theme .tg-k{position:absolute;top:4px;left:4px;width:30px;height:30px;border-radius:50%;background:var(--pri);box-shadow:0 4px 10px -3px rgba(0,0,0,.35);transition:transform .4s var(--ease)}
 [data-theme=dark] #theme .tg-k{transform:translateX(34px)}
+#theme{transition:background .45s,box-shadow .45s,color .45s}
+#theme .tg-i svg{transition:transform .6s var(--ease)}
+#theme.to-d .tg-k{animation:tgD .55s var(--ease) both}
+#theme.to-l .tg-k{animation:tgL .55s var(--ease) both}
+@keyframes tgD{0%{transform:translateX(0)}45%{transform:translateX(17px) scale(1.3,.82)}100%{transform:translateX(34px)}}
+@keyframes tgL{0%{transform:translateX(34px)}45%{transform:translateX(17px) scale(1.3,.82)}100%{transform:translateX(0)}}
+#theme.to-l .tg-sun svg{animation:tgSpin .7s var(--ease)}
+#theme.to-d .tg-moon svg{animation:tgRock .7s var(--ease)}
+@keyframes tgSpin{from{transform:rotate(-180deg) scale(.4)}to{transform:none}}
+@keyframes tgRock{0%{transform:rotate(40deg) scale(.4)}60%{transform:rotate(-12deg) scale(1.1)}100%{transform:none}}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+::view-transition-old(root){z-index:1}::view-transition-new(root){z-index:2}
 #theme::after{content:'';position:absolute;inset:-4px -2px}
 #theme:hover{background:rgba(0,170,110,.2)}
 [data-theme=dark]{color-scheme:dark;--on-deep:#062A1D;--bg:#0C1311;--bg2:#121B18;--sky:#00FDA1;--deep:#00FDA1;--ink:#F7EECA;--mute:#B8B49E;--line:#263430;--oat:#16211D;--warn:#F2A07B;--warnbg:rgba(242,160,123,.14);
