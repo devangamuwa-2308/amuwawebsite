@@ -25,6 +25,7 @@ A business owner picks their industry, types their business name (it appears liv
 - Phone demo: Call fills the phone and goes from Calling to "Ongoing call" with a running timer, plus Mute, Keypad and Speaker. WhatsApp fills the phone and plays an industry chat from `CHAT[id]` (`[who, text]`, 0 = customer, 1 = owner; text starting with ⎘ is an attachment bubble).
 - Navigation: `go(i)`, `next()`, `chrome()`, `enter[i]` per scene, `can(i)` gates scene 2+ (industry) and 3+ (valid name). Only Back/Next, the progress bar and arrow keys change scenes (no wheel or swipe paging).
 - State: `S = {scene, ind, name}` saved to `localStorage` key `aiqr-onb` on every change and scene (`save()`), and from the footer "Save & resume later" button (shown from scene 2 on). A returning visitor lands on the welcome screen with a "Welcome back" card (`showResume`) offering Continue (to the saved step) or Start over. Theme saved in `aiqr-theme` (`dark` default, `light`); the header slider `#theme` shows the other theme's icon.
+- Languages: Hinglish (default), Hindi and English. Header globe button `#langB` with menu `#langM`, plus a chooser on the welcome screen (`[data-lang-opt]`), saved in `aiqr-lang` (`hg`, `hi`, `en`). The page is written in English; `L10N = {hg:{...}, hi:{...}}` maps each English string to its translation, and a MutationObserver translates every text node and placeholder/aria-label/title/alt as it appears (`tr()`, `trTree()`, `setLang()`). Keys with `{n}`, `{s}`, `{x}` etc. are patterns (business name, step). **When you add or change English text, add the same key to both `hg` and `hi`**, or it shows in English. Brand and feature names (WhatsApp, Appointo, WebTara...) stay in English.
 - Timed animations use `later(fn, ms)`; `clearT()` cancels them. `RM` = prefers-reduced-motion.
 
 ## Industry configuration
@@ -41,7 +42,7 @@ A business owner picks their industry, types their business name (it appears liv
 - Mobile first (375–390px): no horizontal overflow, 44px touch targets, 16px+ inputs.
 
 ## Open items
-0. Real photos for the `EXTRA` sample items: put 4 photos per industry in `items/<id>/1.webp`–`4.webp` (EXTRA item order) and add `<id>:1` to `PHOTOS`. Until then they show the shop picture. Free photo sites refused downloads from the cloud server (Unsplash needs a key; Openverse and Wikimedia rate-limited it).
+0. Real photos for the `EXTRA` sample items (restaurant done): put 4 photos per industry in `items/<id>/1.webp`–`4.webp` (EXTRA item order) and add `<id>:1` to `PHOTOS`. Until then they show the shop picture. Free photo sites refused downloads from the cloud server (Unsplash needs a key; Openverse and Wikimedia rate-limited it).
 1. Set `PAY_URL` (payment page, adds `?plan=&amount=&category=&name=`) and `CALL_NUMBER` at the top of the script, and each plan's video link in `PLANS[].v`. Connect the Create My AIQR form to a backend (form data is only in the visitor's browser for now). `SETUP_URL` and the old summary sheet are unused.
 2. Car Wash problems and every industry's problem `lines[]` are drafts for the owner to review.
 
