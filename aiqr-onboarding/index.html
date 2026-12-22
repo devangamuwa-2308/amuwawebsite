@@ -265,6 +265,70 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .fx-go{margin-top:12px;width:100%;min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;background:#F7EECA;color:#10231C;font-weight:700;font-size:16px}
 .fx-go:hover{background:#fff}
 @media(max-width:599px){.c3{font-size:15px;max-width:48vw;min-height:50px;padding:6px 14px 6px 6px;gap:9px}.c3 i{width:34px;height:34px;font-size:16px}.card3{bottom:calc(env(safe-area-inset-bottom) + 84px);padding:16px 16px 14px}.card3 p{font-size:16px}.fix3 .fx-r p{font-size:15.5px}}
+/* storytelling: the owner, connector lines, auto / manual modes */
+.p3m{position:relative;justify-self:center;display:inline-flex;margin-top:6px;padding:4px;border-radius:999px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(0,253,161,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.p3m button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 16px;border-radius:999px;font-size:14px;font-weight:600;color:rgba(247,238,202,.85);transition:color .35s}
+.p3m button[aria-checked=true]{color:#062A1D}
+.p3m-k{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:var(--w,50%);border-radius:999px;background:#00FDA1;box-shadow:0 0 18px -4px rgba(0,253,161,.7);transform:translateX(var(--x,0));transition:transform .5s var(--ease),width .5s var(--ease)}
+.p3m.pulse .p3m-k{animation:mPulse 1.6s ease-in-out 2}
+@keyframes mPulse{50%{box-shadow:0 0 0 6px rgba(0,253,161,.25),0 0 24px -2px rgba(0,253,161,.8)}}
+.p3lines{position:absolute;inset:0;z-index:2;width:100%;height:100%;pointer-events:none;overflow:visible}
+.p3lines path{fill:none;stroke:rgba(0,253,161,.35);stroke-width:1.5;stroke-dasharray:3 6;stroke-linecap:round;opacity:0;transition:opacity .5s,stroke .4s}
+.p3lines.on path{opacity:1;animation:dash 14s linear infinite}
+.p3lines path.hot{stroke:#00FDA1;stroke-width:2.2;stroke-dasharray:none;filter:drop-shadow(0 0 6px rgba(0,253,161,.7))}
+@keyframes dash{to{stroke-dashoffset:-180}}
+.own{position:absolute;z-index:3;left:0;top:0;width:var(--ow,200px);height:var(--oh,300px);transform:translate(var(--ox,0),var(--oy,0));transition:transform .8s cubic-bezier(.65,0,.35,1),width .8s cubic-bezier(.65,0,.35,1),height .8s cubic-bezier(.65,0,.35,1);pointer-events:none;opacity:0}
+.own.in{opacity:1;animation:ownIn .9s var(--ease) both}
+@keyframes ownIn{from{opacity:0;translate:-30px 12px}to{opacity:1;translate:0 0}}
+.own-b{position:absolute;inset:0;transform-origin:50% 100%;animation:breathe 4.5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.012,1.018)}}
+.own-img{position:absolute;inset:0}
+.own-img img,.own-img svg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:opacity .5s}
+.own-th{position:absolute;left:62%;top:-2%;display:block;width:40px;height:40px;opacity:0;transition:opacity .4s}
+.own-th i{position:absolute;border-radius:50%;background:rgba(247,238,202,.85);animation:thk 2.4s ease-in-out infinite}
+.own-th i:nth-child(1){left:0;bottom:0;width:7px;height:7px}.own-th i:nth-child(2){left:10px;bottom:10px;width:10px;height:10px;animation-delay:.25s}.own-th i:nth-child(3){left:24px;bottom:22px;width:14px;height:14px;animation-delay:.5s}
+@keyframes thk{50%{transform:translateY(-3px);opacity:.6}}
+.own[data-st=worried] .own-th,.own[data-st=thinking] .own-th,.own[data-st=overwhelmed] .own-th{opacity:1}
+.own-ok{position:absolute;left:58%;top:4%;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#00FDA1;color:#062A1D;font-size:16px;box-shadow:0 0 18px rgba(0,253,161,.7);opacity:0;transform:scale(.4);transition:opacity .4s,transform .5s var(--ease)}
+.own[data-st=relieved] .own-ok{opacity:1;transform:none}
+.own[data-st=overwhelmed] .own-b{animation:breathe 4.5s ease-in-out infinite,sway 2.6s ease-in-out infinite}
+@keyframes sway{25%{rotate:-1.2deg}75%{rotate:1deg}}
+.p3bar{height:3px;margin-top:14px;border-radius:3px;background:rgba(247,238,202,.14);overflow:hidden}
+.p3bar i{display:block;height:100%;width:100%;background:#00FDA1;transform-origin:0 50%;transform:scaleX(0)}
+.card3.auto .p3bar i{animation:bar var(--ms,30000ms) linear both}
+.card3.paused .p3bar i{animation-play-state:paused}
+.card3:not(.auto) .p3bar{display:none}
+@keyframes bar{to{transform:none}}
+.p3cnt{margin-top:8px;font-size:12.5px;color:rgba(247,238,202,.6)}
+.card3.swap>*{animation:cardSwap .55s var(--ease) both}
+@keyframes cardSwap{from{opacity:0;transform:translateY(8px)}}
+.c3{transition:transform .55s var(--ease),background .4s,box-shadow .4s}
+.c3.on{transform:scale(1.07)}
+.c3.l.on{transform:translateX(10px) scale(1.07)}.c3.r.on{transform:translateX(-10px) scale(1.07)}
+#s3.on .c3.on{animation:none;opacity:1}
+@media(max-width:899px){
+ #s3{--shz:min(100vw,33dvh,calc(100dvh - 500px))}
+ .p3h{top:calc(env(safe-area-inset-top) + 62px);gap:4px}.p3h h2{font-size:20px}.p3h p{display:none}
+ .p3m button{min-height:38px;padding:0 13px;font-size:13.5px}
+ .p3shop{top:calc(env(safe-area-inset-top) + 172px);transform:translateX(-50%);width:var(--shz)}
+ .chips3{inset:auto 0 auto 0;top:calc(env(safe-area-inset-top) + 180px + var(--shz));height:58px;display:flex;gap:8px;padding:2px 12px 6px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;pointer-events:auto}
+ .chips3::-webkit-scrollbar{display:none}
+ .c3,.c3.l,.c3.r{position:relative;left:auto;right:auto;top:auto;flex:none;max-width:none;white-space:nowrap;scroll-snap-align:center;min-height:46px}
+ .c3.l.on,.c3.r.on,.c3.on{transform:scale(1.04)}
+ .card3{top:calc(env(safe-area-inset-top) + 244px + var(--shz));bottom:calc(env(safe-area-inset-bottom) + 82px);max-height:none;padding:14px 14px 12px}
+ .card3 h3{font-size:20px}.card3 small{margin:6px 0 4px}.card3 p{font-size:15px}.fix3{margin-top:10px;padding:11px}.fix3 .fx-r{margin-top:6px}.fix3 .fx-r i{width:36px;height:36px;font-size:17px}
+ .p3lines{display:none}
+}
+[data-theme=light] .p3m{background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 1px rgba(60,116,190,.3)}
+[data-theme=light] .p3m button{color:#24569A}[data-theme=light] .p3m button[aria-checked=true]{color:#fff}
+[data-theme=light] .p3m-k{background:#3C74BE;box-shadow:0 6px 16px -6px rgba(36,86,154,.7)}
+[data-theme=light] .p3lines path{stroke:rgba(60,116,190,.4)}[data-theme=light] .p3lines path.hot{stroke:#3C74BE;filter:drop-shadow(0 0 5px rgba(60,116,190,.5))}
+#s3{--own1:#3A4E46;--own2:#16211D;--own3:#00FDA1}
+[data-theme=light] #s3{--own1:#9DBCE6;--own2:#5F8CC8;--own3:#fff}
+[data-theme=light] .own-th i{background:#fff;box-shadow:0 2px 6px rgba(15,40,80,.25)}
+[data-theme=light] .own-ok{background:#3C74BE;color:#fff;box-shadow:0 0 16px rgba(60,116,190,.6)}
+[data-theme=light] .p3bar{background:rgba(60,116,190,.15)}[data-theme=light] .p3bar i{background:#3C74BE}[data-theme=light] .p3cnt{color:#44546A}
+
 /* light theme: powder blue problem story with the day storefront */
 [data-theme=light] #s3{color:#0D1C30}
 [data-theme=light] .p3bg{background:radial-gradient(90% 70% at 50% 55%,#F7FAFF 0%,#E3EEFC 55%,#A9CBF4 100%)}
@@ -284,9 +348,11 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 </style>
 <section class="scene" id="s3" aria-labelledby="h3">
   <div class="p3bg" aria-hidden="true"><div class="p3blur" id="p3blur"></div><div class="p3shop" id="p3shop"></div></div>
-  <div class="p3h"><h2 id="h3" tabindex="-1">Business is going great… <em>said no stressed business owner ever.</em></h2><p id="p3sub"></p></div>
+  <div class="p3h"><h2 id="h3" tabindex="-1">Business is going great… <em>said no stressed business owner ever.</em></h2><p id="p3sub"></p><div class="p3m" role="radiogroup" aria-label="How to explore the problems"><button type="button" role="radio" data-mode="auto" aria-checked="true"><svg class="ic" aria-hidden="true"><use href="#i-replay"/></svg><span>Auto story</span></button><button type="button" role="radio" data-mode="manual" aria-checked="false"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>Explore myself</span></button><i class="p3m-k" aria-hidden="true"></i></div></div>
+  <svg class="p3lines" id="p3lines" aria-hidden="true"></svg>
+  <div class="own" id="own" aria-hidden="true"><div class="own-b"><span class="own-th"><i></i><i></i><i></i></span><span class="own-ok"><svg class="ic"><use href="#i-check"/></svg></span><div class="own-img" id="ownImg"></div></div></div>
   <div class="chips3" id="chips3" role="list"></div>
-  <div class="card3" id="card3" role="status" aria-live="polite"><h3 id="c3t"></h3><small>SOUND FAMILIAR?</small><p id="c3d"></p><div class="fix3"><div class="fx-h"><img src="aiqr-logo.webp" alt="">THE AIQR FIX</div><div class="fx-r"><i id="fxI"></i><p id="fxT"></p></div></div><button type="button" id="c3x" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+  <div class="card3" id="card3" role="status" aria-live="polite"><h3 id="c3t"></h3><small>SOUND FAMILIAR?</small><p id="c3d"></p><div class="fix3"><div class="fx-h"><img src="aiqr-logo.webp" alt="">THE AIQR FIX</div><div class="fx-r"><i id="fxI"></i><p id="fxT"></p></div></div><div class="p3bar" aria-hidden="true"><i id="p3bar"></i></div><p class="p3cnt" id="p3cnt"></p><button type="button" id="c3x" aria-label="Close"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></button></div>
 </section>
 
 <!-- shared acrylic stand -->
@@ -1045,7 +1111,7 @@ const SHOP = {
   jewellery:{"day":{"b":[25,22,51,13],"t":"#eadbca","m":"#e8d8c6","e":"#d5c7b6","f":"#937453"},"night":{"b":[25,22,51,13],"t":"#caa47d","m":"#c69d73","e":"#b6906a","f":"#fbf0b9"}},
   salon:{"day":{"b":[71,20.5,26,10.5],"t":"#ac9089","m":"#a68880","e":"#997d76","f":"#f1eadc"},"night":{"b":[71,20.5,26,10.5],"t":"#805e50","m":"#765243","e":"#6d4b3e","f":"#fbfaee"}},
   cafe:{"day":{"b":[34.5,21.5,34,8.5],"t":"#505b4c","m":"#434f3f","e":"#3e493a","f":"#eeddc3"},"night":{"b":[34.5,21.5,34,8.5],"t":"#444435","m":"#363626","e":"#323223","f":"#cda275"}},
-  restaurant:{"day":{"b":[16,21.5,70,12.8],"t":"#45322b","m":"#37231b","e":"#332019","f":"#ecddc9"},"night":{"b":[16,21.5,70,10.5],"t":"#442c21","m":"#361c10","e":"#321a0f","f":"#e7cfaf"}},
+  restaurant:{"day":{"b":[16,21.5,70,12.8],"t":"#45322b","m":"#37231b","e":"#332019","f":"#ecddc9"},"night":{"b":[16,21.5,70,12.8],"t":"#442c21","m":"#361c10","e":"#321a0f","f":"#e7cfaf"}},
   bakery:{"day":{"b":[15,22.5,69,10],"t":"#e7d7c3","m":"#e5d4bf","e":"#d3c3b0","f":"#984f3b"},"night":{"b":[15,22.5,69,10],"t":"#efc48d","m":"#eec084","e":"#dbb179","f":"#8d3d1f"}},
   fashion:{"day":{"b":[49,30,46,9],"t":"#dfd3ca","m":"#ddd0c6","e":"#cbbfb6","f":"#43403e"},"night":{"b":[49,30,46,9],"t":"#bb9b81","m":"#b69378","e":"#a7876e","f":"#614937"}},
   clinic:{"day":{"b":[35,22,57,11],"t":"#e4e5ec","m":"#e2e3eb","e":"#d0d1d8","f":"#0a6275"},"night":{"b":[35,22,57,11],"t":"#c0c0c6","m":"#bbbbc2","e":"#acacb2","f":"#09414d"}},
@@ -1108,7 +1174,7 @@ const enter = {};
 function go(i, opt = {}) {
   i = Math.max(0, Math.min(N - 1, i | 0));
   if (!can(i)) { if (!S.ind) { i = 1; if (S.scene !== 1) toast('Choose your business type first'); } else { i = 2; if (S.scene !== 2) toast('Add your business name first'); } }
-  clearT(); stopParts();
+  clearT(); stopParts(); if (S.scene === 3 && i !== 3) p3Stop();
   S.scene = i; save();
   scenes.forEach((s, k) => { s.classList.toggle('on', k === i); s.classList.toggle('prev', k < i); s.inert = k !== i; if (k === i) s.scrollTop = 0; });
   enter[i] && enter[i]();
@@ -1230,20 +1296,85 @@ $('#nameForm').addEventListener('submit', e => { e.preventDefault(); submitName(
 $('#chg').addEventListener('click', () => go(1));
 
 /* ---------- scene 4: problem story ---------- */
-/* chips sit in a left and a right column; tapping one opens its card */
+/* the owner stands in front of the shop with the problems around them. Auto story plays each problem for 30 s;
+   any tap switches to Explore myself. Owner photos: put owner/worried|thinking|overwhelmed|relieved.webp (transparent) and set OWNER_READY. */
+const OWNER_READY = false, AUTO_MS = 30000, OWNER_ST = ['worried', 'thinking', 'overwhelmed'];
+const ownerSvg = () => `<svg viewBox="0 0 200 300" preserveAspectRatio="xMidYMax meet"><defs><linearGradient id="ownG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--own1)"/><stop offset="1" stop-color="var(--own2)"/></linearGradient></defs><path d="M100 18c19 0 32 15 32 35 0 13-5 24-12 31l3 12c26 6 52 18 60 44l9 160H8l9-160c8-26 34-38 60-44l3-12c-7-7-12-18-12-31 0-20 13-35 32-35z" fill="url(#ownG)"/><path d="M80 96l20 26 20-26" fill="none" stroke="var(--own3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M100 122v120" stroke="var(--own3)" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round"/><path d="M68 40c6-14 20-22 34-21 18 1 30 12 32 30-10-6-24-9-38-8-12 1-21 1-28-1z" fill="var(--own3)" opacity=".55"/></svg>`;
+const p3 = {mode:'auto', k:-1, tm:null, st:null, left:0, t0:0, intro:null};
+function ownerState(st) {
+  const o = $('#own'); if (o.dataset.st === st) return; o.dataset.st = st;
+  if (OWNER_READY) { const im = $('#ownImg img'); if (im) im.src = `owner/${st}.webp`; }
+}
+function lay3() {
+  if (S.scene !== 3) return;
+  const W = innerWidth, H = innerHeight, wide = W >= 900, act = $('#card3').classList.contains('in');
+  const sh = $('#p3shop').getBoundingClientRect(), A = .62;
+  let h, x, y;
+  if (wide) {
+    const floor = Math.min(sh.bottom, H - 84);
+    h = act ? Math.min(H * .3, 270) : Math.min(H * .48, 440);
+    x = act ? 22 : W / 2 - h * A / 2; y = (act ? H - 84 : floor) - h;
+  } else {
+    h = Math.min(sh.height * .55, 160); x = act ? 4 : W / 2 - h * A / 2; y = sh.bottom - h;
+  }
+  const o = $('#own'); o.style.setProperty('--ow', (h * A).toFixed(1) + 'px'); o.style.setProperty('--oh', h.toFixed(1) + 'px');
+  o.style.setProperty('--ox', x.toFixed(1) + 'px'); o.style.setProperty('--oy', y.toFixed(1) + 'px');
+  p3.head = [x + h * A / 2, y + h * .2];
+  drawLines();
+}
+function drawLines() {
+  const sv = $('#p3lines'); if (innerWidth < 900 || !p3.head) { sv.innerHTML = ''; return; }
+  const sc = $('#s3').getBoundingClientRect(), [hx, hy] = p3.head;
+  sv.innerHTML = $$('.c3').map(c => { const r = c.getBoundingClientRect(), L = c.classList.contains('l');
+    const ex = (L ? r.right : r.left) - sc.left, ey = r.top + r.height / 2 - sc.top, mx = (hx + ex) / 2, my = Math.min(hy, ey) - 40;
+    return `<path class="${c.classList.contains('on') ? 'hot' : ''}" d="M${hx.toFixed(0)} ${hy.toFixed(0)}Q${mx.toFixed(0)} ${my.toFixed(0)} ${ex.toFixed(0)} ${ey.toFixed(0)}"/>`; }).join('');
+}
+function p3Stop() { clearTimeout(p3.tm); clearTimeout(p3.st); clearTimeout(p3.intro); p3.tm = p3.st = p3.intro = null; }
+function p3Mode(m, quiet) {
+  p3.mode = m;
+  $$('.p3m button').forEach(b => b.setAttribute('aria-checked', b.dataset.mode === m));
+  const on = $(`.p3m button[data-mode="${m}"]`), k = $('.p3m-k');
+  if (on && on.offsetWidth) { k.style.setProperty('--w', on.offsetWidth + 'px'); k.style.setProperty('--x', (on.offsetLeft - 4) + 'px'); }
+  $('#card3').classList.toggle('auto', m === 'auto');
+  if (m === 'manual') { p3Stop(); $('#card3').classList.remove('paused'); }
+  else if (!quiet) { p3Stop(); p3Show(p3.k < 0 ? 0 : (p3.k + 1) % ind().problems.length); }
+}
+function p3Arm(ms) {
+  clearTimeout(p3.tm); if (p3.mode !== 'auto') return;
+  p3.t0 = Date.now(); p3.left = ms;
+  p3.tm = setTimeout(() => { if (S.scene === 3 && p3.mode === 'auto' && !document.hidden) p3Show((p3.k + 1) % ind().problems.length); }, ms);
+}
+function p3Show(k) {
+  const n = ind().problems.length, c = $('#card3'), was = c.classList.contains('in');
+  p3.k = k; showProblem(k);
+  c.classList.remove('swap'); if (was && !RM) { void c.offsetWidth; c.classList.add('swap'); }
+  $('#p3cnt').textContent = `${k + 1} / ${n}`;
+  const b = $('#p3bar'); b.style.animation = 'none'; void b.offsetWidth; b.style.animation = ''; c.style.setProperty('--ms', AUTO_MS + 'ms');
+  ownerState(OWNER_ST[k % 3]); clearTimeout(p3.st); p3.st = setTimeout(() => { if (p3.k === k && S.scene === 3) ownerState('relieved'); }, RM ? 1200 : 3200);
+  const chip = $(`.c3[data-k="${k}"]`); if (innerWidth < 900 && chip) chip.scrollIntoView({behavior:RM ? 'auto' : 'smooth', inline:'center', block:'nearest'});
+  lay3();
+  if (p3.mode === 'auto') p3Arm(AUTO_MS);
+}
 enter[3] = () => {
   const p = ind(), n = p.problems.length;
+  p3Stop(); p3.k = -1;
   $('#p3sub').textContent = `Tap a problem to see how AIQR solves it for ${bname()}.`;
   $('#p3shop').innerHTML = art(p, {night:dark()});
   $('#p3blur').style.backgroundImage = p.shop ? `url("shops/${dark() ? 'night' : 'day'}/${p.shop}.webp")` : 'none';
   const wide = innerWidth >= 900;
   $('#chips3').innerHTML = p.problems.map((q, k) => {
     const side = k % 2 ? 'r' : 'l', row = Math.floor(k / 2), rows = Math.ceil(n / 2);
-    const y = wide ? 26 + row * (46 / Math.max(1, rows - 1)) + (k % 2) * 6 : [24, 49, 61, 73][row] + (k % 2) * 5;
-    const x = wide ? 5 + (row % 2) * 7 : 3;
+    const y = 21 + row * (33 / Math.max(1, rows - 1)) + (k % 2) * 5;
+    const x = 4 + (row % 2) * 6;
     return `<button type="button" role="listitem" class="c3 ${side}" data-k="${k}" style="--x:${x}%;--y:${y.toFixed(1)}%;--d:${300 + k * 120}ms"><i>${ic(q.i)}</i>${esc(q.c || q.t)}</button>`;
   }).join('');
-  $('#card3').classList.remove('in');
+  $('#card3').classList.remove('in', 'swap', 'paused');
+  $('#ownImg').innerHTML = OWNER_READY ? `<img src="owner/worried.webp" alt="">` : ownerSvg();
+  const o = $('#own'); o.classList.remove('in'); o.dataset.st = 'worried'; void o.offsetWidth; o.classList.add('in');
+  $('#p3lines').classList.remove('on');
+  requestAnimationFrame(() => { p3Mode('auto', true); lay3(); });
+  later(() => { $('#p3lines').classList.add('on'); drawLines(); }, 1300);
+  p3.intro = setTimeout(() => { if (S.scene === 3 && p3.mode === 'auto' && p3.k < 0) p3Show(0); }, RM ? 600 : 2600);
 };
 function showProblem(k) {
   const q = ind().problems[k];
@@ -1255,8 +1386,19 @@ function showProblem(k) {
   $('#fxT').textContent = q.f || fixText(q.s, ind(), bname());
   $('#card3').classList.add('in');
 }
-$('#chips3').addEventListener('click', e => { const c = e.target.closest('.c3'); if (c) showProblem(+c.dataset.k); });
-$('#c3x').addEventListener('click', () => { $('#card3').classList.remove('in'); $$('.c3').forEach(c => c.classList.remove('on')); });
+$('#chips3').addEventListener('click', e => { const c = e.target.closest('.c3'); if (!c) return;
+  if (p3.mode === 'auto') { p3Mode('manual'); const m = $('.p3m'); m.classList.remove('pulse'); void m.offsetWidth; m.classList.add('pulse'); }
+  p3Show(+c.dataset.k); });
+$('.p3m').addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.dataset.mode !== p3.mode) p3Mode(b.dataset.mode); });
+$('#c3x').addEventListener('click', () => { p3Mode('manual'); p3.k = -1; $('#card3').classList.remove('in'); $$('.c3').forEach(c => c.classList.remove('on')); ownerState('thinking'); lay3(); });
+document.addEventListener('visibilitychange', () => {
+  if (S.scene !== 3 || p3.mode !== 'auto' || p3.k < 0) return;
+  const c = $('#card3');
+  if (document.hidden) { clearTimeout(p3.tm); p3.left = Math.max(800, p3.left - (Date.now() - p3.t0)); c.classList.add('paused'); }
+  else { c.classList.remove('paused'); p3Arm(p3.left); }
+});
+let p3rs = 0; addEventListener('resize', () => { cancelAnimationFrame(p3rs); p3rs = requestAnimationFrame(() => { lay3(); if (S.scene === 3) p3Mode(p3.mode, true); }); });
+$('#own').addEventListener('transitionend', e => { if (e.propertyName === 'transform') drawLines(); });
 
 /* ---------- scene 5: hub + phone demo ---------- */
 const HUB0 = ['reviews', 'booking', 'website', 'whatsapp', 'call', 'maps', 'instagram', 'facebook', 'links'];
