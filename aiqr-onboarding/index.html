@@ -265,6 +265,22 @@ body.dk-scene .btn.sec{background:rgba(255,255,255,.08);color:#F7EECA;box-shadow
 .fx-go{margin-top:12px;width:100%;min-height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;background:#F7EECA;color:#10231C;font-weight:700;font-size:16px}
 .fx-go:hover{background:#fff}
 @media(max-width:599px){.c3{font-size:15px;max-width:48vw;min-height:50px;padding:6px 14px 6px 6px;gap:9px}.c3 i{width:34px;height:34px;font-size:16px}.card3{bottom:calc(env(safe-area-inset-bottom) + 84px);padding:16px 16px 14px}.card3 p{font-size:16px}.fix3 .fx-r p{font-size:15.5px}}
+/* light theme: powder blue problem story with the day storefront */
+[data-theme=light] #s3{color:#0D1C30}
+[data-theme=light] .p3bg{background:radial-gradient(90% 70% at 50% 55%,#F7FAFF 0%,#E3EEFC 55%,#A9CBF4 100%)}
+[data-theme=light] .p3shop{mix-blend-mode:multiply}
+[data-theme=light] .p3blur{display:none}
+[data-theme=light] .p3bg::after{background:linear-gradient(rgba(232,241,253,.9) 0%,rgba(232,241,253,0) 26%,rgba(232,241,253,0) 70%,rgba(169,203,244,.75) 100%)}
+[data-theme=light] .p3h h2{color:#0D1C30}[data-theme=light] .p3h h2 em{color:#24569A}[data-theme=light] .p3h p{color:#44546A}
+[data-theme=light] .c3{background:rgba(255,255,255,.84);color:#0D1C30;box-shadow:0 10px 24px -12px rgba(15,40,80,.4),inset 0 0 0 1px rgba(60,116,190,.28)}
+[data-theme=light] .c3 i{background:rgba(60,116,190,.14);color:#24569A}
+[data-theme=light] .c3::after{background:#3C74BE;box-shadow:0 0 0 3px rgba(60,116,190,.25)}
+[data-theme=light] .c3:hover,[data-theme=light] .c3.on{background:#fff;box-shadow:inset 0 0 0 1.5px #3C74BE,0 0 26px -6px rgba(60,116,190,.55)}
+[data-theme=light] .card3{background:rgba(255,255,255,.95);box-shadow:inset 0 0 0 1px rgba(60,116,190,.22),0 30px 60px -24px rgba(15,40,80,.45)}
+[data-theme=light] .card3 h3{color:#0D1C30}[data-theme=light] .card3 small{color:#24569A}[data-theme=light] .card3 p{color:#44546A}
+[data-theme=light] .card3 #c3x{color:#44546A}[data-theme=light] .card3 #c3x:hover{color:#0D1C30;background:rgba(60,116,190,.1)}
+[data-theme=light] .fix3{background:linear-gradient(135deg,rgba(141,185,240,.38),rgba(60,116,190,.16));box-shadow:inset 0 0 0 1px rgba(60,116,190,.35)}
+[data-theme=light] .fix3 .fx-h{color:#24569A}[data-theme=light] .fix3 .fx-r i{background:#fff;color:#24569A}[data-theme=light] .fix3 .fx-r p{color:#0D1C30}
 </style>
 <section class="scene" id="s3" aria-labelledby="h3">
   <div class="p3bg" aria-hidden="true"><div class="p3blur" id="p3blur"></div><div class="p3shop" id="p3shop"></div></div>
@@ -1029,7 +1045,7 @@ const SHOP = {
   jewellery:{"day":{"b":[25,22,51,13],"t":"#eadbca","m":"#e8d8c6","e":"#d5c7b6","f":"#937453"},"night":{"b":[25,22,51,13],"t":"#caa47d","m":"#c69d73","e":"#b6906a","f":"#fbf0b9"}},
   salon:{"day":{"b":[71,20.5,26,10.5],"t":"#ac9089","m":"#a68880","e":"#997d76","f":"#f1eadc"},"night":{"b":[71,20.5,26,10.5],"t":"#805e50","m":"#765243","e":"#6d4b3e","f":"#fbfaee"}},
   cafe:{"day":{"b":[34.5,21.5,34,8.5],"t":"#505b4c","m":"#434f3f","e":"#3e493a","f":"#eeddc3"},"night":{"b":[34.5,21.5,34,8.5],"t":"#444435","m":"#363626","e":"#323223","f":"#cda275"}},
-  restaurant:{"day":{"b":[16,21.5,70,10.5],"t":"#45322b","m":"#37231b","e":"#332019","f":"#ecddc9"},"night":{"b":[16,21.5,70,10.5],"t":"#442c21","m":"#361c10","e":"#321a0f","f":"#e7cfaf"}},
+  restaurant:{"day":{"b":[16,21.5,70,12.8],"t":"#45322b","m":"#37231b","e":"#332019","f":"#ecddc9"},"night":{"b":[16,21.5,70,10.5],"t":"#442c21","m":"#361c10","e":"#321a0f","f":"#e7cfaf"}},
   bakery:{"day":{"b":[15,22.5,69,10],"t":"#e7d7c3","m":"#e5d4bf","e":"#d3c3b0","f":"#984f3b"},"night":{"b":[15,22.5,69,10],"t":"#efc48d","m":"#eec084","e":"#dbb179","f":"#8d3d1f"}},
   fashion:{"day":{"b":[49,30,46,9],"t":"#dfd3ca","m":"#ddd0c6","e":"#cbbfb6","f":"#43403e"},"night":{"b":[49,30,46,9],"t":"#bb9b81","m":"#b69378","e":"#a7876e","f":"#614937"}},
   clinic:{"day":{"b":[35,22,57,11],"t":"#e4e5ec","m":"#e2e3eb","e":"#d0d1d8","f":"#0a6275"},"night":{"b":[35,22,57,11],"t":"#c0c0c6","m":"#bbbbc2","e":"#acacb2","f":"#09414d"}},
@@ -1106,7 +1122,7 @@ function next() {
 }
 function chrome() {
   const i = S.scene;
-  document.body.classList.toggle('dk-scene', i === 3);
+  document.body.classList.toggle('dk-scene', i === 3 && dark());
   $('#prog').innerHTML = rows(N, k => `<button type="button" class="${k < i ? 'done' : ''}${k === i ? ' on' : ''}" ${can(k) && k !== i ? '' : 'disabled'} aria-label="Step ${k + 1} of ${N}"${k === i ? ' aria-current="step"' : ''}></button>`);
   $('#bot').classList.toggle('hide', i === 0);
   $('#back').hidden = i === 0;
@@ -1218,8 +1234,8 @@ $('#chg').addEventListener('click', () => go(1));
 enter[3] = () => {
   const p = ind(), n = p.problems.length;
   $('#p3sub').textContent = `Tap a problem to see how AIQR solves it for ${bname()}.`;
-  $('#p3shop').innerHTML = art(p, {night:1});
-  $('#p3blur').style.backgroundImage = p.shop ? `url("shops/night/${p.shop}.webp")` : 'none';
+  $('#p3shop').innerHTML = art(p, {night:dark()});
+  $('#p3blur').style.backgroundImage = p.shop ? `url("shops/${dark() ? 'night' : 'day'}/${p.shop}.webp")` : 'none';
   const wide = innerWidth >= 900;
   $('#chips3').innerHTML = p.problems.map((q, k) => {
     const side = k % 2 ? 'r' : 'l', row = Math.floor(k / 2), rows = Math.ceil(n / 2);
