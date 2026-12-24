@@ -1,12 +1,23 @@
-/* Measurement: Google Analytics 4 and Google Tag Manager (only after consent, and only when GA4_ID / GTM_ID are set in config.js).
+/* Measurement: Google Analytics 4, Google Tag Manager, Microsoft Clarity and the Meta Pixel (only after consent, and only when their IDs are set in config.js).
+   The Meta Pixel records a PageView on every page.
    Tracks genuine events: generate_lead (contact form saved by the server), sign_up (newsletter saved),
    demo_click (Book a demo buttons), phone_click (tel: links), whatsapp_click (wa.me links). */
 (function () {
   "use strict";
-  var C = window.AMUWA_CONFIG || {}, KEY = "amuwa-analytics-consent", queue = [];
+  var C = window.AMUWA_CONFIG || {}, KEY = "amuwa-analytics-consent", ADS_KEY = "amuwa-ads-consent", queue = [];
+  var PIXEL = /^\d{10,20}$/.test(C.META_PIXEL_ID || "") ? C.META_PIXEL_ID : "";
   function consent() { try { return localStorage.getItem(KEY); } catch (e) { return null; } }
   function setConsent(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
-  var loaded = false;
+  /* visitors who accepted before the Meta Pixel was added only agreed to analytics, so they are asked once more */
+  function adsConsent() { try { return localStorage.getItem(ADS_KEY); } catch (e) { return null; } }
+  function setAdsConsent(v) { try { localStorage.setItem(ADS_KEY, v); } catch (e) {} }
+  var loaded = false, pixelLoaded = false;
+  function loadPixel() {   /* Meta Pixel (Meta's standard base code) */
+    if (pixelLoaded || !PIXEL || consent() !== "granted" || adsConsent() !== "granted") return; pixelLoaded = true;
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); }; if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = "2.0"; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+    window.fbq("init", PIXEL);
+    window.fbq("track", "PageView");
+  }
   /* each site event goes to Analytics, and to Tag Manager as a dataLayer event (for GTM triggers) */
   function send(name, params) {
     if (C.GA4_ID && window.gtag) window.gtag("event", name, params);
@@ -44,12 +55,13 @@
   }, true);
   /* consent banner, shown once, only when analytics is configured */
   function banner() {
-    if (!(C.GA4_ID || C.GTM_ID || C.CLARITY_ID) || consent()) return;
+    var c = consent();
+    if (!(C.GA4_ID || C.GTM_ID || C.CLARITY_ID || PIXEL) || c === "denied" || (c && (!PIXEL || adsConsent()))) return;
     var b = document.createElement("div"); b.className = "consent"; b.setAttribute("role", "region"); b.setAttribute("aria-label", "Cookie consent");
     var priv = "privacy-policy.html";
-    b.innerHTML = '<p>We use analytics cookies (Google Analytics and Microsoft Clarity) to understand how visitors use our website. You can accept or decline. <a href="' + priv + '">Privacy Policy</a></p><div><button type="button" class="btn btn-line" data-c="denied">Decline</button><button type="button" class="btn btn-red" data-c="granted">Accept</button></div>';
+    b.innerHTML = '<p>We use analytics cookies (Google Analytics and Microsoft Clarity) to understand how visitors use our website' + (PIXEL ? ', and the Meta Pixel to measure and improve our Facebook and Instagram ads' : '') + '. You can accept or decline. <a href="' + priv + '">Privacy Policy</a></p><div><button type="button" class="btn btn-line" data-c="denied">Decline</button><button type="button" class="btn btn-red" data-c="granted">Accept</button></div>';
     document.body.appendChild(b);
-    b.addEventListener("click", function (e) { var v = e.target.getAttribute && e.target.getAttribute("data-c"); if (!v) return; setConsent(v); b.remove(); if (v === "granted") load(); });
+    b.addEventListener("click", function (e) { var v = e.target.getAttribute && e.target.getAttribute("data-c"); if (!v) return; if (PIXEL) setAdsConsent(v); if (v === "granted" || !c) setConsent(v); b.remove(); if (v === "granted") { load(); loadPixel(); } });
   }
-  load(); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", banner); else banner();
+  load(); loadPixel(); if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", banner); else banner();
 })();

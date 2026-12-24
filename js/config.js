@@ -14,6 +14,7 @@ window.AMUWA_CONFIG = {
   GA4_ID: "G-01WK5ZCR3L",
   CLARITY_ID: "zlmqxjgx6x",   // Microsoft Clarity (heatmaps and session replays): loads only after the visitor accepts cookies
   GTM_ID: "GTM-TQ2B8VKV",   // Google Tag Manager: loads only after the visitor accepts cookies
+  META_PIXEL_ID: "1890116892180532",   // Meta (Facebook and Instagram) Pixel: loads only after the visitor accepts cookies
   /* Calendly booking page that opens in a new tab after the contact form is sent (leave empty to switch off) */
   CALENDLY_URL: "https://calendly.com/ceo-amuwa/30min",
   /* Live AI chat backend (your Cloudflare Worker address, e.g. https://amuwa-chat.YOURNAME.workers.dev). Leave empty to use only the built-in bot.
